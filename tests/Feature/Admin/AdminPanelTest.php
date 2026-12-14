@@ -343,6 +343,45 @@ class AdminPanelTest extends TestCase
         $this->assertTrue($oldRelease->fresh()->is_latest);
     }
 
+    public function test_admin_can_upload_and_delete_usage_guide_pdf(): void
+    {
+        Storage::fake('releases');
+        config()->set('arcmove.releases_disk', 'releases');
+        config()->set('arcmove.guide_pdf_path', 'releases/Panduan-Penggunaan-ArcMove.pdf');
+
+        // Reject non-PDF upload
+        $badFile = UploadedFile::fake()->create('panduan.txt', 10, 'text/plain');
+        $this->actingAs($this->admin)
+            ->post(route('admin.releases.guide.store'), [
+                'guide_pdf' => $badFile,
+            ])
+            ->assertSessionHasErrors('guide_pdf');
+
+        // Upload valid PDF
+        $pdfFile = UploadedFile::fake()->create('Panduan-ArcMove.pdf', 120, 'application/pdf');
+        $this->actingAs($this->admin)
+            ->post(route('admin.releases.guide.store'), [
+                'guide_pdf' => $pdfFile,
+            ])
+            ->assertRedirect(route('admin.releases.index'))
+            ->assertSessionHas('success');
+
+        Storage::disk('releases')->assertExists('releases/Panduan-Penggunaan-ArcMove.pdf');
+
+        $this->actingAs($this->admin)
+            ->get(route('admin.releases.index'))
+            ->assertOk()
+            ->assertSee('Perbarui Panduan PDF');
+
+        // Delete guide PDF
+        $this->actingAs($this->admin)
+            ->delete(route('admin.releases.guide.destroy'))
+            ->assertRedirect(route('admin.releases.index'))
+            ->assertSessionHas('success');
+
+        Storage::disk('releases')->assertMissing('releases/Panduan-Penggunaan-ArcMove.pdf');
+    }
+
     public function test_admin_can_update_global_app_configs(): void
     {
         $this->actingAs($this->admin)

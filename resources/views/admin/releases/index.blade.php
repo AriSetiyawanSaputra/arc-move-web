@@ -57,6 +57,55 @@
             </form>
         </div>
 
+        {{-- Upload Usage Guide PDF Form --}}
+        <div class="card">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-semibold text-slate-900">Panduan Penggunaan Aplikasi (PDF)</h2>
+                    <p class="mt-1 text-xs text-slate-500">
+                        File <span class="font-mono">.pdf</span> disimpan aman di direktori privat <span class="font-mono">storage/app/releases/</span> dan otomatis tampil bersama tombol unduh APK di halaman pesanan lunas.
+                    </p>
+                </div>
+                @if ($guidePdf)
+                    <span class="badge-success">Tersedia &bull; {{ $guidePdf['formatted_size'] }}</span>
+                @else
+                    <span class="badge-pending">Belum Diunggah</span>
+                @endif
+            </div>
+
+            <form method="POST" action="{{ route('admin.releases.guide.store') }}" enctype="multipart/form-data" class="mt-5 flex flex-wrap items-end justify-between gap-4">
+                @csrf
+                <div class="min-w-[260px] flex-1">
+                    <label for="guide_pdf" class="block text-sm font-medium text-slate-700">
+                        {{ $guidePdf ? 'Ganti File Panduan PDF (.pdf)' : 'Pilih File Panduan PDF (.pdf)' }} <span class="text-rose-600">*</span>
+                    </label>
+                    <input id="guide_pdf" name="guide_pdf" type="file" accept=".pdf,application/pdf" required class="mt-1.5 block w-full text-sm text-slate-700 file:mr-3 file:rounded-xl file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-800">
+                    @error('guide_pdf') <p class="input-error">{{ $message }}</p> @enderror
+                    @if ($guidePdf)
+                        <p class="mt-1.5 text-xs text-slate-500">
+                            Terakhir diperbarui: {{ $guidePdf['updated_at']->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB
+                        </p>
+                    @endif
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button type="submit" class="btn-primary">
+                        {{ $guidePdf ? 'Perbarui Panduan PDF' : 'Unggah Panduan PDF' }}
+                    </button>
+                </div>
+            </form>
+
+            @if ($guidePdf)
+                <div class="mt-4 border-t border-slate-100 pt-3">
+                    <form method="POST" action="{{ route('admin.releases.guide.destroy') }}" onsubmit="return confirm('Hapus file PDF panduan penggunaan? Tombol unduh panduan di halaman pesanan akan disembunyikan sementara.')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn-danger px-3 py-1.5 text-xs">Hapus Panduan PDF</button>
+                    </form>
+                </div>
+            @endif
+        </div>
+
         {{-- Release History Table --}}
         <div class="card">
             <h2 class="text-base font-semibold text-slate-900">Riwayat Rilis APK</h2>

@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreAppReleaseRequest;
+use App\Http\Requests\Admin\UploadGuidePdfRequest;
 use App\Models\AppConfig;
 use App\Models\AppRelease;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -21,10 +23,12 @@ class ReleaseController extends Controller
             ->get();
 
         $appConfig = AppConfig::current();
+        $guidePdf = $this->resolveGuidePdfMetadata();
 
         return view('admin.releases.index', [
             'releases' => $releases,
             'appConfig' => $appConfig,
+            'guidePdf' => $guidePdf,
         ]);
     }
 
@@ -110,5 +114,61 @@ class ReleaseController extends Controller
 
         return redirect()->route('admin.releases.index')
             ->with('success', "Rilis v{$versionName} beserta file APK-nya telah dihapus.");
+    }
+
+    public function storeGuide(UploadGuidePdfRequest $request): RedirectResponse
+    {
+        /** @var UploadedFile $pdfFile */
+        $pdfFile = $request->file('guide_pdf');
+
+        $diskName = (string) config('arcmove.releases_disk', 'releases');
+        $guidePath = ltrim((string) config('arcmove.guide_pdf_path', 'releases/Panduan-Penggunaan-ArcMove.pdf'), '/');
+        $directory = dirname($guidePath);
+        $fileName = basename($guidePath);
+
+        $storedPath = $pdfFile->storeAs($directory === '.' ? '' : $directory, $fileName, $diskName);
+        if (! is_string($storedPath) || $storedPath === '') {
+            return back()->with('error', 'Gagal menyimpan file PDF panduan penggunaan.');
+        }
+
+        return redirect()->route('admin.releases.index')
+            ->with('success', 'File PDF panduan penggunaan berhasil diunggah dan aktif di halaman pesanan.');
+    }
+
+    public function destroyGuide(): RedirectResponse
+    {
+        $diskName = (string) config('arcmove.releases_disk', 'releases');
+        $guidePath = ltrim((string) config('arcmove.guide_pdf_path', 'releases/Panduan-Penggunaan-ArcMove.pdf'), '/');
+
+        if (Storage::disk($diskName)->exists($guidePath)) {
+            Storage::disk($diskName)->delete($guidePath);
+        }
+
+        return redirect()->route('admin.releases.index')
+            ->with('success', 'File PDF panduan penggunaan berhasil dihapus.');
+    }
+
+    /**
+     * @return array{size_bytes: int, formatted_size: string, updated_at: Carbon}|null
+     */
+    private function resolveGuidePdfMetadata(): ?array
+    {
+        $diskName = (string) config('arcmove.releases_disk', 'releases');
+        $guidePath = ltrim((string) config('arcmove.guide_pdf_path', 'releases/Panduan-Penggunaan-ArcMove.pdf'), '/');
+
+        if (! Storage::disk($diskName)->exists($guidePath)) {
+            return null;
+        }
+
+        $sizeBytes = (int) Storage::disk($diskName)->size($guidePath);
+        $lastModified = Storage::disk($diskName)->lastModified($guidePath);
+
+        return [
+            'size_bytes' => $sizeBytes,
+            'formatted_size' => $sizeBytes >= 1048576
+                ? number_format($sizeBytes / 1048576, 2).' MB'
+                : max(1, (int) round($sizeBytes / 1024)).' KB',
+            'updated_at' => Carbon::createFromTimestamp($lastModified),
+        ];
     }
 }

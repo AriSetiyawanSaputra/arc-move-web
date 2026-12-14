@@ -350,6 +350,50 @@ class CheckoutAndMidtransWebhookTest extends TestCase
             ->assertForbidden();
     }
 
+    public function test_paid_order_shows_email_reminder_and_protected_guide_pdf_download(): void
+    {
+        Storage::fake('releases');
+        config()->set('arcmove.releases_disk', 'releases');
+        config()->set('arcmove.guide_pdf_path', 'releases/Panduan-Penggunaan-ArcMove.pdf');
+
+        $package = Package::factory()->create(['price_idr' => 49000]);
+
+        $pendingOrder = Order::factory()->create([
+            'package_id' => $package->id,
+            'status' => Order::STATUS_PENDING,
+        ]);
+
+        $activeLicense = License::factory()->create(['license_key' => 'ARCM-GUIDE-1234-5678']);
+        $paidOrder = Order::factory()->paid($activeLicense)->create([
+            'package_id' => $package->id,
+            'buyer_email' => 'pembeli.panduan@example.com',
+        ]);
+
+        // Before PDF is uploaded -> paid order returns 404 on guide download, pending returns 403
+        $this->get('/order/'.$pendingOrder->access_token.'/guide')->assertForbidden();
+        $this->get('/order/'.$paidOrder->access_token.'/guide')->assertNotFound();
+
+        // Store PDF on private disk
+        Storage::disk('releases')->put('releases/Panduan-Penggunaan-ArcMove.pdf', "%PDF-1.4\nArcMove Guide\n%%EOF");
+
+        // Paid order page displays email reminder and Download Panduan PDF button
+        $this->get('/order/'.$paidOrder->access_token)
+            ->assertOk()
+            ->assertSee('Key Lisensi Anda juga telah dikirim ke email')
+            ->assertSee('pembeli.panduan@example.com')
+            ->assertSee('Download Panduan PDF');
+
+        // Paid order downloads PDF with application/pdf content-type
+        $guideResponse = $this->get('/order/'.$paidOrder->access_token.'/guide');
+        $guideResponse->assertOk();
+        $guideResponse->assertHeader('content-type', 'application/pdf');
+        $guideResponse->assertDownload('Panduan-Penggunaan-ArcMove.pdf');
+
+        // Revoked license cannot download PDF
+        $activeLicense->update(['status' => License::STATUS_REVOKED]);
+        $this->get('/order/'.$paidOrder->access_token.'/guide')->assertForbidden();
+    }
+
     public function test_pending_order_syncs_status_from_midtrans_core_api_and_stays_idempotent_with_webhook(): void
     {
         Mail::fake();

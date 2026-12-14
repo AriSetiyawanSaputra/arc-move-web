@@ -255,32 +255,32 @@
                                     <rect x="43" y="172" width="34" height="17" rx="8" fill="#F59E0B" stroke="#0F172A" stroke-width="1.4" />
                                     <text x="60" y="180.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#0F172A">74%</text>
 
-                                    {{-- Arrow #1 (Terbaik 98% - Electric Sky Blue, Uniform Width): Bc4 -> f7 --}}
+                                    {{-- Arrow #2 (Alternatif 86% - Emerald Green, Uniform Width): Bc4 -> f7 --}}
                                     <path
                                         d="M 106 174 L 210 70"
-                                        fill="none"
-                                        stroke="#38BDF8"
-                                        stroke-width="5.5"
-                                        stroke-linecap="round"
-                                        opacity="0.95"
-                                        marker-end="url(#arrow-best-blue)"
-                                    />
-                                    <rect x="163" y="95" width="34" height="17" rx="8" fill="#38BDF8" stroke="#0F172A" stroke-width="1.4" />
-                                    <text x="180" y="103.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#0F172A">98%</text>
-
-                                    {{-- Arrow #2 (Alternatif 86% - Emerald Green, Uniform Width, L-shaped Knight jump): Nf3 -> g5 --}}
-                                    <path
-                                        d="M 220 220 L 260 220 L 260 152"
                                         fill="none"
                                         stroke="#10B981"
                                         stroke-width="5.5"
                                         stroke-linecap="round"
-                                        stroke-linejoin="round"
                                         opacity="0.92"
                                         marker-end="url(#arrow-alt-green)"
                                     />
-                                    <rect x="243" y="176" width="34" height="17" rx="8" fill="#059669" stroke="#0F172A" stroke-width="1.4" />
-                                    <text x="260" y="184.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#FFFFFF">86%</text>
+                                    <rect x="163" y="95" width="34" height="17" rx="8" fill="#059669" stroke="#0F172A" stroke-width="1.4" />
+                                    <text x="180" y="103.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#FFFFFF">86%</text>
+
+                                    {{-- Arrow #1 (Terbaik 98% - Electric Sky Blue, Uniform Width, L-shaped Knight jump): Nf3 -> g5 --}}
+                                    <path
+                                        d="M 220 220 L 260 220 L 260 152"
+                                        fill="none"
+                                        stroke="#38BDF8"
+                                        stroke-width="5.5"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        opacity="0.95"
+                                        marker-end="url(#arrow-best-blue)"
+                                    />
+                                    <rect x="243" y="176" width="34" height="17" rx="8" fill="#38BDF8" stroke="#0F172A" stroke-width="1.4" />
+                                    <text x="260" y="184.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#0F172A">98%</text>
                                 </g>
                             </svg>
                         </div>

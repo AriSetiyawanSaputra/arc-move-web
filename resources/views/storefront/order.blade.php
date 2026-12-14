@@ -126,7 +126,7 @@
                         <div class="flex-1">
                             <h2 class="text-base font-semibold text-slate-900">Menunggu Konfirmasi Pembayaran</h2>
                             <p class="mt-1 text-sm text-slate-600">
-                                Halaman ini memantau status pembayaran secara otomatis setiap 3 detik. Begitu pembayaran Anda terkonfirmasi lunas, License Key dan tombol unduh APK akan langsung muncul di sini.
+                                Halaman ini memantau status pembayaran secara otomatis setiap 3 detik. Begitu pembayaran Anda terkonfirmasi lunas, License Key, tombol unduh APK, dan panduan penggunaan PDF akan langsung muncul di sini.
                             </p>
 
                             <div class="mt-4 flex flex-wrap items-center gap-3">
@@ -164,14 +164,19 @@
                             <span class="break-all">{{ $order->license->license_key }}</span>
                         </div>
 
-                        <p class="mt-3 text-xs leading-relaxed text-slate-500">
-                            Simpan License Key ini dengan aman. Salinan juga telah dikirim ke <strong>{{ $order->buyer_email }}</strong>. Masa aktif baru mulai berjalan sejak aktivasi pertama kali di perangkat Android Anda.
-                        </p>
+                        <div class="mt-4 flex items-start gap-3 rounded-xl bg-blue-50 p-3.5 text-xs leading-relaxed text-blue-900 ring-1 ring-inset ring-blue-600/20">
+                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                            </svg>
+                            <p>
+                                <strong>Pengingat:</strong> Key Lisensi Anda juga telah dikirim ke email <strong>{{ $order->buyer_email }}</strong> beserta akses halaman Cek Pesanan. Masa aktif baru mulai berjalan sejak aktivasi pertama di perangkat Android Anda.
+                            </p>
+                        </div>
                     </div>
 
-                    {{-- Download APK Card --}}
+                    {{-- Download APK & Panduan PDF Card --}}
                     <div class="card">
-                        <h2 class="text-lg font-semibold text-slate-900">Download Aplikasi ArcMove Android</h2>
+                        <h2 class="text-lg font-semibold text-slate-900">Download Aplikasi &amp; Panduan Penggunaan</h2>
 
                         @if ($latestRelease)
                             <div class="mt-4 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200">
@@ -209,15 +214,28 @@
                             </div>
                         @endif
 
-                        {{-- 3-Step Activation Guide --}}
-                        <div class="mt-6 border-t border-slate-200 pt-5">
-                            <h3 class="text-sm font-semibold text-slate-900">Panduan Instalasi &amp; Aktivasi</h3>
-                            <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
-                                <li>Unduh file <span class="font-mono text-xs text-slate-800">.apk</span> di atas langsung ke HP Android ARM64 Anda.</li>
-                                <li>Buka file APK dan izinkan opsi <em>Install Unknown Apps</em> jika diminta oleh sistem Android.</li>
-                                <li>Buka aplikasi ArcMove, tempel License Key Anda, lalu tekan <strong>Aktifkan</strong>.</li>
-                            </ol>
-                        </div>
+                        {{-- Usage Guide PDF Download --}}
+                        @if ($guidePdf)
+                            <div class="mt-4 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-900">
+                                            Panduan Penggunaan ArcMove
+                                            <span class="ml-1.5 badge-brand">PDF</span>
+                                        </p>
+                                        <p class="mt-1 text-xs text-slate-500">
+                                            Panduan & Aturan lengkap penggunaan ArcMove &bull; Ukuran file: {{ $guidePdf['formatted_size'] }}
+                                        </p>
+                                    </div>
+                                    <a href="{{ route('order.guide', $order->access_token) }}" class="btn-secondary">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                                        </svg>
+                                        Download Panduan PDF
+                                    </a>
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 @else
                     <div class="card border-rose-200 bg-rose-50/60">

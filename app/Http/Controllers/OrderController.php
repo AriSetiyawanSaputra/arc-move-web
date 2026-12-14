@@ -30,10 +30,12 @@ class OrderController extends Controller
         }
 
         $latestRelease = AppRelease::latestRelease();
+        $guidePdf = $this->resolveGuidePdfMetadata();
 
         return view('storefront.order', [
             'order' => $order,
             'latestRelease' => $latestRelease,
+            'guidePdf' => $guidePdf,
         ]);
     }
 
@@ -78,5 +80,50 @@ class OrderController extends Controller
         return Storage::disk($diskName)->download($release->file_path, $downloadName, [
             'Content-Type' => 'application/vnd.android.package-archive',
         ]);
+    }
+
+    public function downloadGuide(string $accessToken): StreamedResponse
+    {
+        $order = Order::query()
+            ->with('license')
+            ->where('access_token', $accessToken)
+            ->firstOrFail();
+
+        if (! $order->isPaid() || $order->license === null || $order->license->isRevoked()) {
+            abort(Response::HTTP_FORBIDDEN, 'Unduhan panduan PDF hanya tersedia untuk pesanan lunas dengan lisensi aktif.');
+        }
+
+        $diskName = (string) config('arcmove.releases_disk', 'releases');
+        $guidePath = ltrim((string) config('arcmove.guide_pdf_path', 'releases/Panduan-Penggunaan-ArcMove.pdf'), '/');
+
+        if (! Storage::disk($diskName)->exists($guidePath)) {
+            abort(Response::HTTP_NOT_FOUND, 'File PDF panduan penggunaan belum tersedia. Silakan hubungi tim dukungan.');
+        }
+
+        return Storage::disk($diskName)->download($guidePath, 'Panduan-Penggunaan-ArcMove.pdf', [
+            'Content-Type' => 'application/pdf',
+        ]);
+    }
+
+    /**
+     * @return array{size_bytes: int, formatted_size: string}|null
+     */
+    private function resolveGuidePdfMetadata(): ?array
+    {
+        $diskName = (string) config('arcmove.releases_disk', 'releases');
+        $guidePath = ltrim((string) config('arcmove.guide_pdf_path', 'releases/Panduan-Penggunaan-ArcMove.pdf'), '/');
+
+        if (! Storage::disk($diskName)->exists($guidePath)) {
+            return null;
+        }
+
+        $sizeBytes = (int) Storage::disk($diskName)->size($guidePath);
+
+        return [
+            'size_bytes' => $sizeBytes,
+            'formatted_size' => $sizeBytes >= 1048576
+                ? number_format($sizeBytes / 1048576, 2).' MB'
+                : max(1, (int) round($sizeBytes / 1024)).' KB',
+        ];
     }
 }

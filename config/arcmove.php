@@ -46,6 +46,7 @@ return [
 
     'releases_disk' => env('ARCMOVE_RELEASES_DISK', 'releases'),
     'releases_dir' => env('ARCMOVE_RELEASES_DIR', 'releases'),
+    'guide_pdf_path' => env('ARCMOVE_GUIDE_PDF_PATH', 'releases/Panduan-Penggunaan-ArcMove.pdf'),
 
     /*
     |--------------------------------------------------------------------------

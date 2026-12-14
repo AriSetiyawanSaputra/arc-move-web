@@ -27,6 +27,7 @@ Route::get('/order/{accessToken}/status', [OrderController::class, 'status'])
     ->middleware('throttle:order-status')
     ->name('order.status');
 Route::get('/order/{accessToken}/download', [OrderController::class, 'download'])->name('order.download');
+Route::get('/order/{accessToken}/guide', [OrderController::class, 'downloadGuide'])->name('order.guide');
 
 Route::get('/cek-pesanan', [OrderLookupController::class, 'show'])->name('order.lookup.show');
 Route::post('/cek-pesanan', [OrderLookupController::class, 'search'])
@@ -73,9 +74,11 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::post('/packages/{package}/toggle-active', [AdminPackageController::class, 'toggleActive'])->name('packages.toggle-active');
         Route::delete('/packages/{package}', [AdminPackageController::class, 'destroy'])->name('packages.destroy');
 
-        // Manajemen Rilis APK
+        // Manajemen Rilis APK & Panduan PDF
         Route::get('/releases', [AdminReleaseController::class, 'index'])->name('releases.index');
         Route::post('/releases', [AdminReleaseController::class, 'store'])->name('releases.store');
+        Route::post('/releases/guide', [AdminReleaseController::class, 'storeGuide'])->name('releases.guide.store');
+        Route::delete('/releases/guide', [AdminReleaseController::class, 'destroyGuide'])->name('releases.guide.destroy');
         Route::post('/releases/{release}/set-latest', [AdminReleaseController::class, 'setLatest'])->name('releases.set-latest');
         Route::delete('/releases/{release}', [AdminReleaseController::class, 'destroy'])->name('releases.destroy');
 
