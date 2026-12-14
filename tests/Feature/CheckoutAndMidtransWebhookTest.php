@@ -8,6 +8,7 @@ use App\Models\AppRelease;
 use App\Models\License;
 use App\Models\Order;
 use App\Models\Package;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
@@ -29,6 +30,7 @@ class CheckoutAndMidtransWebhookTest extends TestCase
         config()->set('midtrans.client_key', 'SB-Mid-client-test-key');
         config()->set('midtrans.is_production', false);
         config()->set('midtrans.snap_api_url', 'https://app.sandbox.midtrans.com/snap/v1/transactions');
+        config()->set('midtrans.core_api_url', 'https://api.sandbox.midtrans.com/v2');
 
         AppConfig::current();
     }
@@ -346,5 +348,196 @@ class CheckoutAndMidtransWebhookTest extends TestCase
         $activeLicense->update(['status' => License::STATUS_REVOKED]);
         $this->get('/order/'.$paidOrder->access_token.'/download')
             ->assertForbidden();
+    }
+
+    public function test_pending_order_syncs_status_from_midtrans_core_api_and_stays_idempotent_with_webhook(): void
+    {
+        Mail::fake();
+
+        $package = Package::factory()->create([
+            'name' => 'Akses 30 Hari',
+            'duration_days' => 30,
+            'is_lifetime' => false,
+            'price_idr' => 49000,
+        ]);
+
+        $order = Order::factory()->create([
+            'package_id' => $package->id,
+            'order_code' => 'ARCM-20261214-SYNC01',
+            'buyer_email' => 'pembeli@example.com',
+            'amount_idr' => 49000,
+            'status' => Order::STATUS_PENDING,
+            'midtrans_snap_token' => 'snap-token-sync-001',
+        ]);
+
+        Http::fake([
+            'https://api.sandbox.midtrans.com/v2/ARCM-20261214-SYNC01/status' => Http::response([
+                'status_code' => '200',
+                'status_message' => 'Success, transaction is found',
+                'transaction_id' => 'midtrans-sync-tx-001',
+                'order_id' => 'ARCM-20261214-SYNC01',
+                'gross_amount' => '49000.00',
+                'payment_type' => 'qris',
+                'transaction_status' => 'settlement',
+                'fraud_status' => 'accept',
+            ], 200),
+        ]);
+
+        $this->getJson('/order/'.$order->access_token.'/status?sync=1')
+            ->assertOk()
+            ->assertJson([
+                'status' => Order::STATUS_PAID,
+                'is_paid' => true,
+                'has_license' => true,
+            ]);
+
+        $order->refresh();
+        $this->assertSame(Order::STATUS_PAID, $order->status);
+        $this->assertSame('qris', $order->payment_type);
+        $this->assertSame('midtrans-sync-tx-001', $order->midtrans_transaction_id);
+        $this->assertNotNull($order->license_id);
+        $this->assertDatabaseCount('licenses', 1);
+        Mail::assertSent(OrderFulfilledMail::class, 1);
+
+        // If Midtrans webhook arrives afterwards, it must stay idempotent without issuing a second license or email
+        $this->postJson('/api/webhooks/midtrans', [
+            'order_id' => $order->order_code,
+            'status_code' => '200',
+            'gross_amount' => '49000.00',
+            'signature_key' => $this->signMidtrans($order->order_code, '200', '49000.00'),
+            'transaction_status' => 'settlement',
+            'payment_type' => 'qris',
+            'transaction_id' => 'midtrans-sync-tx-001',
+        ])->assertOk();
+
+        $this->assertDatabaseCount('licenses', 1);
+        Mail::assertSent(OrderFulfilledMail::class, 1);
+    }
+
+    public function test_pending_order_status_sync_handles_midtrans_404_and_amount_mismatch_safely(): void
+    {
+        $package = Package::factory()->create(['price_idr' => 49000]);
+
+        $notFoundOrder = Order::factory()->create([
+            'package_id' => $package->id,
+            'order_code' => 'ARCM-20261214-SYNC44',
+            'amount_idr' => 49000,
+            'status' => Order::STATUS_PENDING,
+            'midtrans_snap_token' => 'snap-token-404',
+        ]);
+
+        $mismatchOrder = Order::factory()->create([
+            'package_id' => $package->id,
+            'order_code' => 'ARCM-20261214-SYNC99',
+            'amount_idr' => 49000,
+            'status' => Order::STATUS_PENDING,
+            'midtrans_snap_token' => 'snap-token-mismatch',
+        ]);
+
+        Http::fake([
+            'https://api.sandbox.midtrans.com/v2/ARCM-20261214-SYNC44/status' => Http::response([
+                'status_code' => '404',
+                'status_message' => "Transaction doesn't exist.",
+            ], 200),
+            'https://api.sandbox.midtrans.com/v2/ARCM-20261214-SYNC99/status' => Http::response([
+                'status_code' => '200',
+                'order_id' => 'ARCM-20261214-SYNC99',
+                'gross_amount' => '1000.00',
+                'transaction_status' => 'settlement',
+            ], 200),
+        ]);
+
+        $this->getJson('/order/'.$notFoundOrder->access_token.'/status?sync=1')
+            ->assertOk()
+            ->assertJson(['status' => Order::STATUS_PENDING, 'is_paid' => false]);
+
+        $this->getJson('/order/'.$mismatchOrder->access_token.'/status?sync=1')
+            ->assertOk()
+            ->assertJson(['status' => Order::STATUS_PENDING, 'is_paid' => false]);
+
+        $this->assertDatabaseCount('licenses', 0);
+    }
+
+    public function test_admin_can_manually_sync_order_status_from_midtrans(): void
+    {
+        Mail::fake();
+
+        $admin = User::factory()->create();
+        $package = Package::factory()->create(['price_idr' => 119000, 'duration_days' => 90]);
+        $order = Order::factory()->create([
+            'package_id' => $package->id,
+            'order_code' => 'ARCM-20261214-ADMSYN',
+            'amount_idr' => 119000,
+            'status' => Order::STATUS_PENDING,
+        ]);
+
+        Http::fake([
+            'https://api.sandbox.midtrans.com/v2/ARCM-20261214-ADMSYN/status' => Http::response([
+                'status_code' => '200',
+                'order_id' => 'ARCM-20261214-ADMSYN',
+                'gross_amount' => '119000.00',
+                'payment_type' => 'bank_transfer',
+                'transaction_id' => 'midtrans-admin-sync-01',
+                'transaction_status' => 'settlement',
+            ], 200),
+        ]);
+
+        $this->actingAs($admin)
+            ->post('/admin/orders/'.$order->id.'/sync-status')
+            ->assertRedirect();
+
+        $order->refresh();
+        $this->assertSame(Order::STATUS_PAID, $order->status);
+        $this->assertNotNull($order->license_id);
+        Mail::assertSent(OrderFulfilledMail::class, 1);
+    }
+
+    public function test_checkout_sends_x_append_notification_header_only_for_public_https_urls(): void
+    {
+        $package = Package::factory()->create(['price_idr' => 49000]);
+
+        Http::fake([
+            'https://app.sandbox.midtrans.com/snap/v1/transactions' => Http::response([
+                'token' => 'snap-token-header-check',
+            ], 201),
+        ]);
+
+        // Public HTTPS URL -> header X-Append-Notification sent
+        config()->set('app.url', 'https://arcmove.web.id');
+        url()->forceRootUrl('https://arcmove.web.id');
+
+        $this->postJson('/checkout', [
+            'package_id' => $package->id,
+            'buyer_email' => 'https@example.com',
+            'buyer_whatsapp' => '081234567890',
+            'agreed_terms' => true,
+        ])->assertCreated();
+
+        Http::assertSent(function ($request): bool {
+            return $request->hasHeader('X-Append-Notification', 'https://arcmove.web.id/api/webhooks/midtrans');
+        });
+
+        // Localhost URL -> header must not be sent
+        Http::fake([
+            'https://app.sandbox.midtrans.com/snap/v1/transactions' => Http::response([
+                'token' => 'snap-token-local-check',
+            ], 201),
+        ]);
+
+        config()->set('app.url', 'http://localhost');
+        url()->forceRootUrl('http://localhost');
+
+        $this->postJson('/checkout', [
+            'package_id' => $package->id,
+            'buyer_email' => 'local@example.com',
+            'buyer_whatsapp' => '081234567891',
+            'agreed_terms' => true,
+        ])->assertCreated();
+
+        Http::assertSent(function ($request): bool {
+            return ! $request->hasHeader('X-Append-Notification');
+        });
+
+        url()->forceRootUrl(null);
     }
 }

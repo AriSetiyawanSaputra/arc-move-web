@@ -5,7 +5,9 @@ namespace App\Services;
 use App\Models\Order;
 use App\Models\Package;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use RuntimeException;
+use Throwable;
 
 class MidtransService
 {
@@ -44,11 +46,19 @@ class MidtransService
             ],
         ];
 
-        $response = Http::withBasicAuth($serverKey, '')
+        $request = Http::withBasicAuth($serverKey, '')
             ->acceptJson()
             ->asJson()
-            ->timeout(15)
-            ->post($snapApiUrl, $payload);
+            ->timeout(15);
+
+        $notificationUrl = $this->resolvePublicWebhookUrl();
+        if ($notificationUrl !== null) {
+            $request = $request->withHeaders([
+                'X-Append-Notification' => $notificationUrl,
+            ]);
+        }
+
+        $response = $request->post($snapApiUrl, $payload);
 
         if ($response->failed()) {
             $errorDetail = $response->json('error_messages.0')
@@ -64,6 +74,101 @@ class MidtransService
         }
 
         return $snapToken;
+    }
+
+    /**
+     * Ambil status transaksi terbaru langsung dari Midtrans Core Status API (server-to-server).
+     *
+     * @return array<string, mixed>|null
+     */
+    public function getTransactionStatus(string $orderCode): ?array
+    {
+        $serverKey = (string) config('midtrans.server_key');
+        if ($serverKey === '' || $orderCode === '') {
+            return null;
+        }
+
+        $baseUrl = rtrim((string) config('midtrans.core_api_url'), '/');
+        if ($baseUrl === '') {
+            return null;
+        }
+
+        $url = $baseUrl.'/'.rawurlencode($orderCode).'/status';
+
+        try {
+            $response = Http::withBasicAuth($serverKey, '')
+                ->acceptJson()
+                ->timeout(8)
+                ->get($url);
+        } catch (Throwable $exception) {
+            Log::warning('Midtrans status API request failed.', [
+                'order_code' => $orderCode,
+                'error' => $exception->getMessage(),
+            ]);
+
+            return null;
+        }
+
+        $data = $response->json();
+        if (! is_array($data)) {
+            Log::warning('Midtrans status API returned non-JSON response.', [
+                'order_code' => $orderCode,
+                'http_status' => $response->status(),
+            ]);
+
+            return null;
+        }
+
+        $statusCode = (string) ($data['status_code'] ?? $response->status());
+
+        // 404 dari Midtrans berarti pembeli belum memilih metode bayar di popup Snap.
+        if ($statusCode === '404' || $response->status() === 404) {
+            return null;
+        }
+
+        if ($response->failed() || empty($data['transaction_status'])) {
+            Log::warning('Midtrans status API returned unsuccessful payload.', [
+                'order_code' => $orderCode,
+                'http_status' => $response->status(),
+                'status_code' => $statusCode,
+                'status_message' => $data['status_message'] ?? null,
+            ]);
+
+            return null;
+        }
+
+        return $data;
+    }
+
+    /**
+     * Pastikan URL webhook yang dikirim via X-Append-Notification adalah URL HTTPS publik.
+     */
+    private function resolvePublicWebhookUrl(): ?string
+    {
+        $url = route('api.webhooks.midtrans');
+        $parsed = parse_url($url);
+
+        if (! is_array($parsed)) {
+            return null;
+        }
+
+        $scheme = strtolower((string) ($parsed['scheme'] ?? ''));
+        $host = strtolower((string) ($parsed['host'] ?? ''));
+
+        if ($scheme !== 'https' || $host === '') {
+            return null;
+        }
+
+        if (
+            in_array($host, ['localhost', '127.0.0.1', '::1'], true)
+            || str_ends_with($host, '.test')
+            || str_ends_with($host, '.local')
+            || str_ends_with($host, '.localhost')
+        ) {
+            return null;
+        }
+
+        return $url;
     }
 
     /**

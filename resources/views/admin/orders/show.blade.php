@@ -5,6 +5,12 @@
 
 @section('header_actions')
     <a href="{{ route('admin.orders.index') }}" class="btn-secondary px-3 py-2 text-xs">&larr; Daftar Pesanan</a>
+    <form method="POST" action="{{ route('admin.orders.sync-status', $order) }}" class="inline">
+        @csrf
+        <button type="submit" class="btn-secondary px-3 py-2 text-xs">
+            Sinkronkan Status Midtrans
+        </button>
+    </form>
     <a href="{{ route('order.show', $order->access_token) }}" target="_blank" class="btn-secondary px-3 py-2 text-xs">
         Halaman Pembeli &nearr;
     </a>

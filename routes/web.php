@@ -61,6 +61,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         // Manajemen Pesanan
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
+        Route::post('/orders/{order}/sync-status', [AdminOrderController::class, 'syncStatus'])->name('orders.sync-status');
         Route::post('/orders/{order}/resend-email', [AdminOrderController::class, 'resendEmail'])->name('orders.resend-email');
 
         // Manajemen Paket Harga

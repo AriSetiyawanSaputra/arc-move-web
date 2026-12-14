@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\OrderFulfilledMail;
 use App\Models\Order;
+use App\Services\MidtransWebhookService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -13,6 +14,10 @@ use Throwable;
 
 class OrderController extends Controller
 {
+    public function __construct(
+        private readonly MidtransWebhookService $webhookService,
+    ) {}
+
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('search', ''));
@@ -57,6 +62,24 @@ class OrderController extends Controller
         return view('admin.orders.show', [
             'order' => $order,
         ]);
+    }
+
+    public function syncStatus(Order $order): RedirectResponse
+    {
+        $previousStatus = $order->status;
+
+        $syncedOrder = $this->webhookService->syncOrderStatus(
+            order: $order,
+            throttleSeconds: 0,
+            requireSnapToken: false,
+            onlyWhenPending: false,
+        );
+
+        if ($syncedOrder->status !== $previousStatus) {
+            return back()->with('success', "Status pesanan {$order->order_code} diperbarui dari {$previousStatus} menjadi {$syncedOrder->status}.");
+        }
+
+        return back()->with('success', "Sinkronisasi Midtrans selesai. Status pesanan {$order->order_code} saat ini: {$syncedOrder->status}.");
     }
 
     public function resendEmail(Order $order): RedirectResponse

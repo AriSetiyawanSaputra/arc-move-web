@@ -21,4 +21,10 @@ return [
             : 'https://app.sandbox.midtrans.com/snap/v1/transactions'
     ),
 
+    'core_api_url' => env('MIDTRANS_CORE_API_URL') ?: (
+        $isProduction
+            ? 'https://api.midtrans.com/v2'
+            : 'https://api.sandbox.midtrans.com/v2'
+    ),
+
 ];

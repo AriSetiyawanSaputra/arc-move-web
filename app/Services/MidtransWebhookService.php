@@ -5,7 +5,9 @@ namespace App\Services;
 use App\Mail\OrderFulfilledMail;
 use App\Models\License;
 use App\Models\Order;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
@@ -29,10 +31,14 @@ class MidtransWebhookService
         $statusCode = (string) ($payload['status_code'] ?? '');
         $grossAmount = (string) ($payload['gross_amount'] ?? '');
         $signatureKey = (string) ($payload['signature_key'] ?? '');
-        $transactionStatus = strtolower((string) ($payload['transaction_status'] ?? ''));
-        $fraudStatus = strtolower((string) ($payload['fraud_status'] ?? ''));
 
         if (! $this->midtransService->verifySignature($orderId, $statusCode, $grossAmount, $signatureKey)) {
+            Log::warning('Midtrans webhook rejected: invalid signature.', [
+                'order_code' => $orderId,
+                'status_code' => $statusCode,
+                'gross_amount' => $grossAmount,
+            ]);
+
             return [
                 'status_code' => Response::HTTP_FORBIDDEN,
                 'payload' => [
@@ -43,6 +49,67 @@ class MidtransWebhookService
             ];
         }
 
+        return $this->processVerifiedPayload($payload, 'webhook');
+    }
+
+    /**
+     * Sinkronkan status order langsung dari Midtrans Core Status API (server-to-server)
+     * sebagai fallback aman ketika webhook terlambat, terblokir firewall hosting, atau di lokal.
+     */
+    public function syncOrderStatus(
+        Order $order,
+        int $throttleSeconds = 5,
+        bool $requireSnapToken = true,
+        bool $onlyWhenPending = true,
+    ): Order {
+        if ($onlyWhenPending && ! $order->isPending()) {
+            return $order;
+        }
+
+        if ($requireSnapToken && empty($order->midtrans_snap_token)) {
+            return $order;
+        }
+
+        if ($throttleSeconds > 0) {
+            $cacheKey = "midtrans:status-sync:{$order->id}";
+            if (! Cache::add($cacheKey, true, now()->addSeconds($throttleSeconds))) {
+                return $order;
+            }
+        }
+
+        $statusPayload = $this->midtransService->getTransactionStatus($order->order_code);
+        if ($statusPayload === null) {
+            return $order;
+        }
+
+        $returnedOrderId = (string) ($statusPayload['order_id'] ?? '');
+        if ($returnedOrderId !== $order->order_code) {
+            Log::warning('Midtrans status sync ignored: order_id mismatch.', [
+                'expected_order_code' => $order->order_code,
+                'returned_order_code' => $returnedOrderId,
+            ]);
+
+            return $order;
+        }
+
+        $this->processVerifiedPayload($statusPayload, 'status_api');
+
+        return $order->fresh(['package', 'license']) ?? $order;
+    }
+
+    /**
+     * Proses payload Midtrans yang telah terverifikasi (baik dari webhook maupun Status API).
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array{status_code: int, payload: array<string, mixed>}
+     */
+    private function processVerifiedPayload(array $payload, string $source): array
+    {
+        $orderId = (string) ($payload['order_id'] ?? '');
+        $grossAmount = (string) ($payload['gross_amount'] ?? '');
+        $transactionStatus = strtolower((string) ($payload['transaction_status'] ?? ''));
+        $fraudStatus = strtolower((string) ($payload['fraud_status'] ?? ''));
+
         $fulfilledOrder = null;
 
         $txResult = DB::transaction(function () use (
@@ -51,6 +118,7 @@ class MidtransWebhookService
             $transactionStatus,
             $fraudStatus,
             $payload,
+            $source,
             &$fulfilledOrder,
         ): array {
             $order = Order::query()
@@ -60,6 +128,11 @@ class MidtransWebhookService
                 ->first();
 
             if ($order === null) {
+                Log::warning('Midtrans payload rejected: order not found.', [
+                    'source' => $source,
+                    'order_code' => $orderId,
+                ]);
+
                 return [
                     'status_code' => Response::HTTP_NOT_FOUND,
                     'payload' => [
@@ -71,6 +144,13 @@ class MidtransWebhookService
             }
 
             if (! $this->midtransService->amountsMatch((int) $order->amount_idr, $grossAmount)) {
+                Log::warning('Midtrans payload rejected: gross_amount mismatch.', [
+                    'source' => $source,
+                    'order_code' => $orderId,
+                    'expected_amount_idr' => (int) $order->amount_idr,
+                    'gross_amount' => $grossAmount,
+                ]);
+
                 return [
                     'status_code' => Response::HTTP_UNPROCESSABLE_ENTITY,
                     'payload' => [
@@ -120,6 +200,13 @@ class MidtransWebhookService
 
                 $fulfilledOrder = $order->fresh(['package', 'license']);
 
+                Log::info('Midtrans payment confirmed and license issued.', [
+                    'source' => $source,
+                    'order_code' => $order->order_code,
+                    'payment_type' => $order->payment_type,
+                    'license_id' => $license->id,
+                ]);
+
                 return [
                     'status_code' => Response::HTTP_OK,
                     'payload' => [
@@ -129,7 +216,7 @@ class MidtransWebhookService
                 ];
             }
 
-            if (in_array($transactionStatus, ['refund', 'partial_refund', 'chargeback'], true)) {
+            if (in_array($transactionStatus, ['refund', 'partial_refund', 'chargeback', 'partial_chargeback'], true)) {
                 $order->status = Order::STATUS_REFUNDED;
                 $order->save();
 
@@ -141,6 +228,12 @@ class MidtransWebhookService
                             'session_token_hash' => null,
                         ]);
                 }
+
+                Log::info('Midtrans refund processed and linked license revoked.', [
+                    'source' => $source,
+                    'order_code' => $order->order_code,
+                    'transaction_status' => $transactionStatus,
+                ]);
 
                 return [
                     'status_code' => Response::HTTP_OK,

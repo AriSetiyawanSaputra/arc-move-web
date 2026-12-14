@@ -11,6 +11,22 @@ class MidtransWebhookRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $normalized = [];
+
+        foreach (['status_code', 'gross_amount'] as $field) {
+            $value = $this->input($field);
+            if (is_int($value) || is_float($value)) {
+                $normalized[$field] = (string) $value;
+            }
+        }
+
+        if ($normalized !== []) {
+            $this->merge($normalized);
+        }
+    }
+
     /**
      * @return array<string, list<string>>
      */

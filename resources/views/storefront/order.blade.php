@@ -33,28 +33,48 @@
         @if ($order->isPending())
             x-data="{
                 pollInterval: null,
+                checking: false,
+                checkFeedback: '',
                 init() {
-                    this.pollInterval = setInterval(async () => {
-                        try {
-                            const res = await fetch('{{ route('order.status', $order->access_token) }}', {
-                                headers: { 'Accept': 'application/json' },
-                            });
-                            if (!res.ok) return;
-                            const data = await res.json();
-                            if (data.status && data.status !== 'pending') {
-                                clearInterval(this.pollInterval);
-                                window.location.reload();
-                            }
-                        } catch {}
-                    }, 3000);
+                    this.pollInterval = setInterval(() => this.checkStatus(false), 3000);
+                },
+                async checkStatus(manual = false) {
+                    if (manual) {
+                        this.checking = true;
+                        this.checkFeedback = '';
+                    }
+                    try {
+                        const url = '{{ route('order.status', $order->access_token) }}' + (manual ? '?sync=1' : '');
+                        const res = await fetch(url, {
+                            headers: { 'Accept': 'application/json' },
+                        });
+                        if (!res.ok) return;
+                        const data = await res.json();
+                        if (data.status && data.status !== 'pending') {
+                            clearInterval(this.pollInterval);
+                            window.location.reload();
+                            return;
+                        }
+                        if (manual) {
+                            this.checkFeedback = 'Pembayaran belum terkonfirmasi lunas oleh Midtrans. Coba lagi beberapa saat setelah transaksi selesai.';
+                        }
+                    } catch {
+                        if (manual) {
+                            this.checkFeedback = 'Gagal memeriksa status. Silakan coba kembali.';
+                        }
+                    } finally {
+                        if (manual) {
+                            this.checking = false;
+                        }
+                    }
                 },
                 payNow() {
                     if (window.snap && @js($order->midtrans_snap_token)) {
                         window.snap.pay(@js($order->midtrans_snap_token), {
-                            onSuccess: () => window.location.reload(),
-                            onPending: () => {},
+                            onSuccess: () => this.checkStatus(true),
+                            onPending: () => this.checkStatus(true),
                             onError: () => {},
-                            onClose: () => {},
+                            onClose: () => this.checkStatus(true),
                         });
                     }
                 }
@@ -109,13 +129,17 @@
                                 Halaman ini memantau status pembayaran secara otomatis setiap 3 detik. Begitu pembayaran Anda terkonfirmasi lunas, License Key dan tombol unduh APK akan langsung muncul di sini.
                             </p>
 
-                            @if ($order->midtrans_snap_token)
-                                <div class="mt-4">
+                            <div class="mt-4 flex flex-wrap items-center gap-3">
+                                @if ($order->midtrans_snap_token)
                                     <button type="button" @click="payNow()" class="btn-primary">
                                         Lanjutkan Pembayaran
                                     </button>
-                                </div>
-                            @endif
+                                @endif
+                                <button type="button" @click="checkStatus(true)" :disabled="checking" class="btn-secondary">
+                                    <span x-text="checking ? 'Memeriksa...' : 'Cek Status Pembayaran'">Cek Status Pembayaran</span>
+                                </button>
+                            </div>
+                            <p x-show="checkFeedback" x-cloak x-text="checkFeedback" class="mt-3 text-xs text-amber-800"></p>
                         </div>
                     </div>
                 </div>
