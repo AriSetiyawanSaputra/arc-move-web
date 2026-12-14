@@ -17,17 +17,25 @@ class OrderLookupController extends Controller
     public function search(LookupOrderRequest $request): RedirectResponse
     {
         $validated = $request->validated();
+        $code = $validated['order_code'];
+        $email = $validated['buyer_email'];
 
         $order = Order::query()
-            ->where('order_code', $validated['order_code'])
-            ->whereRaw('LOWER(buyer_email) = ?', [$validated['buyer_email']])
+            ->whereRaw('LOWER(TRIM(buyer_email)) = ?', [$email])
+            ->where(function ($query) use ($code): void {
+                $query->whereRaw('UPPER(TRIM(order_code)) = ?', [$code])
+                    ->orWhereHas('license', function ($licenseQuery) use ($code): void {
+                        $licenseQuery->whereRaw('UPPER(TRIM(license_key)) = ?', [$code]);
+                    });
+            })
+            ->latest('id')
             ->first();
 
         if ($order === null) {
             return back()
                 ->withInput($request->only('order_code', 'buyer_email'))
                 ->withErrors([
-                    'order_code' => 'Pesanan tidak ditemukan. Pastikan Nomor Pesanan dan Email pembeli sesuai.',
+                    'order_code' => 'Pesanan tidak ditemukan. Pastikan Nomor Pesanan / License Key dan Email pembeli sesuai.',
                 ]);
         }
 

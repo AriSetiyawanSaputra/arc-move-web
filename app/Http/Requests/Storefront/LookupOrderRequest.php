@@ -13,13 +13,23 @@ class LookupOrderRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
+        $orderCode = $this->input('order_code');
+        if (is_string($orderCode)) {
+            $orderCode = preg_replace('/[\p{Z}\p{Cf}\s]+/u', '', $orderCode) ?? $orderCode;
+            $orderCode = ltrim($orderCode, '#');
+            $orderCode = strtoupper($orderCode);
+        }
+
+        $buyerEmail = $this->input('buyer_email');
+        if (is_string($buyerEmail)) {
+            $buyerEmail = preg_replace('/[\p{Cf}]+/u', '', $buyerEmail) ?? $buyerEmail;
+            $buyerEmail = preg_replace('/^[\p{Z}\s]+|[\p{Z}\s]+$/u', '', $buyerEmail) ?? trim($buyerEmail);
+            $buyerEmail = strtolower($buyerEmail);
+        }
+
         $this->merge([
-            'order_code' => is_string($this->input('order_code'))
-                ? strtoupper(trim($this->input('order_code')))
-                : $this->input('order_code'),
-            'buyer_email' => is_string($this->input('buyer_email'))
-                ? strtolower(trim($this->input('buyer_email')))
-                : $this->input('buyer_email'),
+            'order_code' => $orderCode,
+            'buyer_email' => $buyerEmail,
         ]);
     }
 

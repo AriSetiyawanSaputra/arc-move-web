@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AppConfig;
+use App\Models\License;
 use App\Models\Order;
 use App\Models\Package;
 use Database\Seeders\DatabaseSeeder;
@@ -93,6 +94,29 @@ class StorefrontAndLegalTest extends TestCase
         $this->post('/cek-pesanan', [
             'order_code' => 'ARCM-20261214-ABC123',
             'buyer_email' => 'salah@example.com',
+        ])->assertSessionHasErrors('order_code');
+
+        // Also supports pasted # prefix / Unicode whitespace and lookup by License Key + matching email
+        $license = License::factory()->create(['license_key' => 'ARCM-2345-6789-ABCD']);
+        $paidOrder = Order::factory()->paid($license)->create([
+            'package_id' => $package->id,
+            'order_code' => 'ARCM-20261214-KEY123',
+            'buyer_email' => 'pemilik@example.com',
+        ]);
+
+        $this->post('/cek-pesanan', [
+            'order_code' => " #arcm-20261214-key123\u{00A0} ",
+            'buyer_email' => " PEMILIK@EXAMPLE.COM\u{200B} ",
+        ])->assertRedirect(route('order.show', ['accessToken' => $paidOrder->access_token]));
+
+        $this->post('/cek-pesanan', [
+            'order_code' => 'arcm-2345-6789-abcd',
+            'buyer_email' => 'pemilik@example.com',
+        ])->assertRedirect(route('order.show', ['accessToken' => $paidOrder->access_token]));
+
+        $this->post('/cek-pesanan', [
+            'order_code' => 'ARCM-2345-6789-ABCD',
+            'buyer_email' => 'oranglain@example.com',
         ])->assertSessionHasErrors('order_code');
     }
 

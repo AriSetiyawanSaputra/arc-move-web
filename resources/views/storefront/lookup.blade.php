@@ -16,7 +16,7 @@
 
                 <div>
                     <label for="order_code" class="block text-sm font-medium text-slate-700">
-                        Nomor Pesanan <span class="text-rose-600">*</span>
+                        Nomor Pesanan atau License Key <span class="text-rose-600">*</span>
                     </label>
                     <input
                         id="order_code"
@@ -24,7 +24,7 @@
                         type="text"
                         required
                         value="{{ old('order_code') }}"
-                        placeholder="ARCM-20261214-XXXXXX"
+                        placeholder="ARCM-20261214-XXXXXX atau ARCM-XXXX-XXXX-XXXX"
                         class="input-field mt-1.5 font-mono uppercase"
                     >
                     @error('order_code')
