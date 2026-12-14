@@ -46,6 +46,15 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by($request->ip());
         });
 
+        RateLimiter::for('admin-login', function (Request $request): array {
+            $email = strtolower(trim((string) $request->input('email', '')));
+
+            return [
+                Limit::perMinute(5)->by($email.'|'.$request->ip()),
+                Limit::perMinute(15)->by($request->ip()),
+            ];
+        });
+
         View::composer(['layouts.public', 'legal.*', 'storefront.*'], function (BladeView $view): void {
             if (! array_key_exists('appConfig', $view->getData()) && Schema::hasTable('app_configs')) {
                 $view->with('appConfig', AppConfig::current());

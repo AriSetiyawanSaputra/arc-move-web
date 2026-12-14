@@ -1,0 +1,129 @@
+@extends('layouts.admin')
+
+@section('title', 'Manajemen Rilis APK — ArcMove Admin')
+@section('page_title', 'Manajemen Rilis APK')
+
+@section('header_actions')
+    <a href="{{ route('admin.settings.index') }}" class="btn-secondary px-3 py-2 text-xs">Pengaturan Aplikasi &rarr;</a>
+@endsection
+
+@section('content')
+    <div class="space-y-6">
+        {{-- Upload New APK Form --}}
+        <div class="card">
+            <h2 class="text-base font-semibold text-slate-900">Unggah Rilis APK Baru</h2>
+            <p class="mt-1 text-xs text-slate-500">
+                File <span class="font-mono">.apk</span> disimpan aman di direktori privat <span class="font-mono">storage/app/releases/</span>. Ukuran file dan hash SHA-256 dihitung otomatis oleh server.
+            </p>
+
+            <form method="POST" action="{{ route('admin.releases.store') }}" enctype="multipart/form-data" class="mt-5 space-y-5">
+                @csrf
+
+                <div class="grid gap-5 sm:grid-cols-3">
+                    <div>
+                        <label for="version_code" class="block text-sm font-medium text-slate-700">Version Code <span class="text-rose-600">*</span></label>
+                        <input id="version_code" name="version_code" type="number" min="1" required value="{{ old('version_code', ($releases->first()?->version_code ?? 1) + 1) }}" class="input-field mt-1.5 font-mono">
+                        @error('version_code') <p class="input-error">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
+                        <label for="version_name" class="block text-sm font-medium text-slate-700">Version Name <span class="text-rose-600">*</span></label>
+                        <input id="version_name" name="version_name" type="text" required value="{{ old('version_name') }}" placeholder="2.0.0" class="input-field mt-1.5 font-mono">
+                        @error('version_name') <p class="input-error">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div>
+                        <label for="apk_file" class="block text-sm font-medium text-slate-700">File APK (.apk) <span class="text-rose-600">*</span></label>
+                        <input id="apk_file" name="apk_file" type="file" accept=".apk,application/vnd.android.package-archive" required class="mt-1.5 block w-full text-sm text-slate-700 file:mr-3 file:rounded-xl file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-800">
+                        @error('apk_file') <p class="input-error">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+
+                <div>
+                    <label for="release_notes" class="block text-sm font-medium text-slate-700">Catatan Rilis (Opsional)</label>
+                    <textarea id="release_notes" name="release_notes" rows="3" placeholder="Ringkasan pembaruan versi ini..." class="input-field mt-1.5">{{ old('release_notes') }}</textarea>
+                    @error('release_notes') <p class="input-error">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <label class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700">
+                        <input type="hidden" name="set_as_latest" value="0">
+                        <input type="checkbox" name="set_as_latest" value="1" @checked(old('set_as_latest', true)) class="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                        <span>Tetapkan langsung sebagai rilis unduhan terbaru (<span class="font-mono text-xs">is_latest</span>)</span>
+                    </label>
+
+                    <button type="submit" class="btn-primary">Unggah Rilis APK</button>
+                </div>
+            </form>
+        </div>
+
+        {{-- Release History Table --}}
+        <div class="card">
+            <h2 class="text-base font-semibold text-slate-900">Riwayat Rilis APK</h2>
+
+            <div class="mt-4 overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200 text-sm">
+                    <thead>
+                        <tr class="text-left text-xs font-medium uppercase tracking-wider text-slate-500">
+                            <th class="pb-3 pr-4">Versi</th>
+                            <th class="pb-3 pr-4">Ukuran &amp; SHA-256</th>
+                            <th class="pb-3 pr-4">Catatan Rilis</th>
+                            <th class="pb-3 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @forelse ($releases as $release)
+                            <tr class="align-top">
+                                <td class="py-4 pr-4 whitespace-nowrap">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-mono text-sm font-bold text-slate-900">v{{ $release->version_name }}</span>
+                                        @if ($release->is_latest)
+                                            <span class="badge-info">Terbaru</span>
+                                        @endif
+                                    </div>
+                                    <p class="mt-0.5 font-mono text-xs text-slate-500">code: {{ $release->version_code }}</p>
+                                    <p class="text-xs text-slate-400">{{ $release->created_at?->timezone('Asia/Jakarta')->format('d M Y, H:i') }}</p>
+                                </td>
+
+                                <td class="py-4 pr-4">
+                                    <p class="text-xs font-semibold text-slate-800">{{ $release->formattedFileSize() }}</p>
+                                    <div class="mt-1 flex items-center gap-2" x-data="copyText(@js($release->sha256_checksum))">
+                                        <span class="font-mono text-xs text-slate-500">
+                                            {{ substr($release->sha256_checksum, 0, 12) }}...{{ substr($release->sha256_checksum, -8) }}
+                                        </span>
+                                        <button type="button" @click="copy()" class="text-xs font-semibold text-emerald-700 hover:underline" x-text="copied ? 'Tersalin!' : 'Salin'">Salin</button>
+                                    </div>
+                                </td>
+
+                                <td class="py-4 pr-4 max-w-xs text-xs leading-relaxed text-slate-600">
+                                    {{ $release->release_notes ?: '—' }}
+                                </td>
+
+                                <td class="py-4 text-right whitespace-nowrap">
+                                    <div class="inline-flex items-center gap-2">
+                                        @if (! $release->is_latest)
+                                            <form method="POST" action="{{ route('admin.releases.set-latest', $release) }}">
+                                                @csrf
+                                                <button type="submit" class="btn-secondary px-3 py-1.5 text-xs">Set Terbaru</button>
+                                            </form>
+                                        @endif
+
+                                        <form method="POST" action="{{ route('admin.releases.destroy', $release) }}" onsubmit="return confirm('Hapus rilis v{{ $release->version_name }} beserta file APK-nya secara permanen?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn-danger px-3 py-1.5 text-xs">Hapus</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="py-8 text-center text-sm text-slate-500">Belum ada file APK yang diunggah.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+@endsection

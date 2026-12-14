@@ -57,13 +57,13 @@ Aturan kerja wajib:
 ---
 
 ## Fase 3: Panel Admin Operasional & Manajemen Rilis APK
-- [ ] Bangun autentikasi admin (`/admin/login`, `/admin/logout`, middleware auth, tanpa registrasi publik) dan layout Dashboard Admin responsif (sidebar desktop + mobile drawer Alpine.js).
-- [ ] Bangun halaman **Dashboard (`/admin`)**: statistik pendapatan IDR, jumlah order lunas, lisensi aktif, perangkat terikat, dan tabel transaksi terbaru.
-- [ ] Bangun **Manajemen Lisensi (`/admin/licenses`)**: pencarian, filter status, buat lisensi manual (30 Hari / 90 Hari / Lifetime / kustom), aksi **Reset Device**, **Perpanjang**, dan **Revoke / Aktifkan**.
-- [ ] Bangun **Manajemen Pesanan (`/admin/orders`)**: daftar transaksi Midtrans, detail webhook payload, tautan ke lisensi, dan tombol **Kirim Ulang Email Key**.
-- [ ] Bangun **Manajemen Paket Harga (`/admin/packages`)**: CRUD paket harga (ubah nama, durasi, harga IDR, badge, fitur, urutan, status aktif).
-- [ ] Bangun **Manajemen Rilis APK (`/admin/releases`)** & **Pengaturan Aplikasi (`/admin/settings`)**: upload file `.apk` ke `storage/app/releases/` (auto-hitung size & SHA-256, tandai rilis terbaru) serta form edit `app_configs` (`min_app_version_code`, `maintenance_mode`, `announcement_text`, `support_email`, `support_whatsapp`).
-- [ ] Feature Test: proteksi auth admin, CRUD paket, aksi lisensi (create, reset device, revoke), upload APK & verifikasi `is_latest`, kirim ulang email order, dan update `app_configs`.
+- [x] Bangun autentikasi admin (`/admin/login`, `/admin/logout`, middleware auth, tanpa registrasi publik) dan layout Dashboard Admin responsif (sidebar desktop + mobile drawer Alpine.js).
+- [x] Bangun halaman **Dashboard (`/admin`)**: statistik pendapatan IDR, jumlah order lunas, lisensi aktif, perangkat terikat, dan tabel transaksi terbaru.
+- [x] Bangun **Manajemen Lisensi (`/admin/licenses`)**: pencarian, filter status, buat lisensi manual (30 Hari / 90 Hari / Lifetime / kustom), aksi **Reset Device**, **Perpanjang**, dan **Revoke / Aktifkan**.
+- [x] Bangun **Manajemen Pesanan (`/admin/orders`)**: daftar transaksi Midtrans, detail webhook payload, tautan ke lisensi, dan tombol **Kirim Ulang Email Key**.
+- [x] Bangun **Manajemen Paket Harga (`/admin/packages`)**: CRUD paket harga (ubah nama, durasi, harga IDR, badge, fitur, urutan, status aktif).
+- [x] Bangun **Manajemen Rilis APK (`/admin/releases`)** & **Pengaturan Aplikasi (`/admin/settings`)**: upload file `.apk` ke `storage/app/releases/` (auto-hitung size & SHA-256, tandai rilis terbaru) serta form edit `app_configs` (`min_app_version_code`, `maintenance_mode`, `announcement_text`, `support_email`, `support_whatsapp`).
+- [x] Feature Test: proteksi auth admin, CRUD paket, aksi lisensi (create, reset device, revoke), upload APK & verifikasi `is_latest`, kirim ulang email order, dan update `app_configs`.
 - [ ] **Verification Gate & Commit:** `php artisan test && npm run build` -> `git commit -m "feat(phase-3): panel admin lengkap, manajemen paket, order, lisensi, dan rilis apk"`
 
 ---
