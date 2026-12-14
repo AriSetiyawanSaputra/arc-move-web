@@ -7,13 +7,13 @@ Aturan kerja wajib:
 ---
 
 ## Fase 1: Fondasi Database, Ed25519, & API Lisensi Android
-- [ ] Setup proyek Laravel + Tailwind CSS + Alpine.js (Vite) dan konfigurasi `config/arcmove.php` + `config/midtrans.php` + `.env.example`.
-- [ ] Buat seluruh migration sesuai `ERD.md`: `packages`, `licenses`, `orders`, `app_releases`, `app_configs`.
-- [ ] Buat Model Eloquent + relasi + cast + `DatabaseSeeder` (Admin awal, 3 paket contoh: `30 Hari`, `90 Hari`, `Lifetime`, dan default `app_configs`).
-- [ ] Buat perintah Artisan `php artisan arcmove:generate-keys` (menghasilkan pasangan kunci Ed25519 raw Base64 via PHP Sodium).
-- [ ] Implementasikan `Ed25519SignerService` & `LicenseService`.
-- [ ] Implementasikan API Android (`POST /api/v1/license/activate` dan `POST /api/v1/license/verify`) beserta middleware validasi `User-Agent: ArcMoveAndroid/2.0` dan rate limiter.
-- [ ] Feature & Unit Test: generate key, aktivasi, lock 1 perangkat (`device_mismatch`), verifikasi Bearer token, validasi signature Ed25519 (`sodium_crypto_sign_verify_detached`), status revoked/expired, dan output `app_config`.
+- [x] Setup proyek Laravel + Tailwind CSS + Alpine.js (Vite) dan konfigurasi `config/arcmove.php` + `config/midtrans.php` + `.env.example`.
+- [x] Buat seluruh migration sesuai `ERD.md`: `packages`, `licenses`, `orders`, `app_releases`, `app_configs`.
+- [x] Buat Model Eloquent + relasi + cast + `DatabaseSeeder` (Admin awal, 3 paket contoh: `30 Hari`, `90 Hari`, `Lifetime`, dan default `app_configs`).
+- [x] Buat perintah Artisan `php artisan arcmove:generate-keys` (menghasilkan pasangan kunci Ed25519 raw Base64 via PHP Sodium).
+- [x] Implementasikan `Ed25519SignerService` & `LicenseService`.
+- [x] Implementasikan API Android (`POST /api/v1/license/activate` dan `POST /api/v1/license/verify`) beserta middleware validasi `User-Agent: ArcMoveAndroid/2.0` dan rate limiter.
+- [x] Feature & Unit Test: generate key, aktivasi, lock 1 perangkat (`device_mismatch`), verifikasi Bearer token, validasi signature Ed25519 (`sodium_crypto_sign_verify_detached`), status revoked/expired, dan output `app_config`.
 - [ ] **Verification Gate & Commit:** `php artisan test && npm run build` -> `git commit -m "feat(phase-1): fondasi skema database, ed25519, dan api lisensi android"`
 
 ### 1.1 Inisialisasi Proyek & Konfigurasi
@@ -45,13 +45,13 @@ Aturan kerja wajib:
 ---
 
 ## Fase 2: Storefront Publik, Checkout Midtrans Snap, & Webhook Otomatis
-- [ ] Bangun layout publik Blade + Tailwind + Alpine.js (Navbar, Footer dinamis dengan Email & WhatsApp dari `app_configs`, dan 3 halaman legal Midtrans: `/syarat-ketentuan`, `/kebijakan-privasi`, `/kebijakan-refund`).
-- [ ] Bangun Landing Page (`/`) dengan Hero, penjelasan Mode 1 & Mode 2, kartu paket dinamis (`packages`), alur 3 langkah, dan FAQ interaktif (copywriting patuh Midtrans Production).
-- [ ] Bangun alur Checkout (`/checkout`) + `MidtransService` untuk membuat `orders` dan meminta `snap_token` ke Midtrans API (mendukung Sandbox & Production via `.env`).
-- [ ] Implementasikan `POST /api/webhooks/midtrans`: validasi SHA-512 `signature_key`, `DB::transaction` + `lockForUpdate()`, idempotensi, penerbitan License Key otomatis, penanganan `refund`/`chargeback` -> auto-revoke, dan pengiriman `OrderPaidMail` (via SMTP cPanel dalam blok `try-catch`).
-- [ ] Bangun halaman status pesanan real-time (`/order/{access_token}` + polling `/order/{access_token}/status`), download APK terproteksi (`/order/{access_token}/download`), dan halaman `/cek-pesanan` (dengan rate limiter).
-- [ ] Buat template email Blade responsif (`OrderPaidMail`) berisi ringkasan pesanan, License Key, tombol buka halaman pesanan & download APK, serta panduan singkat aktivasi.
-- [ ] Feature Test lengkap: pembuatan order, simulasi webhook valid (`settlement` menerbitkan tepat 1 key; webhook duplikat tidak menerbitkan key ganda; `signature_key` palsu ditolak 403; `refund` otomatis me-revoke lisensi), proteksi download APK (pending -> 403, paid -> 200), dan Cek Pesanan.
+- [x] Bangun layout publik Blade + Tailwind + Alpine.js (Navbar, Footer dinamis dengan Email & WhatsApp dari `app_configs`, dan 3 halaman legal Midtrans: `/syarat-ketentuan`, `/kebijakan-privasi`, `/kebijakan-refund`).
+- [x] Bangun Landing Page (`/`) dengan Hero, penjelasan Mode 1 & Mode 2, kartu paket dinamis (`packages`), alur 3 langkah, dan FAQ interaktif (copywriting patuh Midtrans Production).
+- [x] Bangun alur Checkout (`/checkout`) + `MidtransService` untuk membuat `orders` dan meminta `snap_token` ke Midtrans API (mendukung Sandbox & Production via `.env`).
+- [x] Implementasikan `POST /api/webhooks/midtrans`: validasi SHA-512 `signature_key`, `DB::transaction` + `lockForUpdate()`, idempotensi, penerbitan License Key otomatis, penanganan `refund`/`chargeback` -> auto-revoke, dan pengiriman `OrderPaidMail` (via SMTP cPanel dalam blok `try-catch`).
+- [x] Bangun halaman status pesanan real-time (`/order/{access_token}` + polling `/order/{access_token}/status`), download APK terproteksi (`/order/{access_token}/download`), dan halaman `/cek-pesanan` (dengan rate limiter).
+- [x] Buat template email Blade responsif (`OrderPaidMail`) berisi ringkasan pesanan, License Key, tombol buka halaman pesanan & download APK, serta panduan singkat aktivasi.
+- [x] Feature Test lengkap: pembuatan order, simulasi webhook valid (`settlement` menerbitkan tepat 1 key; webhook duplikat tidak menerbitkan key ganda; `signature_key` palsu ditolak 403; `refund` otomatis me-revoke lisensi), proteksi download APK (pending -> 403, paid -> 200), dan Cek Pesanan.
 - [ ] **Verification Gate & Commit:** `php artisan test && npm run build` -> `git commit -m "feat(phase-2): storefront arcmove, checkout midtrans snap, webhook idempoten, dan email key"`
 
 ---

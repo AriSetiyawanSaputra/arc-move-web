@@ -1,0 +1,229 @@
+@extends('layouts.public')
+
+@section('title', "Pesanan {$order->order_code} — ArcMove")
+
+@push('head')
+    @if ($order->isPending() && config('midtrans.client_key'))
+        <script src="{{ config('midtrans.snap_url') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
+    @endif
+@endpush
+
+@section('content')
+    @php
+        $badgeClass = match ($order->status) {
+            \App\Models\Order::STATUS_PAID => 'badge-success',
+            \App\Models\Order::STATUS_PENDING => 'badge-pending',
+            \App\Models\Order::STATUS_EXPIRED => 'badge-expired',
+            default => 'badge-danger',
+        };
+
+        $statusLabel = match ($order->status) {
+            \App\Models\Order::STATUS_PAID => 'Pembayaran Lunas',
+            \App\Models\Order::STATUS_PENDING => 'Menunggu Pembayaran',
+            \App\Models\Order::STATUS_EXPIRED => 'Kedaluwarsa',
+            \App\Models\Order::STATUS_FAILED => 'Gagal / Dibatalkan',
+            \App\Models\Order::STATUS_REFUNDED => 'Dana Dikembalikan (Refund)',
+            default => ucfirst($order->status),
+        };
+    @endphp
+
+    <div
+        class="mx-auto max-w-2xl px-4 py-10 sm:px-6"
+        @if ($order->isPending())
+            x-data="{
+                pollInterval: null,
+                init() {
+                    this.pollInterval = setInterval(async () => {
+                        try {
+                            const res = await fetch('{{ route('order.status', $order->access_token) }}', {
+                                headers: { 'Accept': 'application/json' },
+                            });
+                            if (!res.ok) return;
+                            const data = await res.json();
+                            if (data.status && data.status !== 'pending') {
+                                clearInterval(this.pollInterval);
+                                window.location.reload();
+                            }
+                        } catch {}
+                    }, 3000);
+                },
+                payNow() {
+                    if (window.snap && @js($order->midtrans_snap_token)) {
+                        window.snap.pay(@js($order->midtrans_snap_token), {
+                            onSuccess: () => window.location.reload(),
+                            onPending: () => {},
+                            onError: () => {},
+                            onClose: () => {},
+                        });
+                    }
+                }
+            }"
+        @endif
+    >
+        <div class="space-y-6">
+            {{-- Order Header Summary --}}
+            <div class="card">
+                <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Nomor Pesanan</p>
+                        <h1 class="mt-1 font-mono text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+                            {{ $order->order_code }}
+                        </h1>
+                    </div>
+                    <span class="{{ $badgeClass }}">{{ $statusLabel }}</span>
+                </div>
+
+                <dl class="mt-5 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
+                    <div>
+                        <dt class="text-xs text-slate-500">Paket Lisensi</dt>
+                        <dd class="mt-0.5 font-semibold text-slate-900">{{ $order->package?->name }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-slate-500">Total Pembayaran</dt>
+                        <dd class="mt-0.5 font-semibold text-slate-900">Rp {{ number_format($order->amount_idr, 0, ',', '.') }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-slate-500">Email Pembeli</dt>
+                        <dd class="mt-0.5 text-slate-700">{{ $order->buyer_email }}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-slate-500">Waktu Pesanan</dt>
+                        <dd class="mt-0.5 text-slate-700">{{ $order->created_at?->timezone('Asia/Jakarta')->format('d M Y, H:i') }} WIB</dd>
+                    </div>
+                </dl>
+            </div>
+
+            {{-- State: PENDING --}}
+            @if ($order->isPending())
+                <div class="card border-amber-200 bg-amber-50/40">
+                    <div class="flex items-start gap-3">
+                        <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                            <svg class="h-5 w-5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            </svg>
+                        </span>
+                        <div class="flex-1">
+                            <h2 class="text-base font-semibold text-slate-900">Menunggu Konfirmasi Pembayaran</h2>
+                            <p class="mt-1 text-sm text-slate-600">
+                                Halaman ini memantau status pembayaran secara otomatis setiap 3 detik. Begitu Midtrans mengonfirmasi pembayaran Anda, License Key dan tombol unduh APK akan langsung muncul di sini.
+                            </p>
+
+                            @if ($order->midtrans_snap_token)
+                                <div class="mt-4">
+                                    <button type="button" @click="payNow()" class="btn-primary">
+                                        Lanjutkan Pembayaran
+                                    </button>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- State: PAID --}}
+            @if ($order->isPaid())
+                @if ($order->license && ! $order->license->isRevoked())
+                    {{-- License Key Card --}}
+                    <div class="card" x-data="copyText(@js($order->license->license_key))">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="badge-success">Lisensi Aktif</span>
+                                <h2 class="mt-2 text-lg font-semibold text-slate-900">License Key ArcMove Anda</h2>
+                            </div>
+                            <button type="button" @click="copy()" class="btn-secondary">
+                                <span x-text="copied ? 'Tersalin!' : 'Salin Key'">Salin Key</span>
+                            </button>
+                        </div>
+
+                        <div class="license-key-box mt-4 flex items-center justify-between gap-4 select-all">
+                            <span class="break-all">{{ $order->license->license_key }}</span>
+                        </div>
+
+                        <p class="mt-3 text-xs leading-relaxed text-slate-500">
+                            Simpan License Key ini dengan aman. Salinan juga telah dikirim ke <strong>{{ $order->buyer_email }}</strong>. Masa aktif baru mulai berjalan sejak aktivasi pertama kali di perangkat Android Anda.
+                        </p>
+                    </div>
+
+                    {{-- Download APK Card --}}
+                    <div class="card">
+                        <h2 class="text-lg font-semibold text-slate-900">Download Aplikasi ArcMove Android</h2>
+
+                        @if ($latestRelease)
+                            <div class="mt-4 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-900">
+                                            ArcMove v{{ $latestRelease->version_name }}
+                                            <span class="ml-1.5 badge-info">ARM64 &bull; Non-Root</span>
+                                        </p>
+                                        <p class="mt-1 text-xs text-slate-500">
+                                            Ukuran file: {{ $latestRelease->formattedFileSize() }}
+                                        </p>
+                                    </div>
+                                    <a href="{{ route('order.download', $order->access_token) }}" class="btn-primary">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                        </svg>
+                                        Download APK
+                                    </a>
+                                </div>
+
+                                <div class="mt-4 border-t border-slate-200 pt-3" x-data="copyText(@js($latestRelease->sha256_checksum))">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-medium uppercase tracking-wider text-slate-500">SHA-256 Checksum</span>
+                                        <button type="button" @click="copy()" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800" x-text="copied ? 'Tersalin!' : 'Salin Checksum'">
+                                            Salin Checksum
+                                        </button>
+                                    </div>
+                                    <p class="mt-1 break-all font-mono text-xs text-slate-600">{{ $latestRelease->sha256_checksum }}</p>
+                                </div>
+                            </div>
+                        @else
+                            <div class="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-800 ring-1 ring-inset ring-amber-600/20">
+                                File rilis APK terbaru sedang disiapkan oleh administrator. Silakan muat ulang halaman ini beberapa saat lagi atau hubungi tim dukungan.
+                            </div>
+                        @endif
+
+                        {{-- 3-Step Activation Guide --}}
+                        <div class="mt-6 border-t border-slate-200 pt-5">
+                            <h3 class="text-sm font-semibold text-slate-900">Panduan Instalasi &amp; Aktivasi</h3>
+                            <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+                                <li>Unduh file <span class="font-mono text-xs text-slate-800">.apk</span> di atas langsung ke HP Android ARM64 Anda.</li>
+                                <li>Buka file APK dan izinkan opsi <em>Install Unknown Apps</em> jika diminta oleh sistem Android.</li>
+                                <li>Buka aplikasi ArcMove, tempel License Key Anda, lalu tekan <strong>Aktifkan</strong>.</li>
+                            </ol>
+                        </div>
+                    </div>
+                @else
+                    <div class="card border-rose-200 bg-rose-50/60">
+                        <h2 class="text-base font-semibold text-rose-800">Lisensi Tidak Aktif / Dicabut</h2>
+                        <p class="mt-1.5 text-sm text-rose-700">
+                            Lisensi yang terkait dengan pesanan ini telah dicabut (<em>revoked</em>) sehingga tidak lagi dapat digunakan atau mengunduh file APK. Hubungi tim dukungan resmi jika Anda memerlukan klarifikasi.
+                        </p>
+                    </div>
+                @endif
+            @endif
+
+            {{-- State: EXPIRED / FAILED / REFUNDED --}}
+            @if (in_array($order->status, [\App\Models\Order::STATUS_EXPIRED, \App\Models\Order::STATUS_FAILED, \App\Models\Order::STATUS_REFUNDED], true))
+                <div class="card">
+                    <h2 class="text-base font-semibold text-slate-900">Pesanan Tidak Dapat Diproses Lebih Lanjut</h2>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                        @if ($order->status === \App\Models\Order::STATUS_EXPIRED)
+                            Batas waktu pembayaran untuk pesanan ini telah habis. Anda dapat membuat pesanan baru kapan saja melalui daftar paket.
+                        @elseif ($order->status === \App\Models\Order::STATUS_REFUNDED)
+                            Pembayaran untuk pesanan ini telah dikembalikan (<em>refund</em>) dan lisensi terkait secara otomatis telah dinonaktifkan.
+                        @else
+                            Transaksi dibatalkan atau gagal diproses oleh penyedia pembayaran. Silakan buat pesanan baru untuk mencoba kembali.
+                        @endif
+                    </p>
+                    <div class="mt-5">
+                        <a href="{{ route('storefront.home') }}#harga" class="btn-primary">
+                            Buat Pesanan Baru
+                        </a>
+                    </div>
+                </div>
+            @endif
+        </div>
+    </div>
+@endsection
