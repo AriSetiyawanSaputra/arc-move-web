@@ -3,9 +3,9 @@
 @section('title', 'Cek Pesanan — ArcMove')
 
 @section('content')
-    <div class="mx-auto max-w-xl px-4 py-12 sm:px-6">
+    <div class="hero-enter mx-auto max-w-xl px-4 py-8 sm:px-6 sm:py-12">
         <div class="card">
-            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Akses Pesanan Kapan Saja</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Akses Pesanan Kapan Saja</span>
             <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">Cek Pesanan &amp; Unduh APK</h1>
             <p class="mt-2 text-sm leading-relaxed text-slate-600">
                 Masukkan Nomor Pesanan dan Email yang Anda gunakan saat checkout untuk melihat kembali License Key atau mengunduh pembaruan file APK terbaru.

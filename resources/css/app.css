@@ -9,6 +9,14 @@
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+    /* ArcMove Blue Brand Tokens */
+    --color-brand-primary: #2563eb;
+    --color-brand-primary-hover: #1d4ed8;
+    --color-brand-accent: #38bdf8;
+    --color-brand-navy: #0f172a;
+    --color-brand-tint: #eff6ff;
+    --color-brand-surface: #f8fafc;
 }
 
 @layer base {
@@ -27,11 +35,11 @@
 
 @layer components {
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     .btn-secondary {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
     }
 
     .btn-danger {
@@ -39,15 +47,15 @@
     }
 
     .card {
-        @apply rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200;
+        @apply rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6;
     }
 
     .card-highlighted {
-        @apply relative rounded-2xl bg-white p-6 shadow-md ring-2 ring-emerald-600;
+        @apply relative rounded-2xl bg-white p-5 shadow-md ring-2 ring-blue-600 sm:p-6;
     }
 
     .input-field {
-        @apply block w-full rounded-xl border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-emerald-500 focus:ring-emerald-500;
+        @apply block w-full rounded-xl border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-blue-600 focus:ring-blue-600;
     }
 
     .input-error {
@@ -58,6 +66,11 @@
         @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset;
     }
 
+    .badge-brand {
+        @apply inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20;
+    }
+
+    /* Semantic Status Badges (Preserved) */
     .badge-success {
         @apply inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20;
     }
@@ -79,6 +92,64 @@
     }
 
     .license-key-box {
-        @apply rounded-xl bg-slate-900 p-4 font-mono text-lg tracking-wider text-emerald-400 sm:text-xl;
+        @apply rounded-xl bg-slate-900 p-4 font-mono text-lg tracking-wider text-sky-400 sm:text-xl;
+    }
+}
+
+@keyframes arcFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-enter {
+    opacity: 0;
+    animation: arcFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-delay-1 {
+    animation-delay: 80ms;
+}
+
+.hero-delay-2 {
+    animation-delay: 160ms;
+}
+
+.hero-delay-3 {
+    animation-delay: 240ms;
+}
+
+.hero-delay-4 {
+    animation-delay: 320ms;
+}
+
+.reveal-enabled [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-enabled [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-enter {
+        opacity: 1;
+        animation: none;
+    }
+
+    .reveal-enabled [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }

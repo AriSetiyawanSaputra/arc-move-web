@@ -6,15 +6,22 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>Masuk Panel Admin — ArcMove</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="{{ asset('images/arcmove-logo.png') }}">
 
+    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-900 antialiased flex items-center justify-center p-4">
+<body class="min-h-screen bg-slate-900 text-slate-900 antialiased flex items-center justify-center p-4">
     <div class="w-full max-w-md">
         <div class="mb-6 text-center">
-            <a href="{{ route('storefront.home') }}" class="inline-flex items-center gap-2.5 text-2xl font-bold tracking-tight text-white">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-sm font-bold text-white">A</span>
-                <span>ArcMove <span class="text-emerald-400">Admin</span></span>
+            <a href="{{ route('storefront.home') }}" class="inline-flex items-center gap-3 text-2xl font-bold tracking-tight text-white">
+                <img
+                    src="{{ asset('images/arcmove-logo.png') }}"
+                    alt="Logo ArcMove"
+                    class="h-11 w-11 rounded-xl object-cover shadow-lg ring-1 ring-white/15"
+                >
+                <span>ArcMove <span class="text-sky-400">Admin</span></span>
             </a>
             <p class="mt-2 text-sm text-slate-400">Panel Operasional Lisensi, Transaksi, &amp; Rilis APK</p>
         </div>
@@ -68,7 +75,7 @@
                         name="remember"
                         value="1"
                         @checked(old('remember'))
-                        class="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                        class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                     >
                     <span>Ingat sesi saya</span>
                 </label>

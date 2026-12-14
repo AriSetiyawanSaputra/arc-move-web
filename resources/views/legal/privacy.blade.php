@@ -11,7 +11,7 @@
     <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="card space-y-6">
             <div class="border-b border-slate-200 pb-5">
-                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Dokumen Legal</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">Dokumen Legal</p>
                 <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Kebijakan Privasi</h1>
                 <p class="mt-2 text-sm text-slate-500">Terakhir diperbarui: 14 Desember 2026 &bull; arcmove.web.id</p>
             </div>
@@ -22,7 +22,7 @@
                 <ul class="list-disc space-y-1.5 pl-5">
                     <li><strong>Data Transaksi:</strong> Nama (opsional), alamat <strong>Email</strong>, dan nomor <strong>WhatsApp</strong> untuk pengiriman License Key, fitur Cek Pesanan, dan verifikasi layanan Reset Device.</li>
                     <li><strong>Data Aktivasi Perangkat:</strong> Nilai hash satu arah (<strong>SHA-256 `device_hash`</strong>), model perangkat Android, serta versi aplikasi untuk menegakkan kebijakan lisensi 1 perangkat dan keamanan sesi.</li>
-                    <li><strong>Data Pembayaran:</strong> Seluruh detail instrumen pembayaran diproses langsung oleh <strong>Midtrans</strong>; kami tidak pernah menyimpan nomor kartu, PIN, atau kredensial e-Wallet Anda.</li>
+                    <li><strong>Data Pembayaran:</strong> Seluruh detail instrumen pembayaran diproses langsung oleh penyedia layanan pembayaran terenkripsi; kami tidak pernah menyimpan nomor kartu, PIN, atau kredensial e-Wallet Anda.</li>
                 </ul>
             </section>
 
@@ -36,7 +36,7 @@
             <section class="space-y-2 text-sm leading-relaxed text-slate-600">
                 <h2 class="text-base font-semibold text-slate-900">3. Permintaan Penghapusan &amp; Pertanyaan Privasi</h2>
                 <p>
-                    Jika Anda memiliki pertanyaan mengenai data pribadi atau ingin meminta pembaruan/penghapusan data, hubungi kami melalui Email <a href="mailto:{{ $supportEmail }}" class="font-medium text-emerald-700 underline">{{ $supportEmail }}</a> atau WhatsApp <a href="https://wa.me/{{ $supportWhatsappDigits }}" target="_blank" rel="noopener noreferrer" class="font-medium text-emerald-700 underline">+{{ $supportWhatsappDigits }}</a>.
+                    Jika Anda memiliki pertanyaan mengenai data pribadi atau ingin meminta pembaruan/penghapusan data, hubungi kami melalui Email <a href="mailto:{{ $supportEmail }}" class="font-medium text-blue-700 underline">{{ $supportEmail }}</a> atau WhatsApp <a href="https://wa.me/{{ $supportWhatsappDigits }}" target="_blank" rel="noopener noreferrer" class="font-medium text-blue-700 underline">+{{ $supportWhatsappDigits }}</a>.
                 </p>
             </section>
         </div>

@@ -11,7 +11,7 @@
     <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="card space-y-6">
             <div class="border-b border-slate-200 pb-5">
-                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Dokumen Legal</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">Dokumen Legal</p>
                 <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Syarat &amp; Ketentuan</h1>
                 <p class="mt-2 text-sm text-slate-500">Terakhir diperbarui: 14 Desember 2026 &bull; Berlaku untuk platform arcmove.web.id</p>
             </div>
@@ -36,14 +36,14 @@
             <section class="space-y-2 text-sm leading-relaxed text-slate-600">
                 <h2 class="text-base font-semibold text-slate-900">3. Pembayaran &amp; Pengiriman Digital</h2>
                 <p>
-                    Pembayaran diproses secara otomatis melalui Midtrans Payment Gateway. License Key dan tautan unduhan APK diterbitkan segera setelah sistem menerima konfirmasi pelunasan resmi dari Midtrans, baik di halaman status pesanan maupun melalui email pembeli.
+                    Pembayaran diproses secara otomatis melalui penyedia layanan pembayaran resmi. License Key dan tautan unduhan APK diterbitkan segera setelah sistem menerima konfirmasi pelunasan resmi, baik di halaman status pesanan maupun melalui email pembeli.
                 </p>
             </section>
 
             <section class="space-y-2 text-sm leading-relaxed text-slate-600">
                 <h2 class="text-base font-semibold text-slate-900">4. Kontak Dukungan Resmi</h2>
                 <p>
-                    Untuk pertanyaan terkait syarat layanan atau bantuan teknis, silakan hubungi kami melalui Email <a href="mailto:{{ $supportEmail }}" class="font-medium text-emerald-700 underline">{{ $supportEmail }}</a> atau WhatsApp <a href="https://wa.me/{{ $supportWhatsappDigits }}" target="_blank" rel="noopener noreferrer" class="font-medium text-emerald-700 underline">+{{ $supportWhatsappDigits }}</a>.
+                    Untuk pertanyaan terkait syarat layanan atau bantuan teknis, silakan hubungi kami melalui Email <a href="mailto:{{ $supportEmail }}" class="font-medium text-blue-700 underline">{{ $supportEmail }}</a> atau WhatsApp <a href="https://wa.me/{{ $supportWhatsappDigits }}" target="_blank" rel="noopener noreferrer" class="font-medium text-blue-700 underline">+{{ $supportWhatsappDigits }}</a>.
                 </p>
             </section>
         </div>

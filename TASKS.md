@@ -69,8 +69,8 @@ Aturan kerja wajib:
 ---
 
 ## Fase 4: Hardening Produksi & Deploy ke cPanel (`arcmove.web.id`)
-- [ ] Audit keamanan: cek CSRF exclusion hanya pada `/api/webhooks/midtrans`, rate limiter aktif di seluruh endpoint publik, `APP_DEBUG=false`, tidak ada file `public/hot`, dan validasi batas ukuran upload PHP (`upload_max_filesize` / `post_max_size`) untuk file APK di cPanel.
-- [ ] Uji end-to-end lokal dengan **Midtrans Sandbox** terlebih dahulu, lalu siapkan konfigurasi `.env` produksi (`MIDTRANS_IS_PRODUCTION=true`, Server Key & Client Key Production, SMTP cPanel, dan kunci Ed25519 produksi).
+- [x] Audit keamanan: cek CSRF exclusion hanya pada `/api/webhooks/midtrans`, rate limiter aktif di seluruh endpoint publik, `APP_DEBUG=false`, tidak ada file `public/hot`, dan validasi batas ukuran upload PHP (`upload_max_filesize` / `post_max_size`) untuk file APK di cPanel.
+- [x] Uji end-to-end lokal dengan **Midtrans Sandbox** terlebih dahulu, lalu siapkan konfigurasi `.env` produksi (`MIDTRANS_IS_PRODUCTION=true`, Server Key & Client Key Production, SMTP cPanel, dan kunci Ed25519 produksi).
 - [ ] Deploy ke `~/arcmove-web` di cPanel dan arahkan Document Root `~/public_html/arcmove.web.id` (pastikan folder `build/` tersalin rapi).
 - [ ] Jalankan `php artisan migrate:fresh --seed --force`, `php artisan arcmove:generate-keys`, dan cache Laravel (`config:cache`, `route:cache`, `view:cache`).
 - [ ] Set Notification URL di dashboard **Midtrans Production** ke `https://arcmove.web.id/api/webhooks/midtrans`.

@@ -72,7 +72,7 @@
             <div class="card">
                 <h2 class="text-base font-semibold text-slate-900">Raw JSON Webhook Midtrans</h2>
                 @if ($order->raw_webhook_payload)
-                    <pre class="mt-4 max-h-96 overflow-auto rounded-xl bg-slate-950 p-4 font-mono text-xs leading-relaxed text-emerald-300">{{ json_encode($order->raw_webhook_payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) }}</pre>
+                    <pre class="mt-4 max-h-96 overflow-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-sky-300">{{ json_encode($order->raw_webhook_payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) }}</pre>
                 @else
                     <p class="mt-3 text-sm text-slate-500">Belum ada payload webhook Midtrans yang tercatat untuk pesanan ini.</p>
                 @endif
@@ -86,12 +86,12 @@
 
                 @if ($order->license)
                     <div class="mt-4" x-data="copyText(@js($order->license->license_key))">
-                        <div class="rounded-xl bg-slate-900 p-3.5 font-mono text-sm font-bold tracking-wider text-emerald-400">
+                        <div class="rounded-xl bg-slate-900 p-3.5 font-mono text-sm font-bold tracking-wider text-sky-400">
                             {{ $order->license->license_key }}
                         </div>
                         <div class="mt-3 flex items-center justify-between text-xs">
                             <span class="text-slate-500">Status: <strong class="text-slate-800 uppercase">{{ $order->license->status }}</strong></span>
-                            <button type="button" @click="copy()" class="font-semibold text-emerald-700 hover:underline" x-text="copied ? 'Tersalin!' : 'Salin Key'">Salin Key</button>
+                            <button type="button" @click="copy()" class="font-semibold text-blue-700 hover:underline" x-text="copied ? 'Tersalin!' : 'Salin Key'">Salin Key</button>
                         </div>
                         <a href="{{ route('admin.licenses.index', ['search' => $order->license->license_key]) }}" class="btn-secondary mt-4 w-full text-xs">
                             Buka di Manajemen Lisensi

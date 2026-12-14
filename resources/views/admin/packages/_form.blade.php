@@ -48,13 +48,13 @@
         <div class="flex flex-wrap items-center gap-6 pt-6">
             <label class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700">
                 <input type="hidden" name="is_lifetime" value="0">
-                <input type="checkbox" name="is_lifetime" value="1" x-model="isLifetime" class="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                <input type="checkbox" name="is_lifetime" value="1" x-model="isLifetime" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
                 <span>Paket Lifetime (Seumur Hidup)</span>
             </label>
 
             <label class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700">
                 <input type="hidden" name="is_active" value="0">
-                <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $package->is_active ?? true)) class="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $package->is_active ?? true)) class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
                 <span>Tampil di Storefront</span>
             </label>
         </div>

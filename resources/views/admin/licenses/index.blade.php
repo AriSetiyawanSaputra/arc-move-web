@@ -111,7 +111,7 @@
                                         <p class="mt-1 max-w-xs text-xs text-slate-500">{{ $license->notes }}</p>
                                     @endif
                                     @if ($license->order)
-                                        <a href="{{ route('admin.orders.show', $license->order) }}" class="mt-1 inline-block font-mono text-xs text-emerald-700 hover:underline">
+                                        <a href="{{ route('admin.orders.show', $license->order) }}" class="mt-1 inline-block font-mono text-xs text-blue-700 hover:underline">
                                             Order: {{ $license->order->order_code }}
                                         </a>
                                     @endif

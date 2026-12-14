@@ -1,58 +1,101 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ArcMove Web Platform (`arcmove-web`)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Platform web komersial tunggal (**Single Domain: `https://arcmove.web.id`**) berbasis Laravel untuk **ArcMove — Aplikasi Analisis Papan Catur & Pelatih Evaluasi Langkah Berbasis Engine Stockfish untuk Android (ARM64, Non-Root)**.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Ringkasan Arsitektur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Modul | Prefix / Endpoint | Deskripsi |
+| :--- | :--- | :--- |
+| **Storefront Publik & Legal** | `/`, `/cek-pesanan`, `/syarat-ketentuan`, `/kebijakan-privasi`, `/kebijakan-refund` | Etalase produk, harga paket dinamis, FAQ interaktif, pencarian pesanan ulang, dan 3 halaman legal kepatuhan Midtrans Production. |
+| **Checkout & Pengiriman Instan** | `/checkout/{package:slug}`, `POST /checkout`, `/order/{access_token}`, `/order/{access_token}/status`, `/order/{access_token}/download` | Guest checkout terintegrasi Midtrans Snap, polling status pembayaran tiap 3 detik, kartu License Key 1-klik salin, dan unduhan APK privat dari `storage/app/releases/`. |
+| **Webhook Midtrans** | `POST /api/webhooks/midtrans` | Verifikasi SHA-512 (`hash_equals`), `DB::transaction()` + `lockForUpdate()` 100% idempoten, penerbitan License Key otomatis, auto-revoke saat refund/chargeback, dan pengiriman `OrderFulfilledMail` via SMTP cPanel dalam blok `try-catch`. |
+| **API Lisensi Android** | `POST /api/v1/license/activate`, `POST /api/v1/license/verify` | Wajib `User-Agent: ArcMoveAndroid/*` & `Accept: application/json`, penguncian 1 perangkat (`device_hash`), sesi Bearer SHA-256, tanda tangan **Ed25519** (offline grace 48 jam), dan `app_config` dinamis. |
+| **Panel Admin Terpadu** | `/admin/login`, `/admin`, `/admin/licenses`, `/admin/orders`, `/admin/packages`, `/admin/releases`, `/admin/settings` | Dashboard metrik, buat/reset/perpanjang/revoke lisensi, detail order + raw webhook + kirim ulang email, CRUD paket, upload APK privat (auto size + SHA-256), dan pengaturan global `app_configs`. |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Prasyarat Lingkungan
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **PHP 8.3+** dengan ekstensi wajib: `sodium` (`ext-sodium`), `pdo_mysql`, `mbstring`, `openssl`, `curl`, `fileinfo`.
+- **MySQL 8.0+** (InnoDB, `utf8mb4_unicode_ci`).
+- **Node.js 20+ & NPM** (untuk build aset Vite `public/build`).
+- **Kompatibel Shared Hosting cPanel** (tanpa Redis, Horizon, maupun Supervisor daemon wajib).
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Instalasi Lokal (Development)
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan arcmove:generate-keys --write
+php artisan migrate:fresh --seed
+npm install
+npm run build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Pengujian otomatis:
 
-## Contributing
+```bash
+php artisan test
+./vendor/bin/pint --test
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Panduan Deploy Produksi ke Shared Hosting cPanel (`arcmove.web.id`)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 1. Persiapan File & Document Root
+1. Unggah seluruh proyek (kecuali `node_modules/`, `.env`, dan `public/hot`) ke `~/arcmove-web` di cPanel.
+2. Pastikan aset Vite sudah di-build (`npm run build`) dan folder `public/build/` ikut tersalin. Pastikan **tidak ada** file `public/hot`.
+3. Arahkan **Document Root** domain `arcmove.web.id` ke `~/arcmove-web/public` (atau gunakan symlink/struktur publik standar cPanel).
+4. Salin `.user.ini.example` menjadi `public/.user.ini` agar batas upload APK mendukung hingga `128M`:
+   ```ini
+   upload_max_filesize = 128M
+   post_max_size = 128M
+   max_execution_time = 120
+   max_input_time = 120
+   memory_limit = 256M
+   ```
+5. Pastikan direktori `storage/app/releases/`, `storage/logs/`, dan `bootstrap/cache/` memiliki izin tulis (`0775`).
 
-## Security Vulnerabilities
+### 2. Konfigurasi `.env` Produksi
+Salin `.env.example` ke `.env` di server cPanel dan lengkapi seluruh nilai produksi:
+- `APP_ENV=production`
+- `APP_DEBUG=false`
+- `APP_URL=https://arcmove.web.id`
+- `DB_*` — Kredensial database MySQL 8.0 cPanel.
+- `SESSION_DRIVER=database`, `CACHE_STORE=database`, `QUEUE_CONNECTION=sync`.
+- `MAIL_*` — Kredensial SMTP cPanel (`support@arcmove.web.id`, port `465`, `MAIL_SCHEME=smtps`).
+- `MIDTRANS_IS_PRODUCTION=true`, `MIDTRANS_MERCHANT_ID`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_SERVER_KEY` (kosongkan `MIDTRANS_SNAP_URL` agar otomatis memakai URL Production).
+- `ARCMOVE_ADMIN_EMAIL` & `ARCMOVE_ADMIN_PASSWORD` (gunakan kata sandi produksi yang kuat sebelum seeding pertama).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Inisialisasi Database, Kunci Ed25519 & Cache Produksi
+Jalankan perintah berikut melalui SSH / Terminal cPanel di folder `~/arcmove-web`:
 
-## License
+```bash
+composer install --no-dev --optimize-autoloader
+php artisan key:generate --force
+php artisan arcmove:generate-keys --write
+php artisan migrate --force
+php artisan db:seed --force
+php artisan optimize
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> Salin nilai `ARCMOVE_ED25519_PUBLIC_KEY` (32-byte Base64) ke `local.properties` proyek Android ArcMove v2.0. **Jangan pernah** membagikan `ARCMOVE_ED25519_PRIVATE_KEY`.
+
+### 4. Konfigurasi Midtrans Production & Verifikasi Live
+1. Masuk ke **Midtrans Dashboard (Production) -> Settings -> Payment Notification URL**.
+2. Set Notification URL ke:
+   ```
+   https://arcmove.web.id/api/webhooks/midtrans
+   ```
+3. Unggah file rilis `.apk` pertama melalui `/admin/releases` agar pembeli dapat langsung mengunduh setelah lunas.
+4. Lakukan uji transaksi live 1× dan verifikasi:
+   - Webhook mengembalikan `200 OK` dan menerbitkan tepat 1 License Key.
+   - Halaman `/order/{access_token}` otomatis menampilkan License Key & tombol unduh APK.
+   - Email `OrderFulfilledMail` masuk ke inbox pembeli.
+   - Endpoint `POST /api/v1/license/activate` dan `POST /api/v1/license/verify` sukses dengan header `User-Agent: ArcMoveAndroid/2.0`.

@@ -31,7 +31,7 @@
                                 <div class="flex items-center gap-2">
                                     <span class="font-semibold text-slate-900">{{ $package->name }}</span>
                                     @if ($package->badge_text)
-                                        <span class="{{ $package->is_lifetime ? 'badge-info' : 'badge-success' }}">{{ $package->badge_text }}</span>
+                                        <span class="{{ $package->is_lifetime ? 'badge-info' : 'badge-brand' }}">{{ $package->badge_text }}</span>
                                     @endif
                                 </div>
                                 <p class="mt-0.5 font-mono text-xs text-slate-500">/checkout/{{ $package->slug }} &bull; {{ $package->orders_count }} order</p>

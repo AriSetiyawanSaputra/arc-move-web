@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', "Pesanan {$order->order_code} — ArcMove")
+@section('meta_robots', 'noindex, nofollow')
 
 @push('head')
     @if ($order->isPending() && config('midtrans.client_key'))
@@ -28,7 +29,7 @@
     @endphp
 
     <div
-        class="mx-auto max-w-2xl px-4 py-10 sm:px-6"
+        class="hero-enter mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-10"
         @if ($order->isPending())
             x-data="{
                 pollInterval: null,
@@ -105,7 +106,7 @@
                         <div class="flex-1">
                             <h2 class="text-base font-semibold text-slate-900">Menunggu Konfirmasi Pembayaran</h2>
                             <p class="mt-1 text-sm text-slate-600">
-                                Halaman ini memantau status pembayaran secara otomatis setiap 3 detik. Begitu Midtrans mengonfirmasi pembayaran Anda, License Key dan tombol unduh APK akan langsung muncul di sini.
+                                Halaman ini memantau status pembayaran secara otomatis setiap 3 detik. Begitu pembayaran Anda terkonfirmasi lunas, License Key dan tombol unduh APK akan langsung muncul di sini.
                             </p>
 
                             @if ($order->midtrans_snap_token)
@@ -171,7 +172,7 @@
                                 <div class="mt-4 border-t border-slate-200 pt-3" x-data="copyText(@js($latestRelease->sha256_checksum))">
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="text-xs font-medium uppercase tracking-wider text-slate-500">SHA-256 Checksum</span>
-                                        <button type="button" @click="copy()" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800" x-text="copied ? 'Tersalin!' : 'Salin Checksum'">
+                                        <button type="button" @click="copy()" class="text-xs font-semibold text-blue-700 hover:text-blue-800" x-text="copied ? 'Tersalin!' : 'Salin Checksum'">
                                             Salin Checksum
                                         </button>
                                     </div>

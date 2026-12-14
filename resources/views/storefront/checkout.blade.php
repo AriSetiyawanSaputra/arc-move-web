@@ -1,6 +1,7 @@
 @extends('layouts.public')
 
 @section('title', "Checkout {$package->name} — ArcMove")
+@section('meta_robots', 'noindex, nofollow')
 
 @push('head')
     @if (config('midtrans.client_key'))
@@ -9,7 +10,7 @@
 @endpush
 
 @section('content')
-    <div class="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+    <div class="mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-10">
         <a href="{{ route('storefront.home') }}#harga" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-slate-900">
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
@@ -17,12 +18,12 @@
             Kembali ke Daftar Paket
         </a>
 
-        <div class="mt-5 space-y-6">
+        <div class="hero-enter mt-4 space-y-5 sm:mt-5 sm:space-y-6">
             {{-- Package Summary Card --}}
             <div class="card">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Ringkasan Paket</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Ringkasan Paket</span>
                         <h1 class="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">{{ $package->name }}</h1>
                         <p class="mt-1 text-sm text-slate-600">
                             {{ $package->is_lifetime ? 'Akses penuh seumur hidup (sekali bayar)' : "Masa aktif {$package->duration_days} hari sejak aktivasi pertama di perangkat" }}
@@ -30,7 +31,7 @@
                     </div>
                     <div class="text-right">
                         <p class="text-xs text-slate-500">Total Pembayaran</p>
-                        <p class="mt-0.5 text-2xl font-bold tracking-tight text-emerald-600">{{ $package->formattedPrice() }}</p>
+                        <p class="mt-0.5 text-2xl font-bold tracking-tight text-blue-600">{{ $package->formattedPrice() }}</p>
                     </div>
                 </div>
             </div>
@@ -162,13 +163,13 @@
                             <input
                                 type="checkbox"
                                 x-model="agreedTerms"
-                                class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                                class="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                             >
                             <span>
                                 Saya telah memastikan perangkat saya menggunakan Android ARM64 dan menyetujui
-                                <a href="{{ route('legal.terms') }}" target="_blank" class="font-medium text-emerald-700 underline">Syarat &amp; Ketentuan</a>
+                                <a href="{{ route('legal.terms') }}" target="_blank" class="font-medium text-blue-700 underline">Syarat &amp; Ketentuan</a>
                                 serta
-                                <a href="{{ route('legal.refund') }}" target="_blank" class="font-medium text-emerald-700 underline">Kebijakan Refund</a>.
+                                <a href="{{ route('legal.refund') }}" target="_blank" class="font-medium text-blue-700 underline">Kebijakan Refund</a>.
                             </span>
                         </label>
                         <p x-show="fieldErrors.agreed_terms" x-cloak class="input-error" x-text="fieldErrors.agreed_terms?.[0]"></p>
@@ -179,11 +180,11 @@
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                         </svg>
-                        <span x-text="submitting ? 'Menyiapkan Pembayaran Midtrans...' : 'Bayar Sekarang — {{ $package->formattedPrice() }}'"></span>
+                        <span x-text="submitting ? 'Menyiapkan Sesi Pembayaran...' : 'Bayar Sekarang — {{ $package->formattedPrice() }}'"></span>
                     </button>
 
                     <p class="text-center text-xs text-slate-500">
-                        Pembayaran terenkripsi via Midtrans Snap (QRIS, GoPay, Dana, ShopeePay, Virtual Account).
+                        Pembayaran terenkripsi &amp; otomatis (QRIS, GoPay, Dana, ShopeePay, Virtual Account).
                     </p>
                 </form>
             </div>

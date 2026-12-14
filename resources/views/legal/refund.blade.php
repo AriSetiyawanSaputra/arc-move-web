@@ -11,7 +11,7 @@
     <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="card space-y-6">
             <div class="border-b border-slate-200 pb-5">
-                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Dokumen Legal</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">Dokumen Legal</p>
                 <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Kebijakan Refund</h1>
                 <p class="mt-2 text-sm text-slate-500">Terakhir diperbarui: 14 Desember 2026 &bull; arcmove.web.id</p>
             </div>
@@ -28,14 +28,14 @@
                 <ul class="list-disc space-y-1.5 pl-5">
                     <li>Pastikan perangkat Anda menggunakan <strong>Android ARM64 (64-bit)</strong> sebelum melakukan pembelian.</li>
                     <li>Apabila terjadi pembayaran ganda (<em>double payment</em>) pada pesanan yang sama atau gangguan sistem yang menyebabkan License Key gagal diterbitkan setelah dana terpotong, silakan hubungi dukungan kami maksimal 3×24 jam dengan melampirkan bukti pembayaran untuk verifikasi dan pengembalian dana atau penerbitan lisensi manual.</li>
-                    <li>Setiap transaksi yang diproses <em>refund</em> atau <em>chargeback</em> melalui Midtrans akan secara otomatis mencabut (<em>revoke</em>) License Key terkait sehingga tidak lagi dapat digunakan.</li>
+                    <li>Setiap transaksi yang diproses <em>refund</em> atau <em>chargeback</em> melalui penyedia layanan pembayaran akan secara otomatis mencabut (<em>revoke</em>) License Key terkait sehingga tidak lagi dapat digunakan.</li>
                 </ul>
             </section>
 
             <section class="space-y-2 text-sm leading-relaxed text-slate-600">
                 <h2 class="text-base font-semibold text-slate-900">3. Hubungi Tim Dukungan</h2>
                 <p>
-                    Untuk bantuan kendala pembayaran atau pengajuan verifikasi transaksi, hubungi kami melalui Email <a href="mailto:{{ $supportEmail }}" class="font-medium text-emerald-700 underline">{{ $supportEmail }}</a> atau WhatsApp <a href="https://wa.me/{{ $supportWhatsappDigits }}" target="_blank" rel="noopener noreferrer" class="font-medium text-emerald-700 underline">+{{ $supportWhatsappDigits }}</a>.
+                    Untuk bantuan kendala pembayaran atau pengajuan verifikasi transaksi, hubungi kami melalui Email <a href="mailto:{{ $supportEmail }}" class="font-medium text-blue-700 underline">{{ $supportEmail }}</a> atau WhatsApp <a href="https://wa.me/{{ $supportWhatsappDigits }}" target="_blank" rel="noopener noreferrer" class="font-medium text-blue-700 underline">+{{ $supportWhatsappDigits }}</a>.
                 </p>
             </section>
         </div>

@@ -56,7 +56,7 @@
                         @endphp
                         <tr>
                             <td class="py-4 pr-4">
-                                <a href="{{ route('admin.orders.show', $order) }}" class="font-mono text-xs font-bold text-emerald-700 hover:underline">
+                                <a href="{{ route('admin.orders.show', $order) }}" class="font-mono text-xs font-bold text-blue-700 hover:underline">
                                     {{ $order->order_code }}
                                 </a>
                                 <p class="mt-0.5 text-xs text-slate-500">

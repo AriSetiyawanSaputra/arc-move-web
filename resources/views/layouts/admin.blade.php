@@ -6,7 +6,10 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>@yield('title', 'Panel Admin — ArcMove')</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="{{ asset('images/arcmove-logo.png') }}">
 
+    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
@@ -17,18 +20,22 @@
             x-show="sidebarOpen"
             x-cloak
             @click="sidebarOpen = false"
-            class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs lg:hidden"
+            class="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs lg:hidden"
         ></div>
 
         {{-- Sidebar --}}
         <aside
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-            class="fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col bg-slate-950 text-slate-300 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0"
+            class="fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col bg-slate-900 text-slate-300 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0"
         >
             <div class="flex h-16 items-center justify-between border-b border-slate-800 px-6">
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 text-base font-bold tracking-tight text-white">
-                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-xs font-bold text-white">A</span>
-                    <span>ArcMove <span class="text-emerald-400">Admin</span></span>
+                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 text-base font-bold tracking-tight text-white">
+                    <img
+                        src="{{ asset('images/arcmove-logo.png') }}"
+                        alt="Logo ArcMove"
+                        class="h-8 w-8 rounded-xl object-cover ring-1 ring-white/15"
+                    >
+                    <span>ArcMove <span class="text-sky-400">Admin</span></span>
                 </a>
                 <button
                     type="button"
@@ -87,7 +94,7 @@
                 @foreach ($navItems as $item)
                     <a
                         href="{{ route($item['route']) }}"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition {{ $item['active'] ? 'bg-emerald-600/15 text-emerald-400 ring-1 ring-inset ring-emerald-500/20' : 'text-slate-300 hover:bg-slate-900 hover:text-white' }}"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition {{ $item['active'] ? 'bg-blue-600/20 text-sky-400 ring-1 ring-inset ring-sky-400/25' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}"
                     >
                         <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             {!! $item['icon'] !!}
@@ -100,7 +107,7 @@
                     <a
                         href="{{ route('storefront.home') }}"
                         target="_blank"
-                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-900 hover:text-white"
+                        class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-800 hover:text-white"
                     >
                         <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -117,7 +124,7 @@
                 </div>
                 <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf
-                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 ring-1 ring-inset ring-slate-800 transition hover:bg-rose-600/20 hover:text-rose-300">
+                    <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-300 ring-1 ring-inset ring-slate-700 transition hover:bg-rose-600/20 hover:text-rose-300">
                         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
                         </svg>

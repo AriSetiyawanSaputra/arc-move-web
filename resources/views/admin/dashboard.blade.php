@@ -22,7 +22,7 @@
 
         <div class="card p-5">
             <p class="text-xs font-medium uppercase tracking-wider text-slate-500">Bulan Ini</p>
-            <p class="mt-2 text-2xl font-bold tracking-tight text-emerald-600">
+            <p class="mt-2 text-2xl font-bold tracking-tight text-blue-600">
                 Rp {{ number_format($monthlyRevenueIdr, 0, ',', '.') }}
             </p>
             <p class="mt-1 text-xs text-slate-500">{{ $monthlyPaidOrdersCount }} order lunas bulan ini</p>
@@ -56,7 +56,7 @@
         <div class="card">
             <div class="flex items-center justify-between border-b border-slate-200 pb-4">
                 <h2 class="text-base font-semibold text-slate-900">5 Transaksi Terbaru</h2>
-                <a href="{{ route('admin.orders.index') }}" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Lihat Semua &rarr;</a>
+                <a href="{{ route('admin.orders.index') }}" class="text-xs font-semibold text-blue-700 hover:text-blue-800">Lihat Semua &rarr;</a>
             </div>
 
             <div class="mt-4 overflow-x-auto">
@@ -81,7 +81,7 @@
                             @endphp
                             <tr>
                                 <td class="py-3 pr-4">
-                                    <a href="{{ route('admin.orders.show', $order) }}" class="font-mono text-xs font-semibold text-emerald-700 hover:underline">
+                                    <a href="{{ route('admin.orders.show', $order) }}" class="font-mono text-xs font-semibold text-blue-700 hover:underline">
                                         {{ $order->order_code }}
                                     </a>
                                     <p class="text-xs text-slate-500">{{ $order->package?->name }}</p>
@@ -111,7 +111,7 @@
         <div class="card">
             <div class="flex items-center justify-between border-b border-slate-200 pb-4">
                 <h2 class="text-base font-semibold text-slate-900">5 Aktivasi Perangkat Terbaru</h2>
-                <a href="{{ route('admin.licenses.index') }}" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800">Kelola Lisensi &rarr;</a>
+                <a href="{{ route('admin.licenses.index') }}" class="text-xs font-semibold text-blue-700 hover:text-blue-800">Kelola Lisensi &rarr;</a>
             </div>
 
             <div class="mt-4 overflow-x-auto">

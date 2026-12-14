@@ -1,0 +1,8 @@
+; Salin file ini ke public/.user.ini (atau ~/public_html/arcmove.web.id/.user.ini) di Shared Hosting cPanel
+; agar upload file rilis .apk melalui Panel Admin tidak terkena batas default PHP (2M/8M).
+
+upload_max_filesize = 128M
+post_max_size = 128M
+max_execution_time = 120
+max_input_time = 120
+memory_limit = 256M

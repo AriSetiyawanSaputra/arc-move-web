@@ -48,7 +48,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <label class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700">
                         <input type="hidden" name="set_as_latest" value="0">
-                        <input type="checkbox" name="set_as_latest" value="1" @checked(old('set_as_latest', true)) class="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                        <input type="checkbox" name="set_as_latest" value="1" @checked(old('set_as_latest', true)) class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
                         <span>Tetapkan langsung sebagai rilis unduhan terbaru (<span class="font-mono text-xs">is_latest</span>)</span>
                     </label>
 
@@ -91,7 +91,7 @@
                                         <span class="font-mono text-xs text-slate-500">
                                             {{ substr($release->sha256_checksum, 0, 12) }}...{{ substr($release->sha256_checksum, -8) }}
                                         </span>
-                                        <button type="button" @click="copy()" class="text-xs font-semibold text-emerald-700 hover:underline" x-text="copied ? 'Tersalin!' : 'Salin'">Salin</button>
+                                        <button type="button" @click="copy()" class="text-xs font-semibold text-blue-700 hover:underline" x-text="copied ? 'Tersalin!' : 'Salin'">Salin</button>
                                     </div>
                                 </td>
 
