@@ -22,10 +22,10 @@
                         @error('min_app_version_code') <p class="input-error">{{ $message }}</p> @enderror
                     </div>
 
-                    <div class="flex items-center pt-6">
-                        <label class="inline-flex items-center gap-3 text-sm font-medium text-slate-700">
+                    <div class="flex items-center pt-1 sm:pt-6">
+                        <label class="inline-flex items-start gap-3 text-sm font-medium text-slate-700 sm:items-center">
                             <input type="hidden" name="maintenance_mode" value="0">
-                            <input type="checkbox" name="maintenance_mode" value="1" @checked(old('maintenance_mode', $appConfig->maintenance_mode)) class="h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                            <input type="checkbox" name="maintenance_mode" value="1" @checked(old('maintenance_mode', $appConfig->maintenance_mode)) class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-rose-600 focus:ring-rose-500 sm:mt-0">
                             <span>Aktifkan Maintenance Mode (API mengembalikan HTTP 503)</span>
                         </label>
                     </div>
@@ -52,7 +52,7 @@
                 </div>
 
                 <div class="flex justify-end border-t border-slate-200 pt-5">
-                    <button type="submit" class="btn-primary">Simpan Pengaturan</button>
+                    <button type="submit" class="btn-primary w-full sm:w-auto">Simpan Pengaturan</button>
                 </div>
             </form>
         </div>

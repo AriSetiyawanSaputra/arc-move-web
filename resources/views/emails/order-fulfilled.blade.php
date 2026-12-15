@@ -22,7 +22,7 @@
                                             ArcMove <span style="color:#38bdf8;">Android</span>
                                         </p>
                                         <p style="margin:4px 0 0;font-size:13px;color:#94a3b8;">
-                                            Aplikasi Analisis Papan Catur &amp; Pelatih Evaluasi Langkah Berbasis Engine Stockfish
+                                            Aplikasi Analisis Papan Catur Lebih Cepat dengan 3 Panah Langkah Terbaik
                                         </p>
                                     </td>
                                 </tr>
@@ -79,7 +79,7 @@
                                     Panduan Aktivasi Singkat (3 Langkah)
                                 </p>
                                 <ol style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:#475569;">
-                                    <li>Buka tautan halaman pesanan di atas, lalu unduh file <strong>APK ArcMove Android</strong> versi terbaru (ARM64, tanpa root).</li>
+                                    <li>Buka tautan halaman pesanan di atas, lalu unduh file <strong>APK ArcMove Android</strong> versi terbaru (tanpa root).</li>
                                     <li>Izinkan pemasangan dari sumber tidak dikenal (<em>Install Unknown Apps</em>) di perangkat Android Anda, lalu pasang aplikasinya.</li>
                                     <li>Buka ArcMove dan masukkan <strong>License Key</strong> di atas. Masa aktif dihitung sejak aktivasi pertama di perangkat Anda.</li>
                                 </ol>

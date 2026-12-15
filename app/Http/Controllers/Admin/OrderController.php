@@ -8,6 +8,7 @@ use App\Models\Order;
 use App\Services\MidtransWebhookService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 use Throwable;
@@ -106,5 +107,29 @@ class OrderController extends Controller
 
             return back()->with('error', "Gagal mengirim email ke {$order->buyer_email}: {$exception->getMessage()}");
         }
+    }
+
+    public function destroy(Order $order): RedirectResponse
+    {
+        $order->load('license');
+
+        $orderCode = $order->order_code;
+        $license = $order->license;
+        $licenseKey = $license?->license_key;
+
+        DB::transaction(function () use ($order, $license): void {
+            $order->delete();
+
+            if ($license !== null) {
+                $license->delete();
+            }
+        });
+
+        $message = $licenseKey !== null
+            ? "Pesanan {$orderCode} beserta lisensi terkait ({$licenseKey}) berhasil dihapus."
+            : "Pesanan {$orderCode} berhasil dihapus.";
+
+        return redirect()->route('admin.orders.index')
+            ->with('success', $message);
     }
 }

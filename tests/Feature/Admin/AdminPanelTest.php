@@ -227,6 +227,36 @@ class AdminPanelTest extends TestCase
             ->assertSessionHas('error');
     }
 
+    public function test_admin_can_delete_orders_of_any_status_and_linked_license_is_deleted_too(): void
+    {
+        $package = Package::factory()->create(['price_idr' => 119000]);
+        $paidLicense = License::factory()->activated()->create(['license_key' => 'ARCM-DEL1-2345-6789']);
+        $paidOrder = Order::factory()->paid($paidLicense)->create(['package_id' => $package->id]);
+        $failedOrder = Order::factory()->failed()->create(['package_id' => $package->id]);
+
+        // Guest cannot delete orders
+        $this->delete(route('admin.orders.destroy', $failedOrder))
+            ->assertRedirect(route('admin.login'));
+        $this->assertDatabaseHas('orders', ['id' => $failedOrder->id]);
+
+        // Admin deletes failed order without license
+        $this->actingAs($this->admin)
+            ->delete(route('admin.orders.destroy', $failedOrder))
+            ->assertRedirect(route('admin.orders.index'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseMissing('orders', ['id' => $failedOrder->id]);
+
+        // Admin deletes paid order -> BOTH order and linked license are removed
+        $this->actingAs($this->admin)
+            ->delete(route('admin.orders.destroy', $paidOrder))
+            ->assertRedirect(route('admin.orders.index'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseMissing('orders', ['id' => $paidOrder->id]);
+        $this->assertDatabaseMissing('licenses', ['id' => $paidLicense->id]);
+    }
+
     public function test_admin_can_crud_packages_and_cannot_delete_package_with_orders(): void
     {
         $this->actingAs($this->admin)

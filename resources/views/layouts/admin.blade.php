@@ -13,12 +13,18 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 antialiased" x-data="{ sidebarOpen: false }">
+<body
+    class="min-h-screen overflow-x-clip bg-slate-50 text-slate-900 antialiased"
+    x-data="{ sidebarOpen: false }"
+    @keydown.escape.window="sidebarOpen = false"
+    :class="sidebarOpen ? 'overflow-hidden lg:overflow-auto' : ''"
+>
     <div class="min-h-screen lg:flex">
         {{-- Mobile Sidebar Backdrop --}}
         <div
             x-show="sidebarOpen"
             x-cloak
+            x-transition.opacity.duration.200ms
             @click="sidebarOpen = false"
             class="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs lg:hidden"
         ></div>
@@ -26,7 +32,7 @@
         {{-- Sidebar --}}
         <aside
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-            class="fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col bg-slate-900 text-slate-300 transition-transform duration-200 ease-in-out lg:static lg:translate-x-0"
+            class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[82vw] shrink-0 flex-col bg-slate-900 text-slate-300 shadow-2xl transition-transform duration-200 ease-in-out lg:static lg:w-64 lg:shadow-none lg:translate-x-0"
         >
             <div class="flex h-16 items-center justify-between border-b border-slate-800 px-6">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 text-base font-bold tracking-tight text-white">
@@ -94,6 +100,7 @@
                 @foreach ($navItems as $item)
                     <a
                         href="{{ route($item['route']) }}"
+                        @click="sidebarOpen = false"
                         class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition {{ $item['active'] ? 'bg-blue-600/20 text-sky-400 ring-1 ring-inset ring-sky-400/25' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}"
                     >
                         <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -136,29 +143,33 @@
 
         {{-- Main Content Area --}}
         <div class="flex min-w-0 flex-1 flex-col">
-            <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center gap-3">
-                    <button
-                        type="button"
-                        @click="sidebarOpen = true"
-                        class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 lg:hidden"
-                        aria-label="Buka menu"
-                    >
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                        </svg>
-                    </button>
-                    <h1 class="text-lg font-semibold text-slate-900 sm:text-xl">
-                        @yield('page_title', 'Dashboard')
-                    </h1>
-                </div>
+            <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
+                <div class="flex min-h-14 flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:min-h-16 sm:flex-nowrap sm:px-6 sm:py-0 lg:px-8">
+                    <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                        <button
+                            type="button"
+                            @click="sidebarOpen = true"
+                            class="-ml-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 lg:hidden"
+                            aria-label="Buka menu"
+                        >
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                            </svg>
+                        </button>
+                        <h1 class="truncate text-base font-semibold text-slate-900 sm:text-xl">
+                            @yield('page_title', 'Dashboard')
+                        </h1>
+                    </div>
 
-                <div class="flex items-center gap-3">
-                    @yield('header_actions')
+                    @hasSection('header_actions')
+                        <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
+                            @yield('header_actions')
+                        </div>
+                    @endif
                 </div>
             </header>
 
-            <main class="flex-1 p-4 sm:p-6 lg:p-8">
+            <main class="flex-1 p-3.5 sm:p-6 lg:p-8">
                 @if (session('success'))
                     <div class="mb-6 rounded-xl bg-emerald-50 px-4 py-3.5 text-sm font-medium text-emerald-800 ring-1 ring-inset ring-emerald-600/20">
                         {{ session('success') }}

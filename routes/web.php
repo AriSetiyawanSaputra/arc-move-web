@@ -64,6 +64,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('orders.show');
         Route::post('/orders/{order}/sync-status', [AdminOrderController::class, 'syncStatus'])->name('orders.sync-status');
         Route::post('/orders/{order}/resend-email', [AdminOrderController::class, 'resendEmail'])->name('orders.resend-email');
+        Route::delete('/orders/{order}', [AdminOrderController::class, 'destroy'])->name('orders.destroy');
 
         // Manajemen Paket Harga
         Route::get('/packages', [AdminPackageController::class, 'index'])->name('packages.index');

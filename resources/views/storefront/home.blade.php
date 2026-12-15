@@ -10,26 +10,26 @@
                 <div class="lg:col-span-7">
                     <span class="hero-enter inline-flex items-center gap-2 rounded-full bg-sky-400/10 px-3 py-1 text-[11px] font-semibold text-sky-400 ring-1 ring-inset ring-sky-400/30 sm:px-3.5 sm:text-xs">
                         <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
-                        ArcMove v2.0 &bull; Aplikasi Analisis Catur Android
+                        ArcMove v2.0 &bull; Analisis Catur Android
                     </span>
 
-                    <h1 class="hero-enter hero-delay-1 mt-4 font-sans text-[1.75rem] font-bold leading-[1.2] tracking-tight text-white sm:mt-5 sm:text-4xl lg:text-5xl">
-                        Analisis Papan Catur Lebih Cepat dengan 3 Panah Langkah Terbaik
+                    <h1 class="hero-enter hero-delay-1 mt-3.5 font-sans text-[1.65rem] font-bold leading-[1.2] tracking-tight text-white sm:mt-5 sm:text-4xl lg:text-5xl">
+                        Analisis Catur Instan dengan 3 Panah Langkah Terbaik
                     </h1>
 
-                    <p class="hero-enter hero-delay-2 mt-4 font-sans text-[15px] leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
-                        Pahami peluang taktik dan lihat <strong class="text-white">3 panah rekomendasi langkah terbaik beserta persentase akurasinya</strong> langsung di layar HP Android Anda. Bekerja tanpa root, tetap aktif saat offline hingga 48 jam, dengan pengiriman License Key &amp; aplikasi otomatis 24/7.
+                    <p class="hero-enter hero-delay-2 mt-3.5 font-sans text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
+                        Lihat <strong class="text-white">3 rekomendasi langkah beserta persentase akurasinya</strong> langsung di layar Android. Tanpa root, ringan, dan aktivasi instan.
                     </p>
 
-                    <div class="hero-enter hero-delay-3 mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3">
-                        <a href="#harga" class="btn-primary w-full px-5 py-3 text-sm sm:w-auto sm:px-6 sm:py-3.5 sm:text-base">
-                            Pilih Paket Lisensi
-                            <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <div class="hero-enter hero-delay-3 mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-row sm:gap-3">
+                        <a href="#harga" class="btn-primary px-4 py-2.5 text-sm sm:px-6 sm:py-3.5 sm:text-base">
+                            Pilih Paket
+                            <svg class="h-4 w-4 shrink-0 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                             </svg>
                         </a>
-                        <a href="{{ route('order.lookup.show') }}" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-800 px-5 py-3 text-sm font-semibold text-slate-100 ring-1 ring-inset ring-slate-700 transition hover:bg-slate-700 hover:text-white sm:w-auto sm:px-6 sm:py-3.5 sm:text-base">
-                            Cek Pesanan Saya
+                        <a href="{{ route('order.lookup.show') }}" class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-100 ring-1 ring-inset ring-slate-700 transition hover:bg-slate-700 hover:text-white sm:px-6 sm:py-3.5 sm:text-base">
+                            Cek Pesanan
                         </a>
                     </div>
                 </div>
@@ -311,10 +311,10 @@
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-2xl text-center" data-reveal>
                 <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                    Dua Mode Analisis Papan Catur yang Praktis &amp; Stabil
+                    Dua Mode Analisis yang Praktis &amp; Stabil
                 </h2>
                 <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base">
-                    Pindai posisi papan catur langsung dari layar HP Android Anda dengan tampilan overlay ringan, cepat, dan akurat.
+                    Pilih cara kerja yang paling nyaman, otomatis mengikuti papan atau pindai cepat saat dibutuhkan.
                 </p>
             </div>
 
@@ -327,11 +327,25 @@
                     </div>
                     <span class="mt-4 inline-flex text-xs font-semibold uppercase tracking-wider text-blue-700 sm:mt-5">MODE 1 &bull; OTOMATIS</span>
                     <h3 class="mt-1 text-lg font-semibold text-slate-900 sm:text-xl">
-                        Deteksi Papan Otomatis
+                        Ikuti Papan Secara Otomatis
                     </h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:mt-2.5">
-                        Memantau perubahan posisi bidak secara otomatis di layar dan langsung menampilkan hingga <strong>3 panah rekomendasi langkah terbaik beserta persentase akurasinya</strong>. Panah tetap menempel di papan sampai posisi berubah agar mudah dibaca.
+                        Setiap kali bidak berpindah, ArcMove langsung membaca posisi terbaru dan memperbarui panah langkah di layar.
                     </p>
+                    <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                            <span>Panah tetap menempel rapi hingga posisi papan berubah</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                            <span>Praktis tanpa perlu menekan tombol berulang kali</span>
+                        </li>
+                    </ul>
                 </div>
 
                 <div class="card transition-shadow duration-300 hover:shadow-md" data-reveal data-reveal-delay="140">
@@ -342,11 +356,25 @@
                     </div>
                     <span class="mt-4 inline-flex text-xs font-semibold uppercase tracking-wider text-sky-700 sm:mt-5">MODE 2 &bull; MANUAL 1-KETUK</span>
                     <h3 class="mt-1 text-lg font-semibold text-slate-900 sm:text-xl">
-                        Pindai Cepat Sesuai Kebutuhan
+                        Pindai Cepat Saat Dibutuhkan
                     </h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:mt-2.5">
-                        Cukup <strong>satu ketukan pada tombol mengambang</strong> untuk memindai posisi papan saat itu juga dan menampilkan <strong>3 panah rekomendasi beserta persentase akurasinya</strong>. Lebih hemat baterai, responsif, dan memberi Anda kendali penuh di setiap giliran.
+                        Cukup ketuk tombol mengambang satu kali untuk melihat 3 panah rekomendasi beserta akurasinya kapan pun Anda mau.
                     </p>
+                    <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-sky-600" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                            <span>Lebih bersih dan sangat responsif</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-sky-600" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                            </svg>
+                            <span>Kendali penuh di setiap giliran analisis</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </div>
@@ -364,39 +392,39 @@
                 </p>
             </div>
 
-            <div class="mt-8 grid gap-5 sm:mt-12 sm:gap-6 lg:grid-cols-3">
+            <div class="mx-auto mt-6 grid max-w-md gap-3.5 sm:mt-10 sm:gap-5 lg:max-w-none lg:grid-cols-3 lg:gap-6">
                 @forelse ($packages as $package)
                     @php
                         $isPopular = $package->badge_text && str_contains(strtolower($package->badge_text), 'populer');
                     @endphp
                     <div
-                        class="{{ $isPopular ? 'card-highlighted' : 'card' }} flex flex-col justify-between transition-shadow duration-300 hover:shadow-md"
+                        class="{{ $isPopular ? 'card-highlighted' : 'card' }} flex flex-col justify-between !p-4 transition-shadow duration-300 hover:shadow-md sm:!p-6"
                         data-reveal
                         data-reveal-delay="{{ $loop->index * 90 }}"
                     >
                         <div>
-                            <div class="flex items-start justify-between gap-3">
-                                <h3 class="text-lg font-semibold text-slate-900">{{ $package->name }}</h3>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-base font-semibold text-slate-900 sm:text-lg">{{ $package->name }}</h3>
                                 @if ($package->badge_text)
-                                    <span class="{{ $package->is_lifetime ? 'badge-info' : 'badge-brand' }}">
+                                    <span class="{{ $package->is_lifetime ? 'badge-info' : 'badge-brand' }} shrink-0">
                                         {{ $package->badge_text }}
                                     </span>
                                 @endif
                             </div>
 
-                            <div class="mt-5 flex items-baseline gap-1.5">
-                                <span class="text-3xl font-bold tracking-tight text-slate-900">
+                            <div class="mt-2.5 flex items-baseline gap-1.5 sm:mt-4">
+                                <span class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                                     {{ $package->formattedPrice() }}
                                 </span>
-                                <span class="text-sm text-slate-500">
+                                <span class="text-xs text-slate-500 sm:text-sm">
                                     {{ $package->is_lifetime ? '/ sekali bayar' : "/ {$package->duration_days} hari" }}
                                 </span>
                             </div>
 
-                            <ul class="mt-6 space-y-3 text-sm text-slate-600">
+                            <ul class="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5 text-xs leading-snug text-slate-600 sm:mt-5 sm:space-y-2.5 sm:pt-5 sm:text-sm sm:leading-relaxed">
                                 @foreach (($package->features_json ?? []) as $feature)
-                                    <li class="flex items-start gap-2.5">
-                                        <svg class="mt-0.5 h-5 w-5 shrink-0 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <li class="flex items-start gap-2">
+                                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-600 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                                         </svg>
                                         <span>{{ $feature }}</span>
@@ -405,14 +433,14 @@
                             </ul>
                         </div>
 
-                        <div class="mt-8">
-                            <a href="{{ route('checkout.show', $package) }}" class="{{ $isPopular ? 'btn-primary' : 'btn-secondary' }} w-full py-3 text-center">
+                        <div class="mt-5 sm:mt-7">
+                            <a href="{{ route('checkout.show', $package) }}" class="{{ $isPopular ? 'btn-primary' : 'btn-secondary' }} w-full py-2.5 text-center text-sm sm:py-3">
                                 Beli {{ $package->name }}
                             </a>
                         </div>
                     </div>
                 @empty
-                    <div class="col-span-full rounded-2xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500">
+                    <div class="col-span-full rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 sm:p-10">
                         Belum ada paket lisensi aktif saat ini.
                     </div>
                 @endforelse
@@ -445,7 +473,7 @@
                     <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 font-mono text-sm font-bold text-sky-400">02</span>
                     <h3 class="mt-4 text-base font-semibold text-slate-900">Terima License Key &amp; Aplikasi</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                        Begitu pembayaran lunas, License Key (<span class="font-mono text-xs text-slate-800">ARCM-XXXX-XXXX-XXXX</span>) dan tombol unduh aplikasi langsung tampil di halaman pesanan serta dikirim ke email Anda.
+                        Begitu pembayaran lunas, License Key, tombol unduh aplikasi, dan panduan lengkap penggunaan langsung tampil di halaman pesanan serta dikirim ke email Anda.
                     </p>
                 </div>
 

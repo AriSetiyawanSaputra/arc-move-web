@@ -45,14 +45,14 @@
                     @error('release_notes') <p class="input-error">{{ $message }}</p> @enderror
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                    <label class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700">
+                <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                    <label class="inline-flex items-start gap-2.5 text-sm font-medium text-slate-700 sm:items-center">
                         <input type="hidden" name="set_as_latest" value="0">
-                        <input type="checkbox" name="set_as_latest" value="1" @checked(old('set_as_latest', true)) class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                        <input type="checkbox" name="set_as_latest" value="1" @checked(old('set_as_latest', true)) class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500 sm:mt-0">
                         <span>Tetapkan langsung sebagai rilis unduhan terbaru (<span class="font-mono text-xs">is_latest</span>)</span>
                     </label>
 
-                    <button type="submit" class="btn-primary">Unggah Rilis APK</button>
+                    <button type="submit" class="btn-primary w-full sm:w-auto">Unggah Rilis APK</button>
                 </div>
             </form>
         </div>
@@ -73,9 +73,9 @@
                 @endif
             </div>
 
-            <form method="POST" action="{{ route('admin.releases.guide.store') }}" enctype="multipart/form-data" class="mt-5 flex flex-wrap items-end justify-between gap-4">
+            <form method="POST" action="{{ route('admin.releases.guide.store') }}" enctype="multipart/form-data" class="mt-5 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                 @csrf
-                <div class="min-w-[260px] flex-1">
+                <div class="min-w-0 w-full sm:flex-1">
                     <label for="guide_pdf" class="block text-sm font-medium text-slate-700">
                         {{ $guidePdf ? 'Ganti File Panduan PDF (.pdf)' : 'Pilih File Panduan PDF (.pdf)' }} <span class="text-rose-600">*</span>
                     </label>
@@ -88,8 +88,8 @@
                     @endif
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <button type="submit" class="btn-primary">
+                <div class="flex w-full items-center gap-2 sm:w-auto">
+                    <button type="submit" class="btn-primary w-full sm:w-auto">
                         {{ $guidePdf ? 'Perbarui Panduan PDF' : 'Unggah Panduan PDF' }}
                     </button>
                 </div>
@@ -110,7 +110,56 @@
         <div class="card">
             <h2 class="text-base font-semibold text-slate-900">Riwayat Rilis APK</h2>
 
-            <div class="mt-4 overflow-x-auto">
+            {{-- Mobile Release Cards --}}
+            <div class="mt-4 space-y-3 md:hidden">
+                @forelse ($releases as $release)
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-4">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono text-sm font-bold text-slate-900">v{{ $release->version_name }}</span>
+                                    @if ($release->is_latest)
+                                        <span class="badge-info">Terbaru</span>
+                                    @endif
+                                </div>
+                                <p class="mt-0.5 font-mono text-xs text-slate-500">code: {{ $release->version_code }} &bull; {{ $release->formattedFileSize() }}</p>
+                            </div>
+                            <span class="text-[11px] text-slate-400">{{ $release->created_at?->timezone('Asia/Jakarta')->format('d M Y') }}</span>
+                        </div>
+
+                        <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-slate-200/80 pt-2.5" x-data="copyText(@js($release->sha256_checksum))">
+                            <span class="truncate font-mono text-[11px] text-slate-500">
+                                SHA256: {{ substr($release->sha256_checksum, 0, 12) }}...{{ substr($release->sha256_checksum, -8) }}
+                            </span>
+                            <button type="button" @click="copy()" class="shrink-0 text-xs font-semibold text-blue-700 hover:underline" x-text="copied ? 'Tersalin!' : 'Salin'">Salin</button>
+                        </div>
+
+                        @if ($release->release_notes)
+                            <p class="mt-2 text-xs leading-relaxed text-slate-600">{{ $release->release_notes }}</p>
+                        @endif
+
+                        <div class="mt-3 flex flex-wrap gap-2 border-t border-slate-200/80 pt-3">
+                            @if (! $release->is_latest)
+                                <form method="POST" action="{{ route('admin.releases.set-latest', $release) }}" class="flex-1">
+                                    @csrf
+                                    <button type="submit" class="btn-secondary w-full px-3 py-1.5 text-xs">Set Terbaru</button>
+                                </form>
+                            @endif
+
+                            <form method="POST" action="{{ route('admin.releases.destroy', $release) }}" onsubmit="return confirm('Hapus rilis v{{ $release->version_name }} beserta file APK-nya secara permanen?')" class="{{ $release->is_latest ? 'w-full' : 'flex-1' }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn-danger w-full px-3 py-1.5 text-xs">Hapus</button>
+                            </form>
+                        </div>
+                    </div>
+                @empty
+                    <p class="py-8 text-center text-sm text-slate-500">Belum ada file APK yang diunggah.</p>
+                @endforelse
+            </div>
+
+            {{-- Desktop Table --}}
+            <div class="mt-4 hidden overflow-x-auto md:block">
                 <table class="min-w-full divide-y divide-slate-200 text-sm">
                     <thead>
                         <tr class="text-left text-xs font-medium uppercase tracking-wider text-slate-500">

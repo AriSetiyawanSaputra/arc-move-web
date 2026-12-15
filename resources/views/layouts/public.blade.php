@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'ArcMove — Aplikasi Analisis Papan Catur & Pelatih Evaluasi Langkah Berbasis Engine Stockfish')</title>
-    <meta name="description" content="@yield('meta_description', 'Aplikasi Analisis Papan Catur & Pelatih Evaluasi Langkah Berbasis Engine Stockfish untuk Android ARM64. Ringan, tanpa root, dukungan offline 48 jam, dan aktivasi instan.')">
+    <title>@yield('title', 'ArcMove — Analisis Catur Instan dengan 3 Panah Langkah Terbaik')</title>
+    <meta name="description" content="@yield('meta_description', 'Aplikasi Analisis Catur Instan dengan 3 Panah Langkah Terbaik dan persentase akurasi untuk Android. Ringan, tanpa root, dukungan offline 48 jam, dan aktivasi instan.')">
     <meta name="robots" content="@yield('meta_robots', 'index, follow')">
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/png" href="{{ asset('images/arcmove-logo.png') }}">
@@ -14,8 +14,8 @@
     {{-- OpenGraph Metadata --}}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ArcMove">
-    <meta property="og:title" content="@yield('title', 'ArcMove — Aplikasi Analisis Papan Catur & Pelatih Evaluasi Langkah Berbasis Engine Stockfish')">
-    <meta property="og:description" content="@yield('meta_description', 'Aplikasi Analisis Papan Catur & Pelatih Evaluasi Langkah Berbasis Engine Stockfish untuk Android ARM64. Ringan, tanpa root, dukungan offline 48 jam, dan aktivasi instan.')">
+    <meta property="og:title" content="@yield('title', 'ArcMove — Analisis Catur Instan dengan 3 Panah Langkah Terbaik')">
+    <meta property="og:description" content="@yield('meta_description', 'Aplikasi Analisis Catur Instan dengan 3 Panah Langkah Terbaik dan persentase akurasi untuk Android. Ringan, tanpa root, dukungan offline 48 jam, dan aktivasi instan.')">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary">
 
@@ -123,7 +123,7 @@
                         <span>Arc<span class="text-sky-400">Move</span></span>
                     </a>
                     <p class="mt-3 text-sm leading-relaxed text-slate-400">
-                        Aplikasi Analisis Papan Catur &amp; Pelatih Evaluasi Langkah untuk Android.
+                        Aplikasi Analisis Catur Instan dengan 3 Panah Langkah Terbaik untuk Android.
                     </p>
                 </div>
 
@@ -162,7 +162,7 @@
             </div>
 
             <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row">
-                <p>&copy; {{ date('Y') }} ArcMove Platform (`arcmove.web.id`). Seluruh hak cipta dilindungi.</p>
+                <p>&copy; {{ date('Y') }} ArcMove Platform (arcmove.web.id). Seluruh hak cipta dilindungi.</p>
                 <p>Pembayaran aman diproses secara otomatis &amp; terenkripsi.</p>
             </div>
         </div>

@@ -45,7 +45,7 @@
             @error('badge_text') <p class="input-error">{{ $message }}</p> @enderror
         </div>
 
-        <div class="flex flex-wrap items-center gap-6 pt-6">
+        <div class="flex flex-wrap items-center gap-4 pt-1 sm:gap-6 sm:pt-6">
             <label class="inline-flex items-center gap-2.5 text-sm font-medium text-slate-700">
                 <input type="hidden" name="is_lifetime" value="0">
                 <input type="checkbox" name="is_lifetime" value="1" x-model="isLifetime" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">

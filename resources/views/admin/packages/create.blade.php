@@ -14,9 +14,9 @@
                 @csrf
                 @include('admin.packages._form')
 
-                <div class="mt-6 flex justify-end gap-3 border-t border-slate-200 pt-5">
-                    <a href="{{ route('admin.packages.index') }}" class="btn-secondary">Batal</a>
-                    <button type="submit" class="btn-primary">Simpan Paket</button>
+                <div class="mt-6 flex flex-col-reverse gap-2.5 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end sm:gap-3">
+                    <a href="{{ route('admin.packages.index') }}" class="btn-secondary w-full text-center sm:w-auto">Batal</a>
+                    <button type="submit" class="btn-primary w-full sm:w-auto">Simpan Paket</button>
                 </div>
             </form>
         </div>
