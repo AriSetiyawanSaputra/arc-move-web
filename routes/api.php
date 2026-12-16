@@ -1,8 +1,13 @@
 <?php
 
+use App\Http\Controllers\Api\AppVersionController;
 use App\Http\Controllers\Api\LicenseApiController;
 use App\Http\Controllers\Api\MidtransWebhookController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/app/version', [AppVersionController::class, 'show'])
+    ->middleware('throttle:60,1')
+    ->name('api.app.version');
 
 Route::prefix('v1/license')
     ->middleware(['arcmove.agent'])
