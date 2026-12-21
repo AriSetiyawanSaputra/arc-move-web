@@ -47,7 +47,7 @@
                         type="text"
                         name="search"
                         value="{{ $filters['search'] }}"
-                        placeholder="Cari License Key, model HP, atau catatan..."
+                        placeholder="Cari License Key, model Android/Windows, atau catatan..."
                         class="input-field"
                     >
                 </div>
@@ -60,7 +60,7 @@
                     </select>
                     <select name="device" class="input-field">
                         <option value="">Semua Perangkat</option>
-                        <option value="bound" @selected($filters['device'] === 'bound')>Terikat HP</option>
+                        <option value="bound" @selected($filters['device'] === 'bound')>Terikat Perangkat</option>
                         <option value="unbound" @selected($filters['device'] === 'unbound')>Belum Terikat</option>
                     </select>
                 </div>
@@ -117,12 +117,21 @@
                                 @endif
                             </p>
                             <p>
-                                <span class="text-slate-400">Perangkat:</span>
-                                @if ($license->isBoundToDevice())
+                                <span class="text-slate-400">Android:</span>
+                                @if ($license->isBoundToAndroid())
                                     <strong class="text-slate-800">{{ $license->device_model ?? 'Android Device' }}</strong>
                                     <span class="font-mono text-[11px] text-slate-500">({{ substr($license->device_hash, 0, 8) }}...)</span>
                                 @else
                                     <span class="text-amber-700">Belum terikat</span>
+                                @endif
+                            </p>
+                            <p>
+                                <span class="text-slate-400">Windows:</span>
+                                @if ($license->isBoundToWindows())
+                                    <strong class="text-slate-800">{{ $license->windows_device_model ?? 'Windows PC' }}</strong>
+                                    <span class="font-mono text-[11px] text-slate-500">({{ substr($license->windows_device_hash, 0, 8) }}...)</span>
+                                @else
+                                    <span class="text-slate-400">Belum terikat</span>
                                 @endif
                             </p>
                             @if ($license->notes)
@@ -138,10 +147,27 @@
                         </div>
 
                         <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-3">
-                            @if ($license->isBoundToDevice())
-                                <form method="POST" action="{{ route('admin.licenses.reset-device', $license) }}" onsubmit="return confirm('Reset perangkat untuk {{ $license->license_key }}? Perangkat lama akan otomatis terputus.')">
+                            @if ($license->isBoundToAndroid())
+                                <form method="POST" action="{{ route('admin.licenses.reset-device', $license) }}" onsubmit="return confirm('Reset slot Android untuk {{ $license->license_key }}? Slot Windows tetap aktif.')">
                                     @csrf
-                                    <button type="submit" class="btn-secondary px-3 py-1.5 text-xs">Reset Device</button>
+                                    <input type="hidden" name="platform" value="android">
+                                    <button type="submit" class="btn-secondary px-3 py-1.5 text-xs">Reset Android</button>
+                                </form>
+                            @endif
+
+                            @if ($license->isBoundToWindows())
+                                <form method="POST" action="{{ route('admin.licenses.reset-device', $license) }}" onsubmit="return confirm('Reset slot Windows untuk {{ $license->license_key }}? Slot Android tetap aktif.')">
+                                    @csrf
+                                    <input type="hidden" name="platform" value="windows">
+                                    <button type="submit" class="btn-secondary px-3 py-1.5 text-xs">Reset Windows</button>
+                                </form>
+                            @endif
+
+                            @if ($license->isBoundToAndroid() && $license->isBoundToWindows())
+                                <form method="POST" action="{{ route('admin.licenses.reset-device', $license) }}" onsubmit="return confirm('Reset SEMUA perangkat (Android & Windows) untuk {{ $license->license_key }}?')">
+                                    @csrf
+                                    <input type="hidden" name="platform" value="all">
+                                    <button type="submit" class="btn-secondary px-3 py-1.5 text-xs">Reset Semua</button>
                                 </form>
                             @endif
 
@@ -237,26 +263,73 @@
                                 </td>
 
                                 <td class="py-4 pr-4">
-                                    @if ($license->isBoundToDevice())
-                                        <p class="text-xs font-semibold text-slate-900">{{ $license->device_model ?? 'Android Device' }}</p>
-                                        <p class="font-mono text-xs text-slate-500">
-                                            {{ substr($license->device_hash, 0, 8) }}...{{ substr($license->device_hash, -6) }}
-                                        </p>
-                                        <p class="mt-0.5 text-xs text-slate-400">
-                                            Verif: {{ $license->last_verified_at?->timezone('Asia/Jakarta')->format('d M, H:i') ?? '—' }}
-                                        </p>
-                                    @else
-                                        <span class="badge-pending">Belum Terikat</span>
-                                    @endif
+                                    <div class="space-y-2.5">
+                                        <div>
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="badge-info">Android</span>
+                                                @if (! $license->isBoundToAndroid())
+                                                    <span class="text-xs text-slate-400">Kosong</span>
+                                                @endif
+                                            </div>
+                                            @if ($license->isBoundToAndroid())
+                                                <p class="mt-1 text-xs font-semibold text-slate-900">{{ $license->device_model ?? 'Android Device' }}</p>
+                                                <p class="font-mono text-[11px] text-slate-500">
+                                                    {{ substr($license->device_hash, 0, 8) }}...{{ substr($license->device_hash, -6) }}
+                                                </p>
+                                                <p class="text-[11px] text-slate-400">
+                                                    Verif: {{ $license->last_verified_at?->timezone('Asia/Jakarta')->format('d M, H:i') ?? '—' }}
+                                                </p>
+                                            @endif
+                                        </div>
+
+                                        <div class="border-t border-slate-100 pt-2">
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="badge-brand">Windows</span>
+                                                @if (! $license->isBoundToWindows())
+                                                    <span class="text-xs text-slate-400">Kosong</span>
+                                                @endif
+                                            </div>
+                                            @if ($license->isBoundToWindows())
+                                                <p class="mt-1 text-xs font-semibold text-slate-900">{{ $license->windows_device_model ?? 'Windows PC' }}</p>
+                                                <p class="font-mono text-[11px] text-slate-500">
+                                                    {{ substr($license->windows_device_hash, 0, 8) }}...{{ substr($license->windows_device_hash, -6) }}
+                                                </p>
+                                                <p class="text-[11px] text-slate-400">
+                                                    Verif: {{ $license->windows_last_verified_at?->timezone('Asia/Jakarta')->format('d M, H:i') ?? '—' }}
+                                                </p>
+                                            @endif
+                                        </div>
+                                    </div>
                                 </td>
 
                                 <td class="py-4 text-right">
                                     <div class="flex flex-wrap justify-end gap-2">
-                                        @if ($license->isBoundToDevice())
-                                            <form method="POST" action="{{ route('admin.licenses.reset-device', $license) }}" onsubmit="return confirm('Reset perangkat untuk {{ $license->license_key }}? Perangkat lama akan otomatis terputus.')">
+                                        @if ($license->isBoundToAndroid())
+                                            <form method="POST" action="{{ route('admin.licenses.reset-device', $license) }}" onsubmit="return confirm('Reset slot Android untuk {{ $license->license_key }}? Slot Windows tidak akan terganggu.')">
                                                 @csrf
+                                                <input type="hidden" name="platform" value="android">
                                                 <button type="submit" class="btn-secondary px-3 py-1.5 text-xs">
-                                                    Reset Device
+                                                    Reset Android
+                                                </button>
+                                            </form>
+                                        @endif
+
+                                        @if ($license->isBoundToWindows())
+                                            <form method="POST" action="{{ route('admin.licenses.reset-device', $license) }}" onsubmit="return confirm('Reset slot Windows untuk {{ $license->license_key }}? Slot Android tidak akan terganggu.')">
+                                                @csrf
+                                                <input type="hidden" name="platform" value="windows">
+                                                <button type="submit" class="btn-secondary px-3 py-1.5 text-xs">
+                                                    Reset Windows
+                                                </button>
+                                            </form>
+                                        @endif
+
+                                        @if ($license->isBoundToAndroid() && $license->isBoundToWindows())
+                                            <form method="POST" action="{{ route('admin.licenses.reset-device', $license) }}" onsubmit="return confirm('Reset SEMUA perangkat (Android & Windows) untuk {{ $license->license_key }}?')">
+                                                @csrf
+                                                <input type="hidden" name="platform" value="all">
+                                                <button type="submit" class="btn-secondary px-3 py-1.5 text-xs">
+                                                    Reset Semua
                                                 </button>
                                             </form>
                                         @endif

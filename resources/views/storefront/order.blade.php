@@ -214,6 +214,48 @@
                             </div>
                         @endif
 
+                        {{-- Windows Desktop Download --}}
+                        @if ($latestWindowsRelease)
+                            <div class="mt-4 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <p class="text-sm font-semibold text-slate-900">
+                                            ArcMove Windows v{{ $latestWindowsRelease->version_name }}
+                                            <span class="ml-1.5 badge-brand">Windows 10/11 &bull; 64-bit</span>
+                                        </p>
+                                        <p class="mt-1 text-xs text-slate-500">
+                                            1 License Key aktif di 1 HP Android + 1 PC Windows
+                                            @if ($latestWindowsRelease->file_size_bytes)
+                                                &bull; Ukuran file: {{ $latestWindowsRelease->formattedFileSize() }}
+                                            @endif
+                                        </p>
+                                    </div>
+                                    <a href="{{ route('order.download', ['accessToken' => $order->access_token, 'platform' => 'windows']) }}" class="btn-primary">
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                        </svg>
+                                        Unduh ArcMove Windows (.exe)
+                                    </a>
+                                </div>
+
+                                @if ($latestWindowsRelease->sha256_checksum)
+                                    <div class="mt-4 border-t border-slate-200 pt-3" x-data="copyText(@js($latestWindowsRelease->sha256_checksum))">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-xs font-medium uppercase tracking-wider text-slate-500">SHA-256 Checksum</span>
+                                            <button type="button" @click="copy()" class="text-xs font-semibold text-blue-700 hover:text-blue-800" x-text="copied ? 'Tersalin!' : 'Salin Checksum'">
+                                                Salin Checksum
+                                            </button>
+                                        </div>
+                                        <p class="mt-1 break-all font-mono text-xs text-slate-600">{{ $latestWindowsRelease->sha256_checksum }}</p>
+                                    </div>
+                                @endif
+
+                                <div class="mt-3 rounded-lg bg-amber-50/90 px-3 py-2.5 text-xs leading-relaxed text-amber-900 ring-1 ring-inset ring-amber-600/20">
+                                    <strong>Catatan Windows SmartScreen:</strong> Jika muncul peringatan biru <em>Windows protected your PC</em>, klik <strong>More info</strong> &rarr; <strong>Run anyway</strong>.
+                                </div>
+                            </div>
+                        @endif
+
                         {{-- Usage Guide PDF Download --}}
                         @if ($guidePdf)
                             <div class="mt-4 rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200">

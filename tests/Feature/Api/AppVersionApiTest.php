@@ -81,4 +81,52 @@ class AppVersionApiTest extends TestCase
             ->assertNotFound()
             ->assertJsonStructure(['message']);
     }
+
+    public function test_filters_by_platform_and_uses_external_download_url_for_windows(): void
+    {
+        config()->set('app.url', 'https://arcmove.web.id');
+
+        AppConfig::current()->update([
+            'min_app_version_code' => 205,
+        ]);
+
+        AppRelease::factory()->latest()->create([
+            'platform' => AppRelease::PLATFORM_ANDROID,
+            'version_code' => 205,
+            'version_name' => '2.0.5',
+            'release_notes' => 'Rilis Android terbaru.',
+        ]);
+
+        AppRelease::factory()->windows('https://cdn.arcmove.web.id/windows/ArcMove-Setup-1.0.0.exe')->latest()->create([
+            'version_code' => 100,
+            'version_name' => '1.0.0',
+            'release_notes' => 'Rilis Windows Tauri v2.',
+        ]);
+
+        // Without platform param -> returns Android release
+        $this->getJson('/api/app/version')
+            ->assertOk()
+            ->assertExactJson([
+                'version_code' => 205,
+                'version_name' => '2.0.5',
+                'is_mandatory' => true,
+                'changelog' => 'Rilis Android terbaru.',
+                'download_url' => 'https://arcmove.web.id',
+            ]);
+
+        // With ?platform=windows -> returns Windows release, is_mandatory=false (ignores Android min_app_version_code)
+        $this->getJson('/api/app/version?platform=windows')
+            ->assertOk()
+            ->assertExactJson([
+                'version_code' => 100,
+                'version_name' => '1.0.0',
+                'is_mandatory' => false,
+                'changelog' => 'Rilis Windows Tauri v2.',
+                'download_url' => 'https://cdn.arcmove.web.id/windows/ArcMove-Setup-1.0.0.exe',
+            ]);
+
+        // Invalid platform -> 422
+        $this->getJson('/api/app/version?platform=macos')
+            ->assertStatus(422);
+    }
 }

@@ -19,6 +19,10 @@ class License extends Model
 
     public const STATUS_REVOKED = 'revoked';
 
+    public const PLATFORM_ANDROID = 'android';
+
+    public const PLATFORM_WINDOWS = 'windows';
+
     /**
      * @var list<string>
      */
@@ -33,6 +37,10 @@ class License extends Model
         'device_model',
         'session_token_hash',
         'last_verified_at',
+        'windows_device_hash',
+        'windows_device_model',
+        'windows_session_token_hash',
+        'windows_last_verified_at',
         'notes',
     ];
 
@@ -41,6 +49,7 @@ class License extends Model
      */
     protected $hidden = [
         'session_token_hash',
+        'windows_session_token_hash',
     ];
 
     /**
@@ -54,6 +63,7 @@ class License extends Model
             'activated_at' => 'datetime',
             'expires_at' => 'datetime',
             'last_verified_at' => 'datetime',
+            'windows_last_verified_at' => 'datetime',
         ];
     }
 
@@ -88,9 +98,19 @@ class License extends Model
         return $this->status === self::STATUS_ACTIVE && ! $this->isExpired();
     }
 
-    public function isBoundToDevice(): bool
+    public function isBoundToAndroid(): bool
     {
         return filled($this->device_hash);
+    }
+
+    public function isBoundToWindows(): bool
+    {
+        return filled($this->windows_device_hash);
+    }
+
+    public function isBoundToDevice(): bool
+    {
+        return $this->isBoundToAndroid() || $this->isBoundToWindows();
     }
 
     /**
@@ -122,6 +142,9 @@ class License extends Model
      */
     public function scopeBound(Builder $query): Builder
     {
-        return $query->whereNotNull('device_hash');
+        return $query->where(function (Builder $subQuery): void {
+            $subQuery->whereNotNull('device_hash')
+                ->orWhereNotNull('windows_device_hash');
+        });
     }
 }

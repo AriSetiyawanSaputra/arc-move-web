@@ -226,6 +226,7 @@ class MidtransWebhookService
                         ->update([
                             'status' => License::STATUS_REVOKED,
                             'session_token_hash' => null,
+                            'windows_session_token_hash' => null,
                         ]);
                 }
 

@@ -40,6 +40,8 @@ class Ed25519LicenseSigner
         License $license,
         ?CarbonInterface $now = null,
         ?string $privateKeyBase64 = null,
+        ?string $deviceHash = null,
+        string $platform = License::PLATFORM_ANDROID,
     ): array {
         self::ensureSodiumLoaded();
 
@@ -54,9 +56,15 @@ class Ed25519LicenseSigner
             }
         }
 
+        $resolvedDeviceHash = $deviceHash ?? (
+            $platform === License::PLATFORM_WINDOWS
+                ? $license->windows_device_hash
+                : $license->device_hash
+        );
+
         $payloadData = [
             'license_key' => $license->license_key,
-            'device_hash' => $license->device_hash,
+            'device_hash' => $resolvedDeviceHash,
             'plan' => 'FULL',
             'is_lifetime' => (bool) $license->is_lifetime,
             'issued_at' => $issuedAt->toIso8601ZuluString(),
@@ -67,6 +75,10 @@ class Ed25519LicenseSigner
                     ? CarbonImmutable::instance($license->expires_at)->utc()->toIso8601ZuluString()
                     : null),
         ];
+
+        if ($platform === License::PLATFORM_WINDOWS) {
+            $payloadData['platform'] = License::PLATFORM_WINDOWS;
+        }
 
         $payloadJson = json_encode(
             $payloadData,

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ExtendLicenseRequest;
+use App\Http\Requests\Admin\ResetLicenseDeviceRequest;
 use App\Http\Requests\Admin\StoreLicenseRequest;
 use App\Models\License;
 use App\Services\LicenseKeyGenerator;
@@ -29,14 +30,15 @@ class LicenseController extends Controller
                 $query->where(function ($subQuery) use ($search): void {
                     $subQuery->where('license_key', 'like', "%{$search}%")
                         ->orWhere('device_model', 'like', "%{$search}%")
+                        ->orWhere('windows_device_model', 'like', "%{$search}%")
                         ->orWhere('notes', 'like', "%{$search}%");
                 });
             })
             ->when(in_array($status, [License::STATUS_ACTIVE, License::STATUS_EXPIRED, License::STATUS_REVOKED], true), function ($query) use ($status): void {
                 $query->where('status', $status);
             })
-            ->when($device === 'bound', fn ($query) => $query->whereNotNull('device_hash'))
-            ->when($device === 'unbound', fn ($query) => $query->whereNull('device_hash'))
+            ->when($device === 'bound', fn ($query) => $query->bound())
+            ->when($device === 'unbound', fn ($query) => $query->whereNull('device_hash')->whereNull('windows_device_hash'))
             ->latest()
             ->paginate(15)
             ->withQueryString();
@@ -78,15 +80,44 @@ class LicenseController extends Controller
             ->with('success', "License Key manual berhasil dibuat: {$license->license_key}");
     }
 
-    public function resetDevice(License $license): RedirectResponse
+    public function resetDevice(ResetLicenseDeviceRequest $request, License $license): RedirectResponse
     {
-        $license->forceFill([
-            'device_hash' => null,
-            'device_model' => null,
-            'session_token_hash' => null,
-        ])->save();
+        $platform = (string) $request->validated('platform');
 
-        return back()->with('success', "Perangkat untuk {$license->license_key} berhasil direset. Pembeli dapat mengaktifkan ulang pada HP baru.");
+        $updates = match ($platform) {
+            License::PLATFORM_ANDROID => [
+                'device_hash' => null,
+                'device_model' => null,
+                'session_token_hash' => null,
+                'last_verified_at' => null,
+            ],
+            License::PLATFORM_WINDOWS => [
+                'windows_device_hash' => null,
+                'windows_device_model' => null,
+                'windows_session_token_hash' => null,
+                'windows_last_verified_at' => null,
+            ],
+            default => [
+                'device_hash' => null,
+                'device_model' => null,
+                'session_token_hash' => null,
+                'last_verified_at' => null,
+                'windows_device_hash' => null,
+                'windows_device_model' => null,
+                'windows_session_token_hash' => null,
+                'windows_last_verified_at' => null,
+            ],
+        };
+
+        $license->forceFill($updates)->save();
+
+        $platformLabel = match ($platform) {
+            License::PLATFORM_ANDROID => 'slot Android',
+            License::PLATFORM_WINDOWS => 'slot Windows',
+            default => 'seluruh perangkat (Android & Windows)',
+        };
+
+        return back()->with('success', "Ikatan {$platformLabel} untuk {$license->license_key} berhasil direset.");
     }
 
     public function extend(ExtendLicenseRequest $request, License $license): RedirectResponse
@@ -139,6 +170,7 @@ class LicenseController extends Controller
         $license->forceFill([
             'status' => License::STATUS_REVOKED,
             'session_token_hash' => null,
+            'windows_session_token_hash' => null,
         ])->save();
 
         return back()->with('success', "Lisensi {$license->license_key} telah dicabut (revoked) dan sesi aktifnya dihentikan.");

@@ -10,6 +10,8 @@ class EnsureArcMoveUserAgent
 {
     public const REQUIRED_USER_AGENT_PREFIX = 'ArcMoveAndroid/';
 
+    public const WINDOWS_USER_AGENT_PREFIX = 'ArcMove-Windows/';
+
     /**
      * Handle an incoming request.
      *
@@ -19,11 +21,11 @@ class EnsureArcMoveUserAgent
     {
         $userAgent = (string) $request->header('User-Agent', '');
 
-        if (! str_starts_with($userAgent, self::REQUIRED_USER_AGENT_PREFIX)) {
+        if (! $this->isAllowedUserAgent($userAgent)) {
             return response()->json([
                 'status' => 'error',
                 'code' => 'INVALID_USER_AGENT',
-                'message' => 'Header User-Agent tidak valid. Gunakan klien resmi ArcMove Android.',
+                'message' => 'Header User-Agent tidak valid. Gunakan klien resmi ArcMove Android atau ArcMove Windows.',
             ], Response::HTTP_FORBIDDEN);
         }
 
@@ -38,5 +40,14 @@ class EnsureArcMoveUserAgent
         }
 
         return $next($request);
+    }
+
+    private function isAllowedUserAgent(string $userAgent): bool
+    {
+        if (str_starts_with($userAgent, self::REQUIRED_USER_AGENT_PREFIX)) {
+            return true;
+        }
+
+        return preg_match('/^ArcMove-Windows\/[0-9A-Za-z._-]+/', $userAgent) === 1;
     }
 }

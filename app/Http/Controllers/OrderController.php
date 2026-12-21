@@ -6,6 +6,7 @@ use App\Models\AppRelease;
 use App\Models\Order;
 use App\Services\MidtransWebhookService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -29,12 +30,14 @@ class OrderController extends Controller
             $order = $this->webhookService->syncOrderStatus($order, throttleSeconds: 0);
         }
 
-        $latestRelease = AppRelease::latestRelease();
+        $latestRelease = AppRelease::latestRelease(AppRelease::PLATFORM_ANDROID);
+        $latestWindowsRelease = AppRelease::latestRelease(AppRelease::PLATFORM_WINDOWS);
         $guidePdf = $this->resolveGuidePdfMetadata();
 
         return view('storefront.order', [
             'order' => $order,
             'latestRelease' => $latestRelease,
+            'latestWindowsRelease' => $latestWindowsRelease,
             'guidePdf' => $guidePdf,
         ]);
     }
@@ -57,22 +60,54 @@ class OrderController extends Controller
         ]);
     }
 
-    public function download(string $accessToken): StreamedResponse
+    public function download(Request $request, string $accessToken): StreamedResponse|RedirectResponse
     {
+        $rawPlatform = $request->query('platform');
+        $platform = is_string($rawPlatform) && trim($rawPlatform) !== ''
+            ? strtolower(trim($rawPlatform))
+            : AppRelease::PLATFORM_ANDROID;
+
+        if (! in_array($platform, [AppRelease::PLATFORM_ANDROID, AppRelease::PLATFORM_WINDOWS], true)) {
+            abort(Response::HTTP_NOT_FOUND, 'Platform unduhan tidak dikenal.');
+        }
+
         $order = Order::query()
             ->with('license')
             ->where('access_token', $accessToken)
             ->firstOrFail();
 
         if (! $order->isPaid() || $order->license === null || $order->license->isRevoked()) {
-            abort(Response::HTTP_FORBIDDEN, 'Unduhan APK hanya tersedia untuk pesanan lunas dengan lisensi aktif.');
+            abort(Response::HTTP_FORBIDDEN, 'Unduhan aplikasi hanya tersedia untuk pesanan lunas dengan lisensi aktif.');
         }
 
-        $release = AppRelease::latestRelease();
+        $release = AppRelease::latestRelease($platform);
+
+        if ($release === null) {
+            abort(Response::HTTP_NOT_FOUND, 'File rilis aplikasi terbaru belum tersedia. Silakan hubungi tim dukungan.');
+        }
+
+        if ($release->hasExternalDownloadUrl()) {
+            $externalUrl = (string) $release->external_download_url;
+            if (! str_starts_with($externalUrl, 'https://')) {
+                abort(Response::HTTP_NOT_FOUND, 'Tautan unduhan rilis tidak valid.');
+            }
+
+            return redirect()->away($externalUrl);
+        }
+
         $diskName = (string) config('arcmove.releases_disk', 'releases');
 
-        if ($release === null || ! Storage::disk($diskName)->exists($release->file_path)) {
-            abort(Response::HTTP_NOT_FOUND, 'File rilis APK terbaru belum tersedia. Silakan hubungi tim dukungan.');
+        if (! filled($release->file_path) || ! Storage::disk($diskName)->exists($release->file_path)) {
+            abort(Response::HTTP_NOT_FOUND, 'File rilis aplikasi terbaru belum tersedia. Silakan hubungi tim dukungan.');
+        }
+
+        if ($platform === AppRelease::PLATFORM_WINDOWS) {
+            $ext = strtolower(pathinfo($release->file_path, PATHINFO_EXTENSION)) ?: 'exe';
+            $downloadName = "ArcMove-Windows-v{$release->version_name}.{$ext}";
+
+            return Storage::disk($diskName)->download($release->file_path, $downloadName, [
+                'Content-Type' => 'application/octet-stream',
+            ]);
         }
 
         $downloadName = "ArcMove-v{$release->version_name}.apk";

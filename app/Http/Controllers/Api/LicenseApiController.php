@@ -23,6 +23,7 @@ class LicenseApiController extends Controller
             deviceHash: $validated['device_hash'],
             deviceModel: $validated['device_model'],
             appVersionCode: (int) $validated['app_version_code'],
+            platform: $validated['platform'] ?? 'android',
         );
 
         return response()->json($result['payload'], $result['status_code']);
@@ -37,6 +38,7 @@ class LicenseApiController extends Controller
             deviceHash: $validated['device_hash'],
             appVersionCode: (int) $validated['app_version_code'],
             bearerToken: $request->bearerToken(),
+            platform: $validated['platform'] ?? 'android',
         );
 
         return response()->json($result['payload'], $result['status_code']);
