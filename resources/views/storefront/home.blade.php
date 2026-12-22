@@ -10,7 +10,7 @@
                 <div class="lg:col-span-7">
                     <span class="hero-enter inline-flex items-center gap-2 rounded-full bg-sky-400/10 px-3 py-1 text-[11px] font-semibold text-sky-400 ring-1 ring-inset ring-sky-400/30 sm:px-3.5 sm:text-xs">
                         <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
-                        ArcMove v2.0 &bull; Analisis Catur Android
+                        ArcMove &bull; Android &amp; Windows Desktop
                     </span>
 
                     <h1 class="hero-enter hero-delay-1 mt-3.5 font-sans text-[1.65rem] font-bold leading-[1.2] tracking-tight text-white sm:mt-5 sm:text-4xl lg:text-5xl">
@@ -18,7 +18,7 @@
                     </h1>
 
                     <p class="hero-enter hero-delay-2 mt-3.5 font-sans text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
-                        Lihat <strong class="text-white">3 rekomendasi langkah beserta persentase akurasinya</strong> langsung di layar Android. Tanpa root, ringan, dan aktivasi instan.
+                        Lihat <strong class="text-white">3 rekomendasi langkah beserta persentase akurasinya</strong> langsung di layar Android &amp; PC Windows. <strong class="text-white">1 License Key berlaku untuk 1 Android + 1 Windows</strong>.
                     </p>
 
                     <div class="hero-enter hero-delay-3 mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-row sm:gap-3">
@@ -51,17 +51,70 @@
                             </span>
                         </div>
 
-                        {{-- Inline 8x8 Vector Chessboard SVG --}}
-                        <div class="overflow-hidden rounded-xl ring-1 ring-white/10">
+                        {{-- Inline 8x8 Realistic Vector Chessboard SVG --}}
+                        <div class="overflow-hidden rounded-xl shadow-inner ring-1 ring-white/15">
                             <svg
-                                viewBox="0 0 320 320"
+                                viewBox="0 0 336 336"
                                 class="block h-auto w-full select-none"
                                 role="img"
                                 aria-label="Ilustrasi papan catur ArcMove dengan 3 panah rekomendasi langkah terbaik"
                             >
                                 <defs>
+                                    {{-- Board Frame & Wood Gradients --}}
+                                    <linearGradient id="board-frame-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#5C3D28" />
+                                        <stop offset="50%" stop-color="#3E2718" />
+                                        <stop offset="100%" stop-color="#28180E" />
+                                    </linearGradient>
+
+                                    <linearGradient id="sq-light-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#F3DFC1" />
+                                        <stop offset="100%" stop-color="#E8CFA8" />
+                                    </linearGradient>
+
+                                    <linearGradient id="sq-dark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#BA8B64" />
+                                        <stop offset="100%" stop-color="#A67651" />
+                                    </linearGradient>
+
+                                    <linearGradient id="board-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14" />
+                                        <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.02" />
+                                        <stop offset="100%" stop-color="#0F172A" stop-opacity="0.12" />
+                                    </linearGradient>
+
+                                    {{-- Realistic Wood Grain Pattern Overlay --}}
+                                    <pattern id="wood-grain" width="160" height="40" patternUnits="userSpaceOnUse">
+                                        <path d="M0 7 Q40 4 80 7 T160 7" fill="none" stroke="#5A371E" stroke-width="0.6" stroke-opacity="0.07" />
+                                        <path d="M0 16 Q45 19 90 15 T160 17" fill="none" stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.06" />
+                                        <path d="M0 26 Q35 23 75 27 T160 25" fill="none" stroke="#4A2B16" stroke-width="0.7" stroke-opacity="0.06" />
+                                        <path d="M0 35 Q50 38 100 34 T160 36" fill="none" stroke="#5A371E" stroke-width="0.5" stroke-opacity="0.05" />
+                                    </pattern>
+
+                                    {{-- 3D Sculpted Piece Gradients --}}
+                                    <linearGradient id="white-piece-grad" x1="15%" y1="5%" x2="88%" y2="95%">
+                                        <stop offset="0%" stop-color="#FFFFFF" />
+                                        <stop offset="55%" stop-color="#F6F1E7" />
+                                        <stop offset="100%" stop-color="#D7CCBA" />
+                                    </linearGradient>
+
+                                    <linearGradient id="black-piece-grad" x1="18%" y1="5%" x2="88%" y2="95%">
+                                        <stop offset="0%" stop-color="#4B5563" />
+                                        <stop offset="42%" stop-color="#222938" />
+                                        <stop offset="100%" stop-color="#0D131F" />
+                                    </linearGradient>
+
+                                    {{-- Soft Grounded Shadows --}}
+                                    <filter id="piece-shadow" x="-20%" y="-15%" width="145%" height="145%">
+                                        <feDropShadow dx="0.6" dy="1.8" stdDeviation="1.15" flood-color="#0B0F19" flood-opacity="0.42" />
+                                    </filter>
+
+                                    <filter id="arrow-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#0F172A" flood-opacity="0.45" />
+                                    </filter>
+
                                     <clipPath id="arcmove-board-clip">
-                                        <rect x="0" y="0" width="320" height="320" rx="8" ry="8" />
+                                        <rect x="0" y="0" width="320" height="320" rx="4" ry="4" />
                                     </clipPath>
 
                                     {{-- Uniform Arrowhead Markers (Identical Size) --}}
@@ -75,94 +128,133 @@
                                         <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
                                     </marker>
 
-                                    {{-- Clean Vector Chess Piece Silhouettes (40x40 square coordinate space) --}}
-                                    <g id="piece-white-king">
-                                        <path d="M20 6v5M17.5 8.5h5" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
-                                        <path d="M20 12c-4.5 0-8 2.8-8 6.5 0 2.5 1.8 4.8 3.2 6.5h9.6c1.4-1.7 3.2-4 3.2-6.5 0-3.7-3.5-6.5-8-6.5z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                                        <rect x="12.5" y="25.5" width="15" height="3.2" rx="1.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                                        <rect x="10.5" y="29.5" width="19" height="3.5" rx="1.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+                                    {{-- Realistic Staunton Vector Chess Pieces (40x40 coordinate space) --}}
+                                    {{-- KING --}}
+                                    <g id="piece-white-king" filter="url(#piece-shadow)">
+                                        <path d="M20 4.8v5.4M17.4 7.3h5.2" stroke="#1E293B" stroke-width="1.9" stroke-linecap="round" />
+                                        <path d="M20 10.2c-1.8 0-3 1.4-2.4 3.2h4.8c.6-1.8-.6-3.2-2.4-3.2z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.25" stroke-linejoin="round" />
+                                        <path d="M12.2 24.4c-2.6-2.4-3.4-6.4-1.5-8.9 1.6-2.1 5.1-2.2 7.5.2L20 17.5l1.8-1.8c2.4-2.4 5.9-2.3 7.5-.2 1.9 2.5 1.1 6.5-1.5 8.9z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M20 13.4v10.8" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round" />
+                                        <path d="M12.2 24.4c2.4-1.3 13.2-1.3 15.6 0l-.8 3.2c-2.2-1.1-11.8-1.1-14 0z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.3" stroke-linejoin="round" />
+                                        <path d="M10.4 29.6c0-1.1 1.1-1.9 2.6-1.9h14c1.5 0 2.6.8 2.6 1.9v2.2c0 1-1 1.7-2.4 1.7H12.8c-1.4 0-2.4-.7-2.4-1.7z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" />
+                                        <path d="M12.5 30.8h15" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" />
                                     </g>
-                                    <g id="piece-black-king">
-                                        <path d="M20 6v5M17.5 8.5h5" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
-                                        <path d="M20 12c-4.5 0-8 2.8-8 6.5 0 2.5 1.8 4.8 3.2 6.5h9.6c1.4-1.7 3.2-4 3.2-6.5 0-3.7-3.5-6.5-8-6.5z" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5" stroke-linejoin="round"/>
-                                        <rect x="12.5" y="25.5" width="15" height="3.2" rx="1.4" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.4"/>
-                                        <rect x="10.5" y="29.5" width="19" height="3.5" rx="1.5" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.4"/>
-                                    </g>
-
-                                    <g id="piece-white-queen">
-                                        <circle cx="10.5" cy="12" r="1.8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
-                                        <circle cx="15.2" cy="9.5" r="1.8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
-                                        <circle cx="20" cy="8.5" r="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
-                                        <circle cx="24.8" cy="9.5" r="1.8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
-                                        <circle cx="29.5" cy="12" r="1.8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
-                                        <path d="M11 14l2.8 11.5h12.4L29 14l-4.5 6-4.5-8-4.5 8L11 14z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                                        <rect x="11" y="26.5" width="18" height="3" rx="1.3" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                                        <rect x="10" y="30" width="20" height="3" rx="1.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                                    </g>
-                                    <g id="piece-black-queen">
-                                        <circle cx="10.5" cy="12" r="1.8" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.2"/>
-                                        <circle cx="15.2" cy="9.5" r="1.8" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.2"/>
-                                        <circle cx="20" cy="8.5" r="2" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.2"/>
-                                        <circle cx="24.8" cy="9.5" r="1.8" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.2"/>
-                                        <circle cx="29.5" cy="12" r="1.8" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.2"/>
-                                        <path d="M11 14l2.8 11.5h12.4L29 14l-4.5 6-4.5-8-4.5 8L11 14z" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.4" stroke-linejoin="round"/>
-                                        <rect x="11" y="26.5" width="18" height="3" rx="1.3" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.3"/>
-                                        <rect x="10" y="30" width="20" height="3" rx="1.4" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.3"/>
+                                    <g id="piece-black-king" filter="url(#piece-shadow)">
+                                        <path d="M20 4.8v5.4M17.4 7.3h5.2" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" />
+                                        <path d="M20 4.8v5.4M17.4 7.3h5.2" stroke="#E2E8F0" stroke-width="1.3" stroke-linecap="round" />
+                                        <path d="M20 10.2c-1.8 0-3 1.4-2.4 3.2h4.8c.6-1.8-.6-3.2-2.4-3.2z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.25" stroke-linejoin="round" />
+                                        <path d="M12.2 24.4c-2.6-2.4-3.4-6.4-1.5-8.9 1.6-2.1 5.1-2.2 7.5.2L20 17.5l1.8-1.8c2.4-2.4 5.9-2.3 7.5-.2 1.9 2.5 1.1 6.5-1.5 8.9z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M20 13.4v10.4" stroke="#CBD5E1" stroke-width="1" stroke-linecap="round" stroke-opacity="0.8" />
+                                        <path d="M12.2 24.4c2.4-1.3 13.2-1.3 15.6 0l-.8 3.2c-2.2-1.1-11.8-1.1-14 0z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.3" stroke-linejoin="round" />
+                                        <path d="M13 24.8c2.3-.9 11.7-.9 14 0" fill="none" stroke="#CBD5E1" stroke-width="0.9" stroke-opacity="0.75" />
+                                        <path d="M10.4 29.6c0-1.1 1.1-1.9 2.6-1.9h14c1.5 0 2.6.8 2.6 1.9v2.2c0 1-1 1.7-2.4 1.7H12.8c-1.4 0-2.4-.7-2.4-1.7z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" />
+                                        <path d="M12.5 30.6h15" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.75" />
                                     </g>
 
-                                    <g id="piece-white-rook">
-                                        <path d="M12 10h3.5v3h3v-3h3v3h3v-3H28v5l-2 2v8.5h-12V17l-2-2v-5z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                                        <rect x="12" y="26" width="16" height="3" rx="1.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                                        <rect x="10.5" y="29.5" width="19" height="3.5" rx="1.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+                                    {{-- QUEEN --}}
+                                    <g id="piece-white-queen" filter="url(#piece-shadow)">
+                                        <circle cx="8.2" cy="11.6" r="1.7" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.2" />
+                                        <circle cx="13.8" cy="8.8" r="1.75" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.2" />
+                                        <circle cx="20" cy="7.6" r="1.9" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.2" />
+                                        <circle cx="26.2" cy="8.8" r="1.75" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.2" />
+                                        <circle cx="31.8" cy="11.6" r="1.7" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.2" />
+                                        <path d="M9 13.4l3.5 12.6h15L31 13.4l-5.3 6.8.5-9.5-4.4 7.7L20 9.6l-1.8 8.8-4.4-7.7.5 9.5z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M12.2 26c2.6-1 13-1 15.6 0l-.5 2.4H12.7z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.25" stroke-linejoin="round" />
+                                        <path d="M10.2 29.8c0-1 1-1.7 2.4-1.7h14.8c1.4 0 2.4.7 2.4 1.7v2c0 1-1 1.7-2.4 1.7H12.6c-1.4 0-2.4-.7-2.4-1.7z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" />
+                                        <path d="M12.5 31h15" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" />
                                     </g>
-                                    <g id="piece-black-rook">
-                                        <path d="M12 10h3.5v3h3v-3h3v3h3v-3H28v5l-2 2v8.5h-12V17l-2-2v-5z" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.4" stroke-linejoin="round"/>
-                                        <rect x="12" y="26" width="16" height="3" rx="1.2" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.3"/>
-                                        <rect x="10.5" y="29.5" width="19" height="3.5" rx="1.4" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.3"/>
-                                    </g>
-
-                                    <g id="piece-white-bishop">
-                                        <circle cx="20" cy="8.5" r="2.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                                        <path d="M20 11c-4.2 2.4-6 6-6 9.5 0 2.3 1.4 4.2 3 5.5h6c1.6-1.3 3-3.2 3-5.5 0-3.5-1.8-7.1-6-9.5z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                                        <path d="M17.5 18.5h5M20 16v5" stroke="#0F172A" stroke-width="1.4" stroke-linecap="round"/>
-                                        <rect x="11.5" y="26.5" width="17" height="3" rx="1.3" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                                        <rect x="10.5" y="30" width="19" height="3" rx="1.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                                    </g>
-                                    <g id="piece-black-bishop">
-                                        <circle cx="20" cy="8.5" r="2.2" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.3"/>
-                                        <path d="M20 11c-4.2 2.4-6 6-6 9.5 0 2.3 1.4 4.2 3 5.5h6c1.6-1.3 3-3.2 3-5.5 0-3.5-1.8-7.1-6-9.5z" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.4" stroke-linejoin="round"/>
-                                        <path d="M17.5 18.5h5M20 16v5" stroke="#CBD5E1" stroke-width="1.3" stroke-linecap="round"/>
-                                        <rect x="11.5" y="26.5" width="17" height="3" rx="1.3" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.3"/>
-                                        <rect x="10.5" y="30" width="19" height="3" rx="1.4" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.3"/>
-                                    </g>
-
-                                    <g id="piece-white-knight">
-                                        <path d="M14.5 26.5c0-4.5 2-6.5 4.2-8.2l-2.7 1.2c-1.5.6-3-.2-3.4-1.5l-.6-2 4.5-4.5c.8-1.8 2.2-3 4.5-3h1.5l1.5 2.5c3 1.8 4.5 5.2 4.5 10.5v5h-14z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                                        <circle cx="17.8" cy="14" r="1.1" fill="#0F172A"/>
-                                        <rect x="11" y="27" width="18" height="2.8" rx="1.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                                        <rect x="10" y="30.2" width="20" height="3" rx="1.4" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                                    </g>
-                                    <g id="piece-black-knight">
-                                        <path d="M14.5 26.5c0-4.5 2-6.5 4.2-8.2l-2.7 1.2c-1.5.6-3-.2-3.4-1.5l-.6-2 4.5-4.5c.8-1.8 2.2-3 4.5-3h1.5l1.5 2.5c3 1.8 4.5 5.2 4.5 10.5v5h-14z" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.4" stroke-linejoin="round"/>
-                                        <circle cx="17.8" cy="14" r="1.1" fill="#CBD5E1"/>
-                                        <rect x="11" y="27" width="18" height="2.8" rx="1.2" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.3"/>
-                                        <rect x="10" y="30.2" width="20" height="3" rx="1.4" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.3"/>
+                                    <g id="piece-black-queen" filter="url(#piece-shadow)">
+                                        <circle cx="8.2" cy="11.6" r="1.7" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.2" />
+                                        <circle cx="13.8" cy="8.8" r="1.75" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.2" />
+                                        <circle cx="20" cy="7.6" r="1.9" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.2" />
+                                        <circle cx="26.2" cy="8.8" r="1.75" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.2" />
+                                        <circle cx="31.8" cy="11.6" r="1.7" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.2" />
+                                        <path d="M9 13.4l3.5 12.6h15L31 13.4l-5.3 6.8.5-9.5-4.4 7.7L20 9.6l-1.8 8.8-4.4-7.7.5 9.5z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M12.8 25.4c2.4-.8 12-.8 14.4 0" fill="none" stroke="#CBD5E1" stroke-width="0.9" stroke-opacity="0.8" />
+                                        <path d="M12.2 26c2.6-1 13-1 15.6 0l-.5 2.4H12.7z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.25" stroke-linejoin="round" />
+                                        <path d="M10.2 29.8c0-1 1-1.7 2.4-1.7h14.8c1.4 0 2.4.7 2.4 1.7v2c0 1-1 1.7-2.4 1.7H12.6c-1.4 0-2.4-.7-2.4-1.7z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" />
+                                        <path d="M12.5 30.8h15" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.75" />
                                     </g>
 
-                                    <g id="piece-white-pawn">
-                                        <circle cx="20" cy="14" r="4.2" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/>
-                                        <path d="M16 19.2c1.2-.8 6.8-.8 8 0l1.5 7.3h-11l1.5-7.3z" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-                                        <rect x="11.5" y="27" width="17" height="3.8" rx="1.6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+                                    {{-- ROOK --}}
+                                    <g id="piece-white-rook" filter="url(#piece-shadow)">
+                                        <path d="M11 8.5h4.2v3.3h2.8V8.5h4v3.3h2.8V8.5H29v5.3l-2.3 2.1v10h-13.4v-10L11 13.8z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M11.6 13.9h16.8M13.5 16h13M13.5 25.8h13" stroke="#1E293B" stroke-width="1.05" stroke-linecap="round" />
+                                        <path d="M11.5 26.2h17l1.3 2.6H10.2z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.3" stroke-linejoin="round" />
+                                        <rect x="9.6" y="29" width="20.8" height="4.2" rx="1.6" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" />
+                                        <path d="M12.2 31.1h15.6" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" />
                                     </g>
-                                    <g id="piece-black-pawn">
-                                        <circle cx="20" cy="14" r="4.2" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.4"/>
-                                        <path d="M16 19.2c1.2-.8 6.8-.8 8 0l1.5 7.3h-11l1.5-7.3z" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.4" stroke-linejoin="round"/>
-                                        <rect x="11.5" y="27" width="17" height="3.8" rx="1.6" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.4"/>
+                                    <g id="piece-black-rook" filter="url(#piece-shadow)">
+                                        <path d="M11 8.5h4.2v3.3h2.8V8.5h4v3.3h2.8V8.5H29v5.3l-2.3 2.1v10h-13.4v-10L11 13.8z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M12.2 13.8h15.6M14.2 16h11.6M14.2 25.5h11.6" stroke="#CBD5E1" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.72" />
+                                        <path d="M11.5 26.2h17l1.3 2.6H10.2z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.3" stroke-linejoin="round" />
+                                        <rect x="9.6" y="29" width="20.8" height="4.2" rx="1.6" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" />
+                                        <path d="M12.2 31h15.6" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.75" />
+                                    </g>
+
+                                    {{-- BISHOP --}}
+                                    <g id="piece-white-bishop" filter="url(#piece-shadow)">
+                                        <circle cx="20" cy="7.2" r="2.1" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.3" />
+                                        <path d="M20 9.6c-4.4 2.5-6.6 6.4-6.4 10.6.1 2.2 1.2 4 2.8 5.2h7.2c1.6-1.2 2.7-3 2.8-5.2.2-4.2-2-8.1-6.4-10.6z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M23.5 13.3l-4.2 4.3" stroke="#1E293B" stroke-width="1.5" stroke-linecap="round" />
+                                        <path d="M15.4 23.2h9.2" stroke="#1E293B" stroke-width="1.1" stroke-linecap="round" />
+                                        <rect x="13.2" y="25.2" width="13.6" height="2.8" rx="1.3" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.3" />
+                                        <path d="M10.4 30.8c1.8-1.8 4.4-2.4 9.6-1.4 5.2-1 7.8-.4 9.6 1.4l-.8 2.4c-2.4-1.3-5.8-1.4-8.8-.3-3-1.1-6.4-1-8.8.3z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" stroke-linejoin="round" />
+                                    </g>
+                                    <g id="piece-black-bishop" filter="url(#piece-shadow)">
+                                        <circle cx="20" cy="7.2" r="2.1" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.3" />
+                                        <path d="M20 9.6c-4.4 2.5-6.6 6.4-6.4 10.6.1 2.2 1.2 4 2.8 5.2h7.2c1.6-1.2 2.7-3 2.8-5.2.2-4.2-2-8.1-6.4-10.6z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M23.4 13.4l-4.1 4.2" stroke="#E2E8F0" stroke-width="1.35" stroke-linecap="round" stroke-opacity="0.9" />
+                                        <path d="M15.4 23.2h9.2" stroke="#CBD5E1" stroke-width="0.95" stroke-linecap="round" stroke-opacity="0.75" />
+                                        <rect x="13.2" y="25.2" width="13.6" height="2.8" rx="1.3" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.3" />
+                                        <path d="M10.4 30.8c1.8-1.8 4.4-2.4 9.6-1.4 5.2-1 7.8-.4 9.6 1.4l-.8 2.4c-2.4-1.3-5.8-1.4-8.8-.3-3-1.1-6.4-1-8.8.3z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" stroke-linejoin="round" />
+                                    </g>
+
+                                    {{-- KNIGHT (Sculpted Staunton Horse) --}}
+                                    <g id="piece-white-knight" filter="url(#piece-shadow)">
+                                        <path d="M13 27.6c.2-4.2 2.2-6.6 5.2-8.5l.6-1.5c-1.8 1.2-3.5 1.8-5.3 1.9-1.1.1-2-.6-2.3-1.5-.3-.9.1-1.9.9-2.7l3.9-3.9c.7-1.6 1.8-3 3.7-3.6l1.3-2 2.1 2.2c4.4 1.5 6.8 5.6 6.8 11.7 0 2.6-.5 4.9-1.2 6.8H13z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M22.2 10.6c2.6 1.7 4.4 5.2 4.3 10.2-.1 2.2-.5 4-1 5.4" fill="none" stroke="#64748B" stroke-width="1" stroke-linecap="round" />
+                                        <circle cx="17.2" cy="13.2" r="1.05" fill="#1E293B" />
+                                        <circle cx="13.1" cy="16.9" r="0.65" fill="#1E293B" />
+                                        <path d="M10.8 27.6h18.4l.8 2.1H10z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.3" stroke-linejoin="round" />
+                                        <rect x="9.6" y="29.7" width="20.8" height="3.6" rx="1.5" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" />
+                                        <path d="M12.2 31.5h15.6" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" />
+                                    </g>
+                                    <g id="piece-black-knight" filter="url(#piece-shadow)">
+                                        <path d="M13 27.6c.2-4.2 2.2-6.6 5.2-8.5l.6-1.5c-1.8 1.2-3.5 1.8-5.3 1.9-1.1.1-2-.6-2.3-1.5-.3-.9.1-1.9.9-2.7l3.9-3.9c.7-1.6 1.8-3 3.7-3.6l1.3-2 2.1 2.2c4.4 1.5 6.8 5.6 6.8 11.7 0 2.6-.5 4.9-1.2 6.8H13z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M22.2 10.6c2.6 1.7 4.4 5.2 4.3 10.2-.1 2.2-.5 4-1 5.4" fill="none" stroke="#CBD5E1" stroke-width="0.95" stroke-linecap="round" stroke-opacity="0.72" />
+                                        <circle cx="17.2" cy="13.2" r="1.05" fill="#E2E8F0" />
+                                        <circle cx="13.1" cy="16.9" r="0.65" fill="#CBD5E1" />
+                                        <path d="M10.8 27.6h18.4l.8 2.1H10z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.3" stroke-linejoin="round" />
+                                        <rect x="9.6" y="29.7" width="20.8" height="3.6" rx="1.5" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" />
+                                        <path d="M12.2 31.4h15.6" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.75" />
+                                    </g>
+
+                                    {{-- PAWN --}}
+                                    <g id="piece-white-pawn" filter="url(#piece-shadow)">
+                                        <circle cx="20" cy="12.6" r="4.1" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" />
+                                        <path d="M15.6 17.4c1.3-.9 7.5-.9 8.8 0-.4 1-.9 1.6-1.6 1.9 1.2 2.4 2.1 4.9 2.6 7.5H14.6c.5-2.6 1.4-5.1 2.6-7.5-.7-.3-1.2-.9-1.6-1.9z" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" stroke-linejoin="round" />
+                                        <rect x="11.4" y="26.8" width="17.2" height="2.6" rx="1.2" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.3" />
+                                        <rect x="10.2" y="29.4" width="19.6" height="3.8" rx="1.6" fill="url(#white-piece-grad)" stroke="#1E293B" stroke-width="1.35" />
+                                        <path d="M12.5 31.2h15" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" />
+                                    </g>
+                                    <g id="piece-black-pawn" filter="url(#piece-shadow)">
+                                        <circle cx="20" cy="12.6" r="4.1" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" />
+                                        <path d="M15.6 17.4c1.3-.9 7.5-.9 8.8 0-.4 1-.9 1.6-1.6 1.9 1.2 2.4 2.1 4.9 2.6 7.5H14.6c.5-2.6 1.4-5.1 2.6-7.5-.7-.3-1.2-.9-1.6-1.9z" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" stroke-linejoin="round" />
+                                        <path d="M17.2 18.8h5.6" stroke="#CBD5E1" stroke-width="0.85" stroke-linecap="round" stroke-opacity="0.7" />
+                                        <rect x="11.4" y="26.8" width="17.2" height="2.6" rx="1.2" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.3" />
+                                        <rect x="10.2" y="29.4" width="19.6" height="3.8" rx="1.6" fill="url(#black-piece-grad)" stroke="#090D16" stroke-width="1.35" />
+                                        <path d="M12.5 31.1h15" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.75" />
                                     </g>
                                 </defs>
 
-                                <g clip-path="url(#arcmove-board-clip)">
-                                    {{-- 8x8 Squares --}}
+                                {{-- Wooden Outer Frame --}}
+                                <rect x="0" y="0" width="336" height="336" rx="10" ry="10" fill="url(#board-frame-grad)" />
+                                <rect x="1" y="1" width="334" height="334" rx="9" ry="9" fill="none" stroke="#8C6244" stroke-opacity="0.45" stroke-width="1" />
+                                <rect x="7" y="7" width="322" height="322" rx="5" ry="5" fill="#1C110A" />
+
+                                <g transform="translate(8, 8)" clip-path="url(#arcmove-board-clip)">
+                                    {{-- 8x8 Realistic Maple & Walnut Squares --}}
                                     @php
                                         $files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
                                     @endphp
@@ -176,14 +268,18 @@
                                                 y="{{ $row * 40 }}"
                                                 width="40"
                                                 height="40"
-                                                fill="{{ $isLight ? '#DBEAFE' : '#2563EB' }}"
+                                                fill="{{ $isLight ? 'url(#sq-light-grad)' : 'url(#sq-dark-grad)' }}"
                                             />
                                         @endfor
                                     @endfor
 
-                                    {{-- Subtle Last Move Highlight (c7 -> c5) --}}
-                                    <rect x="80" y="40" width="40" height="40" fill="#38BDF8" fill-opacity="0.35" />
-                                    <rect x="80" y="120" width="40" height="40" fill="#38BDF8" fill-opacity="0.35" />
+                                    {{-- Subtle Wood Grain & Ambient Sheen --}}
+                                    <rect x="0" y="0" width="320" height="320" fill="url(#wood-grain)" />
+                                    <rect x="0" y="0" width="320" height="320" fill="url(#board-sheen)" />
+
+                                    {{-- Subtle Tournament Last Move Highlight (c7 -> c5) --}}
+                                    <rect x="80" y="40" width="40" height="40" fill="#F6F669" fill-opacity="0.42" />
+                                    <rect x="80" y="120" width="40" height="40" fill="#F6F669" fill-opacity="0.42" />
 
                                     {{-- Rank Coordinates (8-1) on File a --}}
                                     @for ($row = 0; $row < 8; $row++)
@@ -193,8 +289,8 @@
                                             font-size="8.5"
                                             font-weight="700"
                                             font-family="Inter, sans-serif"
-                                            fill="{{ $row % 2 === 0 ? '#1D4ED8' : '#DBEAFE' }}"
-                                            opacity="0.85"
+                                            fill="{{ $row % 2 === 0 ? '#8C5E3C' : '#F3DFC1' }}"
+                                            opacity="0.9"
                                         >{{ 8 - $row }}</text>
                                     @endfor
 
@@ -206,8 +302,8 @@
                                             font-size="8.5"
                                             font-weight="700"
                                             font-family="Inter, sans-serif"
-                                            fill="{{ $col % 2 === 0 ? '#DBEAFE' : '#1D4ED8' }}"
-                                            opacity="0.85"
+                                            fill="{{ $col % 2 === 0 ? '#F3DFC1' : '#8C5E3C' }}"
+                                            opacity="0.9"
                                         >{{ $files[$col] }}</text>
                                     @endfor
 
@@ -242,45 +338,48 @@
                                     <use href="#piece-white-rook" x="160" y="280" />  {{-- e1 --}}
                                     <use href="#piece-white-king" x="240" y="280" />  {{-- g1 --}}
 
-                                    {{-- Arrow #3 (Opsi Taktis 74% - Amber, Uniform Width): Qd2 -> a5 --}}
-                                    <path
-                                        d="M 134 254 L 30 150"
-                                        fill="none"
-                                        stroke="#F59E0B"
-                                        stroke-width="5.5"
-                                        stroke-linecap="round"
-                                        opacity="0.92"
-                                        marker-end="url(#arrow-tactic-amber)"
-                                    />
-                                    <rect x="43" y="172" width="34" height="17" rx="8" fill="#F59E0B" stroke="#0F172A" stroke-width="1.4" />
-                                    <text x="60" y="180.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#0F172A">74%</text>
+                                    {{-- Engine Recommendation Arrows Overlay --}}
+                                    <g filter="url(#arrow-shadow)">
+                                        {{-- Arrow #3 (Opsi Taktis 74% - Amber, Uniform Width): Qd2 -> a5 --}}
+                                        <path
+                                            d="M 134 254 L 30 150"
+                                            fill="none"
+                                            stroke="#F59E0B"
+                                            stroke-width="5.5"
+                                            stroke-linecap="round"
+                                            opacity="0.94"
+                                            marker-end="url(#arrow-tactic-amber)"
+                                        />
+                                        <rect x="43" y="172" width="34" height="17" rx="8" fill="#F59E0B" stroke="#0F172A" stroke-width="1.4" />
+                                        <text x="60" y="180.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#0F172A">74%</text>
 
-                                    {{-- Arrow #2 (Alternatif 86% - Emerald Green, Uniform Width): Bc4 -> f7 --}}
-                                    <path
-                                        d="M 106 174 L 210 70"
-                                        fill="none"
-                                        stroke="#10B981"
-                                        stroke-width="5.5"
-                                        stroke-linecap="round"
-                                        opacity="0.92"
-                                        marker-end="url(#arrow-alt-green)"
-                                    />
-                                    <rect x="163" y="95" width="34" height="17" rx="8" fill="#059669" stroke="#0F172A" stroke-width="1.4" />
-                                    <text x="180" y="103.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#FFFFFF">86%</text>
+                                        {{-- Arrow #2 (Alternatif 86% - Emerald Green, Uniform Width): Bc4 -> f7 --}}
+                                        <path
+                                            d="M 106 174 L 210 70"
+                                            fill="none"
+                                            stroke="#10B981"
+                                            stroke-width="5.5"
+                                            stroke-linecap="round"
+                                            opacity="0.94"
+                                            marker-end="url(#arrow-alt-green)"
+                                        />
+                                        <rect x="163" y="95" width="34" height="17" rx="8" fill="#059669" stroke="#0F172A" stroke-width="1.4" />
+                                        <text x="180" y="103.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#FFFFFF">86%</text>
 
-                                    {{-- Arrow #1 (Terbaik 98% - Electric Sky Blue, Uniform Width, L-shaped Knight jump): Nf3 -> g5 --}}
-                                    <path
-                                        d="M 220 220 L 260 220 L 260 152"
-                                        fill="none"
-                                        stroke="#38BDF8"
-                                        stroke-width="5.5"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        opacity="0.95"
-                                        marker-end="url(#arrow-best-blue)"
-                                    />
-                                    <rect x="243" y="176" width="34" height="17" rx="8" fill="#38BDF8" stroke="#0F172A" stroke-width="1.4" />
-                                    <text x="260" y="184.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#0F172A">98%</text>
+                                        {{-- Arrow #1 (Terbaik 98% - Electric Sky Blue, Uniform Width, L-shaped Knight jump): Nf3 -> g5 --}}
+                                        <path
+                                            d="M 220 220 L 260 220 L 260 152"
+                                            fill="none"
+                                            stroke="#38BDF8"
+                                            stroke-width="5.5"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            opacity="0.96"
+                                            marker-end="url(#arrow-best-blue)"
+                                        />
+                                        <rect x="243" y="176" width="34" height="17" rx="8" fill="#38BDF8" stroke="#0F172A" stroke-width="1.4" />
+                                        <text x="260" y="184.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#0F172A">98%</text>
+                                    </g>
                                 </g>
                             </svg>
                         </div>
@@ -388,8 +487,11 @@
                     Pilih Paket Lisensi ArcMove
                 </h2>
                 <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base">
-                    Pembayaran otomatis via QRIS, e-Wallet, dan Virtual Account. License Key &amp; tautan unduh aplikasi langsung aktif begitu pembayaran lunas.
+                    Pembayaran otomatis via QRIS, e-Wallet, dan Virtual Account. License Key &amp; tautan unduh aplikasi Android + Windows langsung aktif begitu pembayaran lunas.
                 </p>
+                <div class="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold text-blue-700 ring-1 ring-inset ring-blue-600/20 sm:text-sm">
+                    <span>1 License Key berlaku untuk 1 Android + 1 Windows</span>
+                </div>
             </div>
 
             <div class="mx-auto mt-6 grid max-w-md gap-3.5 sm:mt-10 sm:gap-5 lg:max-w-none lg:grid-cols-3 lg:gap-6">
@@ -479,9 +581,9 @@
 
                 <div class="card transition-shadow duration-300 hover:shadow-md" data-reveal data-reveal-delay="180">
                     <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 font-mono text-sm font-bold text-sky-400">03</span>
-                    <h3 class="mt-4 text-base font-semibold text-slate-900">Pasang &amp; Aktivasi di Android</h3>
+                    <h3 class="mt-4 text-base font-semibold text-slate-900">Pasang &amp; Aktivasi di Android / Windows</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                        Aktifkan izin <em>Install Unknown Apps</em> di HP Android Anda, pasang aplikasi ArcMove, lalu tempel License Key untuk langsung mulai menganalisis.
+                        Pasang aplikasi ArcMove di HP Android (.apk) atau PC Windows (.exe), lalu tempel License Key yang sama untuk langsung mulai menganalisis.
                     </p>
                 </div>
             </div>
@@ -496,31 +598,31 @@
                     Pertanyaan yang Sering Diajukan (FAQ)
                 </h2>
                 <p class="mt-2.5 text-sm text-slate-600 sm:mt-3 sm:text-base">
-                    Informasi perangkat yang didukung, kebijakan lisensi 1 perangkat, dan prosedur Reset Device.
+                    Informasi perangkat Android &amp; Windows yang didukung, kebijakan 1 License Key (1 Android + 1 Windows), dan prosedur Reset Device.
                 </p>
             </div>
 
             @php
                $faqs = [
     [
-        'q' => 'Apa spesifikasi minimum HP Android untuk menjalankan ArcMove?',
-        'a' => 'ArcMove mendukung sebagian besar HP Android modern (Android 8.0 ke atas, 64-bit) dan tidak memerlukan akses root. Aplikasi dirancang ringan sehingga proses analisis berjalan cepat langsung di perangkat Anda.',
+        'q' => 'Apa spesifikasi minimum perangkat untuk menjalankan ArcMove?',
+        'a' => 'ArcMove mendukung HP Android modern (Android 8.0 ke atas, 64-bit, tanpa root) serta PC/laptop Windows 10/11 (64-bit). Aplikasi dirancang ringan sehingga proses analisis berjalan cepat langsung di perangkat Anda.',
     ],
     [
         'q' => 'Kapan License Key saya terima dan kapan masa aktifnya mulai dihitung?',
-        'a' => 'Begitu pembayaran lunas terverifikasi otomatis, License Key dan tautan unduh aplikasi langsung muncul di halaman pesanan sekaligus dikirim ke email Anda dalam hitungan detik. Masa aktif lisensi baru mulai dihitung saat aktivasi pertama di HP Android Anda, bukan saat transaksi selesai.',
+        'a' => 'Begitu pembayaran lunas terverifikasi otomatis, License Key dan tautan unduh aplikasi Android (.apk) maupun Windows (.exe) langsung muncul di halaman pesanan sekaligus dikirim ke email Anda dalam hitungan detik. Masa aktif lisensi baru mulai dihitung saat aktivasi pertama di perangkat Anda.',
     ],
     [
         'q' => 'Apa perbedaan Mode 1 (Otomatis) dan Mode 2 (Manual 1-Ketuk)?',
         'a' => 'Mode 1 memantau perubahan posisi bidak di layar secara otomatis dan menampilkan hingga 3 panah rekomendasi langkah terbaik beserta persentase akurasinya. Mode 2 bekerja dengan satu ketukan pada tombol mengambang kapan pun Anda ingin memindai posisi papan lebih ringan dan responsif. Kedua mode terbuka penuh di semua paket.',
     ],
     [
-        'q' => 'Apakah 1 License Key bisa digunakan di lebih dari satu perangkat?',
-        'a' => 'Setiap 1 License Key hanya berlaku untuk 1 perangkat Android. Jika Anda perlu memasang ulang aplikasi di HP yang sama, Anda tetap dapat melakukan aktivasi ulang menggunakan License Key yang sama secara otomatis.',
+        'q' => 'Apakah 1 License Key bisa digunakan di Android dan Windows sekaligus?',
+        'a' => 'Ya! Setiap 1 License Key berlaku untuk 1 perangkat Android + 1 PC Windows secara bersamaan. Jika Anda memasang ulang aplikasi di perangkat yang sama, Anda tetap dapat melakukan aktivasi ulang menggunakan License Key yang sama secara otomatis.',
     ],
     [
-        'q' => 'Bagaimana jika saya berganti HP (Reset Device)?',
-        'a' => 'Jika Anda berganti HP Android, cukup hubungi tim dukungan resmi kami melalui WhatsApp atau Email dengan menyertakan Nomor Pesanan dan License Key Anda. Admin akan melakukan Reset Device agar key dapat diaktifkan di HP baru dengan sisa masa aktif tetap utuh.',
+        'q' => 'Bagaimana jika saya berganti HP atau PC (Reset Device)?',
+        'a' => 'Jika Anda berganti HP Android atau PC Windows, cukup hubungi tim dukungan resmi kami melalui WhatsApp atau Email dengan menyertakan Nomor Pesanan dan License Key Anda. Admin dapat melakukan Reset Device secara terpisah untuk slot Android atau slot Windows dengan sisa masa aktif tetap utuh.',
     ],
     [
         'q' => 'Apakah aplikasi tetap bisa digunakan tanpa koneksi internet?',
@@ -528,7 +630,7 @@
     ],
     [
         'q' => 'Bagaimana cara memasang aplikasi dan mengunduh pembaruan versi terbaru?',
-        'a' => 'Buka file aplikasi (APK) yang Anda unduh dari halaman pesanan, aktifkan izin "Install Unknown Apps" (Pasang Aplikasi Tidak Dikenal) di pengaturan HP bila diminta, lalu lanjutkan instalasi. Anda dapat membuka halaman Cek Pesanan kapan saja untuk melihat kembali License Key dan mengunduh rilis versi terbaru.',
+        'a' => 'Untuk Android, buka file .apk dan izinkan "Install Unknown Apps" bila diminta. Untuk Windows, jalankan file .exe (jika muncul pop-up Windows protected your PC / SmartScreen, klik More info lalu Run anyway). Anda dapat membuka halaman Cek Pesanan kapan saja untuk mengunduh versi terbaru.',
     ],
 ];
             @endphp

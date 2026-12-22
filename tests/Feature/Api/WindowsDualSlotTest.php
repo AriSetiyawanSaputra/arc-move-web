@@ -457,7 +457,7 @@ class WindowsDualSlotTest extends TestCase
 
         $this->get('/order/'.$paidOrder->access_token)
             ->assertOk()
-            ->assertSee('Unduh ArcMove Windows (.exe)')
+            ->assertSee('Download ArcMove Windows (.exe)')
             ->assertSee('Windows protected your PC')
             ->assertSee('Run anyway');
 
@@ -492,6 +492,6 @@ class WindowsDualSlotTest extends TestCase
 
         $this->get('/order/'.$paidOrder->access_token.'/download?platform=windows')
             ->assertOk()
-            ->assertDownload('ArcMove-Windows-v1.0.1.exe');
+            ->assertDownload('ArcMove-Windows-v1.0.1-Setup.exe');
     }
 }

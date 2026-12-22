@@ -27,6 +27,7 @@ Route::get('/order/{accessToken}/status', [OrderController::class, 'status'])
     ->middleware('throttle:order-status')
     ->name('order.status');
 Route::get('/order/{accessToken}/download', [OrderController::class, 'download'])->name('order.download');
+Route::get('/order/{accessToken}/download/windows', [OrderController::class, 'downloadWindows'])->name('order.download.windows');
 Route::get('/order/{accessToken}/guide', [OrderController::class, 'downloadGuide'])->name('order.guide');
 
 Route::get('/cek-pesanan', [OrderLookupController::class, 'show'])->name('order.lookup.show');

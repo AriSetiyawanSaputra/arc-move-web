@@ -67,6 +67,16 @@ class OrderController extends Controller
             ? strtolower(trim($rawPlatform))
             : AppRelease::PLATFORM_ANDROID;
 
+        return $this->downloadForPlatform($accessToken, $platform);
+    }
+
+    public function downloadWindows(string $accessToken): StreamedResponse|RedirectResponse
+    {
+        return $this->downloadForPlatform($accessToken, AppRelease::PLATFORM_WINDOWS);
+    }
+
+    private function downloadForPlatform(string $accessToken, string $platform): StreamedResponse|RedirectResponse
+    {
         if (! in_array($platform, [AppRelease::PLATFORM_ANDROID, AppRelease::PLATFORM_WINDOWS], true)) {
             abort(Response::HTTP_NOT_FOUND, 'Platform unduhan tidak dikenal.');
         }
@@ -103,7 +113,7 @@ class OrderController extends Controller
 
         if ($platform === AppRelease::PLATFORM_WINDOWS) {
             $ext = strtolower(pathinfo($release->file_path, PATHINFO_EXTENSION)) ?: 'exe';
-            $downloadName = "ArcMove-Windows-v{$release->version_name}.{$ext}";
+            $downloadName = "ArcMove-Windows-v{$release->version_name}-Setup.{$ext}";
 
             return Storage::disk($diskName)->download($release->file_path, $downloadName, [
                 'Content-Type' => 'application/octet-stream',

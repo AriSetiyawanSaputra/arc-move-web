@@ -70,7 +70,7 @@
 
                             <div style="text-align:center;margin-bottom:28px;">
                                 <a href="{{ $orderUrl }}" style="display:inline-block;background-color:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;font-size:14px;padding:14px 28px;border-radius:12px;">
-                                    Buka Halaman Pesanan &amp; Unduh APK
+                                    Buka Halaman Pesanan &amp; Unduh Aplikasi
                                 </a>
                             </div>
 
@@ -79,14 +79,14 @@
                                     Panduan Aktivasi Singkat (3 Langkah)
                                 </p>
                                 <ol style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:#475569;">
-                                    <li>Buka tautan halaman pesanan di atas, lalu unduh file <strong>APK ArcMove Android</strong> versi terbaru (tanpa root).</li>
-                                    <li>Izinkan pemasangan dari sumber tidak dikenal (<em>Install Unknown Apps</em>) di perangkat Android Anda, lalu pasang aplikasinya.</li>
+                                    <li>Buka tautan halaman pesanan di atas, lalu unduh <strong>ArcMove Android (.apk)</strong> dan/atau <strong>ArcMove Windows (.exe)</strong> versi terbaru.</li>
+                                    <li>Untuk Android, izinkan <em>Install Unknown Apps</em> bila diminta. Untuk Windows, jika muncul pop-up <em>Windows protected your PC</em> (SmartScreen), klik <strong>More info</strong> lalu <strong>Run anyway</strong>.</li>
                                     <li>Buka ArcMove dan masukkan <strong>License Key</strong> di atas. Masa aktif dihitung sejak aktivasi pertama di perangkat Anda.</li>
                                 </ol>
                             </div>
 
                             <p style="margin:0;font-size:12px;line-height:1.6;color:#64748b;">
-                                Catatan: 1 License Key berlaku untuk 1 perangkat Android. Apabila Anda berganti perangkat, silakan hubungi tim dukungan kami untuk bantuan <strong>Reset Device</strong>.
+                                Catatan: <strong>1 License Key berlaku untuk 1 perangkat Android + 1 PC Windows</strong>. Apabila Anda berganti perangkat, silakan hubungi tim dukungan kami untuk bantuan <strong>Reset Device</strong>.
                             </p>
                         </td>
                     </tr>
