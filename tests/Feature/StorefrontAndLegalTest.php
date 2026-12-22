@@ -44,11 +44,11 @@ class StorefrontAndLegalTest extends TestCase
             ->assertDontSee('Paket Tersembunyi')
             ->assertSee('cs@arcmove.web.id')
             ->assertSee('628999888777')
-            ->assertSee('Analisis Catur Instan dengan 3 Panah Langkah Terbaik')
+            ->assertSee('Analisis Papan Catur Instan dengan 3 Panah Langkah Terbaik')
             ->assertSee('Analisis Real-Time')
-            ->assertSee('98% Terbaik')
-            ->assertSee('86% Alternatif')
-            ->assertSee('74% Opsi Taktis')
+            ->assertSee('78% Terbaik #1')
+            ->assertSee('71% Alternatif #2')
+            ->assertSee('64% Alternatif #3')
             ->assertDontSee('Depth 22');
     }
 

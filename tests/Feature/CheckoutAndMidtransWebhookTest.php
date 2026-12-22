@@ -329,7 +329,7 @@ class CheckoutAndMidtransWebhookTest extends TestCase
             ->assertOk()
             ->assertSee('ARCM-2345-6789-ABCD')
             ->assertSee($release->sha256_checksum)
-            ->assertSee('Download APK');
+            ->assertSee('Download ArcMove Android (.apk)');
 
         $this->getJson('/order/'.$paidOrder->access_token.'/status')
             ->assertOk()

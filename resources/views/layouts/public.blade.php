@@ -5,19 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'ArcMove — Analisis Catur Instan dengan 3 Panah Langkah Terbaik')</title>
-    <meta name="description" content="@yield('meta_description', 'Aplikasi Analisis Catur Instan dengan 3 Panah Langkah Terbaik dan persentase akurasi untuk Android. Ringan, tanpa root, dukungan offline 48 jam, dan aktivasi instan.')">
+    <title>@yield('title', 'ArcMove — Aplikasi Analisis Papan Catur Instan untuk Android & Windows')</title>
+    <meta name="description" content="@yield('meta_description', 'Aplikasi Analisis Papan Catur Instan dengan 3 Panah Langkah Terbaik untuk Android & Windows Desktop. 1 License Key berlaku untuk 1 Android + 1 Windows, dukungan offline 48 jam, dan aktivasi instan.')">
     <meta name="robots" content="@yield('meta_robots', 'index, follow')">
+    <meta name="theme-color" content="#0F172A">
     <link rel="canonical" href="{{ url()->current() }}">
     <link rel="icon" type="image/png" href="{{ asset('images/arcmove-logo.png') }}">
 
-    {{-- OpenGraph Metadata --}}
+    {{-- OpenGraph & Twitter Metadata --}}
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
     <meta property="og:site_name" content="ArcMove">
-    <meta property="og:title" content="@yield('title', 'ArcMove — Analisis Catur Instan dengan 3 Panah Langkah Terbaik')">
-    <meta property="og:description" content="@yield('meta_description', 'Aplikasi Analisis Catur Instan dengan 3 Panah Langkah Terbaik dan persentase akurasi untuk Android. Ringan, tanpa root, dukungan offline 48 jam, dan aktivasi instan.')">
+    <meta property="og:title" content="@yield('title', 'ArcMove — Aplikasi Analisis Papan Catur Instan untuk Android & Windows')">
+    <meta property="og:description" content="@yield('meta_description', 'Aplikasi Analisis Papan Catur Instan dengan 3 Panah Langkah Terbaik untuk Android & Windows Desktop. 1 License Key berlaku untuk 1 Android + 1 Windows, dukungan offline 48 jam, dan aktivasi instan.')">
+    <meta property="og:image" content="{{ asset('images/arcmove-logo.png') }}">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="@yield('title', 'ArcMove — Aplikasi Analisis Papan Catur Instan untuk Android & Windows')">
+    <meta name="twitter:description" content="@yield('meta_description', 'Aplikasi Analisis Papan Catur Instan dengan 3 Panah Langkah Terbaik untuk Android & Windows Desktop. 1 License Key berlaku untuk 1 Android + 1 Windows, dukungan offline 48 jam, dan aktivasi instan.')">
+    <meta name="twitter:image" content="{{ asset('images/arcmove-logo.png') }}">
 
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -31,43 +37,43 @@
     @endphp
 
     {{-- Navbar --}}
-    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm" x-data="{ mobileMenuOpen: false }">
+    <header class="sticky top-0 z-40 border-b border-slate-800 bg-slate-900" x-data="{ mobileMenuOpen: false }">
         <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-15 sm:px-6 lg:px-8">
             <a href="{{ route('storefront.home') }}" class="flex items-center gap-2">
                 <img
                     src="{{ asset('images/arcmove-logo.png') }}"
                     alt="Logo ArcMove"
-                    class="h-8 w-8 rounded-lg object-cover shadow-xs ring-1 ring-slate-200 sm:rounded-xl"
+                    class="h-8 w-8 rounded-lg object-cover shadow-xs ring-1 ring-white/15 sm:rounded-xl"
                 >
-                <span class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                    Arc<span class="text-blue-600">Move</span>
+                <span class="text-base font-bold tracking-tight text-[#F8FAFC] sm:text-lg">
+                    Arc<span class="text-blue-500">Move</span>
                 </span>
             </a>
 
-            <nav class="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex">
-                <a href="{{ route('storefront.home') }}#fitur" class="transition hover:text-slate-900">Fitur</a>
-                <a href="{{ route('storefront.home') }}#harga" class="transition hover:text-slate-900">Harga</a>
-                <a href="{{ route('storefront.home') }}#cara-aktivasi" class="transition hover:text-slate-900">Cara Aktivasi</a>
-                <a href="{{ route('storefront.home') }}#faq" class="transition hover:text-slate-900">FAQ</a>
+            <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 md:flex">
+                <a href="{{ route('storefront.home') }}#fitur" class="transition hover:text-white">Fitur</a>
+                <a href="{{ route('storefront.home') }}#harga" class="transition hover:text-white">Harga</a>
+                <a href="{{ route('storefront.home') }}#cara-aktivasi" class="transition hover:text-white">Cara Aktivasi</a>
+                <a href="{{ route('storefront.home') }}#faq" class="transition hover:text-white">FAQ</a>
             </nav>
 
             <div class="hidden items-center gap-2.5 md:flex">
-                <a href="{{ route('order.lookup.show') }}" class="btn-secondary px-3.5 py-2 text-xs sm:text-sm">
+                <a href="{{ route('order.lookup.show') }}" class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800/50 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-white sm:text-sm">
                     Cek Pesanan
                 </a>
-                <a href="{{ route('storefront.home') }}#harga" class="btn-primary px-4 py-2 text-xs sm:text-sm">
+                <a href="{{ route('storefront.home') }}#harga" class="inline-flex items-center justify-center rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1D4ED8] sm:text-sm">
                     Beli Sekarang
                 </a>
             </div>
 
             <div class="flex items-center gap-2 md:hidden">
-                <a href="{{ route('storefront.home') }}#harga" class="inline-flex items-center justify-center rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-700">
+                <a href="{{ route('storefront.home') }}#harga" class="inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-[#1D4ED8]">
                     Beli
                 </a>
                 <button
                     type="button"
                     @click="mobileMenuOpen = !mobileMenuOpen"
-                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 transition hover:bg-slate-800 hover:text-white"
                     aria-label="Toggle navigasi"
                 >
                     <svg x-show="!mobileMenuOpen" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
@@ -90,17 +96,17 @@
             x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100 translate-y-0"
             x-transition:leave-end="opacity-0 -translate-y-2"
-            class="border-t border-slate-200 bg-white px-4 py-3.5 shadow-lg md:hidden"
+            class="border-t border-slate-800 bg-slate-900 px-4 py-3.5 shadow-xl md:hidden"
         >
-            <div class="flex flex-col space-y-1 text-sm font-medium text-slate-700">
-                <a href="{{ route('storefront.home') }}#fitur" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2.5 hover:bg-slate-100">Fitur</a>
-                <a href="{{ route('storefront.home') }}#harga" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2.5 hover:bg-slate-100">Harga</a>
-                <a href="{{ route('storefront.home') }}#cara-aktivasi" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2.5 hover:bg-slate-100">Cara Aktivasi</a>
-                <a href="{{ route('storefront.home') }}#faq" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2.5 hover:bg-slate-100">FAQ</a>
+            <div class="flex flex-col space-y-1 text-sm font-medium text-slate-300">
+                <a href="{{ route('storefront.home') }}#fitur" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2.5 transition hover:bg-slate-800 hover:text-white">Fitur</a>
+                <a href="{{ route('storefront.home') }}#harga" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2.5 transition hover:bg-slate-800 hover:text-white">Harga</a>
+                <a href="{{ route('storefront.home') }}#cara-aktivasi" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2.5 transition hover:bg-slate-800 hover:text-white">Cara Aktivasi</a>
+                <a href="{{ route('storefront.home') }}#faq" @click="mobileMenuOpen = false" class="rounded-lg px-3 py-2.5 transition hover:bg-slate-800 hover:text-white">FAQ</a>
             </div>
-            <div class="mt-3 grid grid-cols-2 gap-2.5 border-t border-slate-200 pt-3">
-                <a href="{{ route('order.lookup.show') }}" @click="mobileMenuOpen = false" class="btn-secondary w-full py-2 text-center text-xs">Cek Pesanan</a>
-                <a href="{{ route('storefront.home') }}#harga" @click="mobileMenuOpen = false" class="btn-primary w-full py-2 text-center text-xs">Beli Sekarang</a>
+            <div class="mt-3 grid grid-cols-2 gap-2.5 border-t border-slate-800 pt-3">
+                <a href="{{ route('order.lookup.show') }}" @click="mobileMenuOpen = false" class="inline-flex w-full items-center justify-center rounded-xl border border-slate-700 bg-slate-800/50 py-2 text-center text-xs font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-white">Cek Pesanan</a>
+                <a href="{{ route('storefront.home') }}#harga" @click="mobileMenuOpen = false" class="inline-flex w-full items-center justify-center rounded-xl bg-[#2563EB] py-2 text-center text-xs font-semibold text-white shadow-xs transition hover:bg-[#1D4ED8]">Beli Sekarang</a>
             </div>
         </div>
     </header>
@@ -120,17 +126,17 @@
                             alt="Logo ArcMove"
                             class="h-9 w-9 rounded-xl object-cover ring-1 ring-white/15"
                         >
-                        <span>Arc<span class="text-sky-400">Move</span></span>
+                        <span>Arc<span class="text-blue-500">Move</span></span>
                     </a>
                     <p class="mt-3 text-sm leading-relaxed text-slate-400">
-                        Aplikasi Analisis Catur Instan dengan 3 Panah Langkah Terbaik untuk Android.
+                        Aplikasi Analisis Papan Catur Instan dengan 3 Panah Langkah Terbaik untuk Android &amp; Windows Desktop.
                     </p>
                 </div>
 
                 <div>
                     <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Layanan &amp; Legal</h3>
                     <ul class="mt-4 space-y-2.5 text-sm">
-                        <li><a href="{{ route('order.lookup.show') }}" class="transition hover:text-white">Cek Pesanan &amp; Unduh APK</a></li>
+                        <li><a href="{{ route('order.lookup.show') }}" class="transition hover:text-white">Cek Pesanan &amp; Unduh Aplikasi</a></li>
                         <li><a href="{{ route('legal.terms') }}" class="transition hover:text-white">Syarat &amp; Ketentuan</a></li>
                         <li><a href="{{ route('legal.privacy') }}" class="transition hover:text-white">Kebijakan Privasi</a></li>
                         <li><a href="{{ route('legal.refund') }}" class="transition hover:text-white">Kebijakan Refund</a></li>

@@ -150,7 +150,7 @@
                     <span class="badge-brand">Tanpa Daftar Akun</span>
                 </div>
                 <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    License Key, tautan unduh aplikasi, dan panduan lengkap dikirim otomatis ke email Anda setelah pembayaran lunas.
+                    License Key, tautan unduh aplikasi, dan panduan lengkap akan muncul setelah pembayaran selesai dan dikirim otomatis ke email Anda.
                 </p>
 
                 <div x-show="generalError" x-cloak class="mt-4 rounded-xl bg-rose-50 p-3.5 text-xs text-rose-700 ring-1 ring-inset ring-rose-600/20 sm:text-sm" x-text="generalError"></div>
@@ -182,7 +182,7 @@
                             x-model="buyerEmail"
                             autocomplete="email"
                             inputmode="email"
-                            placeholder="nama@email.com"
+                            placeholder="nama@gmail.com"
                             class="input-field mt-1.5"
                         >
                         <p class="mt-1 text-[11px] text-slate-500 sm:text-xs">Untuk pengiriman License Key &amp; akses halaman Cek Pesanan.</p>
@@ -215,7 +215,7 @@
                                 class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                             >
                             <span>
-                                Saya menggunakan HP Android 8+/64-bit dan menyetujui
+                                Saya menyetujui
                                 <a href="{{ route('legal.terms') }}" target="_blank" class="font-medium text-blue-700 underline">Syarat &amp; Ketentuan</a>
                                 serta
                                 <a href="{{ route('legal.refund') }}" target="_blank" class="font-medium text-blue-700 underline">Kebijakan Refund</a>.

@@ -1,6 +1,34 @@
 @extends('layouts.public')
 
-@section('title', 'ArcMove — Aplikasi Analisis Papan Catur & Pelatih Evaluasi Langkah Android')
+@section('title', 'ArcMove — Aplikasi Analisis Papan Catur Instan untuk Android & Windows')
+@section('meta_description', 'Aplikasi Analisis Papan Catur Instan dengan 3 Panah Langkah Terbaik untuk Android & Windows Desktop. 1 License Key berlaku untuk 1 Android + 1 Windows, dukungan offline 48 jam, dan aktivasi instan.')
+
+@push('head')
+    @php
+        $minPriceIdr = $packages->min('price_idr');
+        $structuredData = [
+            '@context' => 'https://schema.org',
+            '@type' => 'SoftwareApplication',
+            'name' => 'ArcMove',
+            'applicationCategory' => 'UtilitiesApplication',
+            'operatingSystem' => 'Android, Windows',
+            'description' => 'Aplikasi Analisis Papan Catur Instan dengan 3 Panah Langkah Terbaik untuk Android dan Windows Desktop.',
+            'url' => route('storefront.home'),
+            'image' => asset('images/arcmove-logo.png'),
+        ];
+
+        if ($minPriceIdr !== null) {
+            $structuredData['offers'] = [
+                '@type' => 'AggregateOffer',
+                'priceCurrency' => 'IDR',
+                'lowPrice' => (int) $minPriceIdr,
+                'highPrice' => (int) $packages->max('price_idr'),
+                'offerCount' => $packages->count(),
+            ];
+        }
+    @endphp
+    <script type="application/ld+json">{!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
     {{-- Hero Section --}}
@@ -10,15 +38,15 @@
                 <div class="lg:col-span-7">
                     <span class="hero-enter inline-flex items-center gap-2 rounded-full bg-sky-400/10 px-3 py-1 text-[11px] font-semibold text-sky-400 ring-1 ring-inset ring-sky-400/30 sm:px-3.5 sm:text-xs">
                         <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
-                        ArcMove &bull; Android &amp; Windows Desktop
+                        ArcMove &bull; Tersedia untuk Android &amp; Windows
                     </span>
 
                     <h1 class="hero-enter hero-delay-1 mt-3.5 font-sans text-[1.65rem] font-bold leading-[1.2] tracking-tight text-white sm:mt-5 sm:text-4xl lg:text-5xl">
-                        Analisis Catur Instan dengan 3 Panah Langkah Terbaik
+                        Analisis Papan Catur Instan dengan 3 Panah Langkah Terbaik
                     </h1>
 
                     <p class="hero-enter hero-delay-2 mt-3.5 font-sans text-sm leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
-                        Lihat <strong class="text-white">3 rekomendasi langkah beserta persentase akurasinya</strong> langsung di layar Android &amp; PC Windows. <strong class="text-white">1 License Key berlaku untuk 1 Android + 1 Windows</strong>.
+                        Lihat <strong class="text-white">3 rekomendasi langkah terbaik beserta akurasi kemenangan</strong> langsung di layar Android atau Desktop. Ringan dan aktivasi mudah.
                     </p>
 
                     <div class="hero-enter hero-delay-3 mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-row sm:gap-3">
@@ -38,7 +66,7 @@
                 <div class="hero-enter hero-delay-2 lg:col-span-5">
                     <div class="mx-auto max-w-[340px] rounded-2xl border border-blue-500/20 bg-slate-900/90 p-3.5 shadow-2xl sm:max-w-sm sm:p-5">
                         {{-- Card Header --}}
-                        <div class="mb-3.5 flex items-center justify-between">
+                        <div class="mb-3.5 flex items-center justify-between gap-2">
                             <div class="inline-flex items-center gap-2 text-xs font-semibold text-slate-200">
                                 <span class="relative flex h-2.5 w-2.5">
                                     <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
@@ -46,8 +74,8 @@
                                 </span>
                                 <span>Analisis Real-Time</span>
                             </div>
-                            <span class="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-xs font-bold text-emerald-400 ring-1 ring-inset ring-emerald-500/30">
-                                +1.8
+                            <span class="inline-flex items-center rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300 ring-1 ring-inset ring-sky-400/30">
+                                2 Mode &bull; Auto &amp; 1-Ketuk
                             </span>
                         </div>
 
@@ -119,13 +147,13 @@
 
                                     {{-- Uniform Arrowhead Markers (Identical Size) --}}
                                     <marker id="arrow-best-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
-                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8" />
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB" />
                                     </marker>
-                                    <marker id="arrow-alt-green" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
-                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981" />
+                                    <marker id="arrow-alt-yellow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#EAB308" />
                                     </marker>
-                                    <marker id="arrow-tactic-amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
-                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B" />
+                                    <marker id="arrow-alt-red" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444" />
                                     </marker>
 
                                     {{-- Realistic Staunton Vector Chess Pieces (40x40 coordinate space) --}}
@@ -340,45 +368,45 @@
 
                                     {{-- Engine Recommendation Arrows Overlay --}}
                                     <g filter="url(#arrow-shadow)">
-                                        {{-- Arrow #3 (Opsi Taktis 74% - Amber, Uniform Width): Qd2 -> a5 --}}
+                                        {{-- Arrow #3 (Alternatif #3 64% - Red, Uniform Width): Qd2 -> a5 --}}
                                         <path
                                             d="M 134 254 L 30 150"
                                             fill="none"
-                                            stroke="#F59E0B"
+                                            stroke="#EF4444"
                                             stroke-width="5.5"
                                             stroke-linecap="round"
                                             opacity="0.94"
-                                            marker-end="url(#arrow-tactic-amber)"
+                                            marker-end="url(#arrow-alt-red)"
                                         />
-                                        <rect x="43" y="172" width="34" height="17" rx="8" fill="#F59E0B" stroke="#0F172A" stroke-width="1.4" />
-                                        <text x="60" y="180.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#0F172A">74%</text>
+                                        <rect x="43" y="172" width="34" height="17" rx="8" fill="#0F172A" fill-opacity="0.9" stroke="#EF4444" stroke-width="1.6" />
+                                        <text x="60" y="180.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#FFFFFF">64%</text>
 
-                                        {{-- Arrow #2 (Alternatif 86% - Emerald Green, Uniform Width): Bc4 -> f7 --}}
+                                        {{-- Arrow #2 (Alternatif #2 71% - Yellow, Uniform Width): Bc4 -> f7 --}}
                                         <path
                                             d="M 106 174 L 210 70"
                                             fill="none"
-                                            stroke="#10B981"
+                                            stroke="#EAB308"
                                             stroke-width="5.5"
                                             stroke-linecap="round"
-                                            opacity="0.94"
-                                            marker-end="url(#arrow-alt-green)"
+                                            opacity="0.95"
+                                            marker-end="url(#arrow-alt-yellow)"
                                         />
-                                        <rect x="163" y="95" width="34" height="17" rx="8" fill="#059669" stroke="#0F172A" stroke-width="1.4" />
-                                        <text x="180" y="103.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#FFFFFF">86%</text>
+                                        <rect x="163" y="95" width="34" height="17" rx="8" fill="#0F172A" fill-opacity="0.9" stroke="#EAB308" stroke-width="1.6" />
+                                        <text x="180" y="103.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#FFFFFF">71%</text>
 
-                                        {{-- Arrow #1 (Terbaik 98% - Electric Sky Blue, Uniform Width, L-shaped Knight jump): Nf3 -> g5 --}}
+                                        {{-- Arrow #1 (Terbaik #1 78% - Blue, Uniform Width, L-shaped Knight jump): Nf3 -> g5 --}}
                                         <path
                                             d="M 220 220 L 260 220 L 260 152"
                                             fill="none"
-                                            stroke="#38BDF8"
+                                            stroke="#2563EB"
                                             stroke-width="5.5"
                                             stroke-linecap="round"
                                             stroke-linejoin="round"
                                             opacity="0.96"
                                             marker-end="url(#arrow-best-blue)"
                                         />
-                                        <rect x="243" y="176" width="34" height="17" rx="8" fill="#38BDF8" stroke="#0F172A" stroke-width="1.4" />
-                                        <text x="260" y="184.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#0F172A">98%</text>
+                                        <rect x="243" y="176" width="34" height="17" rx="8" fill="#0F172A" fill-opacity="0.9" stroke="#2563EB" stroke-width="1.6" />
+                                        <text x="260" y="184.5" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="700" font-family="Inter, sans-serif" fill="#FFFFFF">78%</text>
                                     </g>
                                 </g>
                             </svg>
@@ -387,16 +415,16 @@
                         {{-- Card Footer: Mini Legend --}}
                         <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3 text-[11px] font-medium text-slate-300 sm:mt-3.5 sm:text-xs">
                             <span class="inline-flex items-center gap-1.5">
-                                <span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>
-                                98% Terbaik
+                                <span class="h-2.5 w-2.5 rounded-full bg-[#2563EB]"></span>
+                                78% Terbaik #1
                             </span>
                             <span class="inline-flex items-center gap-1.5">
-                                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
-                                86% Alternatif
+                                <span class="h-2.5 w-2.5 rounded-full bg-[#EAB308]"></span>
+                                71% Alternatif #2
                             </span>
                             <span class="inline-flex items-center gap-1.5">
-                                <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>
-                                74% Opsi Taktis
+                                <span class="h-2.5 w-2.5 rounded-full bg-[#EF4444]"></span>
+                                64% Alternatif #3
                             </span>
                         </div>
                     </div>
@@ -429,20 +457,20 @@
                         Ikuti Papan Secara Otomatis
                     </h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:mt-2.5">
-                        Setiap kali bidak berpindah, ArcMove langsung membaca posisi terbaru dan memperbarui panah langkah di layar.
+                        Setiap kali bidak berpindah, ArcMove langsung membaca posisi terbaru dan memperbarui 3 panah rekomendasi beserta akurasinya di layar.
                     </p>
                     <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700">
                         <li class="flex items-start gap-2">
                             <svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                             </svg>
-                            <span>Panah tetap menempel rapi hingga posisi papan berubah</span>
+                            <span>Cocok untuk permainan tempo cepat</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <svg class="mt-0.5 h-4 w-4 shrink-0 text-blue-600" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                             </svg>
-                            <span>Praktis tanpa perlu menekan tombol berulang kali</span>
+                            <span>Praktis tanpa perlu menekan tombol di setiap giliran</span>
                         </li>
                     </ul>
                 </div>
@@ -458,20 +486,20 @@
                         Pindai Cepat Saat Dibutuhkan
                     </h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:mt-2.5">
-                        Cukup ketuk tombol mengambang satu kali untuk melihat 3 panah rekomendasi beserta akurasinya kapan pun Anda mau.
+                        Cukup ketuk tombol mengambang satu kali untuk melihat 3 panah rekomendasi beserta akurasinya di layar.
                     </p>
                     <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700">
                         <li class="flex items-start gap-2">
                             <svg class="mt-0.5 h-4 w-4 shrink-0 text-sky-600" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                             </svg>
-                            <span>Lebih bersih dan sangat responsif</span>
+                            <span>Alur permainan tetap natural</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <svg class="mt-0.5 h-4 w-4 shrink-0 text-sky-600" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                             </svg>
-                            <span>Kendali penuh di setiap giliran analisis</span>
+                            <span>Kendali penuh di setiap giliran anda</span>
                         </li>
                     </ul>
                 </div>
@@ -487,11 +515,8 @@
                     Pilih Paket Lisensi ArcMove
                 </h2>
                 <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base">
-                    Pembayaran otomatis via QRIS, e-Wallet, dan Virtual Account. License Key &amp; tautan unduh aplikasi Android + Windows langsung aktif begitu pembayaran lunas.
+                    Pembayaran otomatis via QRIS, e-Wallet, dan Virtual Account. License Key &amp; tautan unduh aplikasi langsung muncul begitu pembayaran lunas.
                 </p>
-                <div class="mt-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-xs font-semibold text-blue-700 ring-1 ring-inset ring-blue-600/20 sm:text-sm">
-                    <span>1 License Key berlaku untuk 1 Android + 1 Windows</span>
-                </div>
             </div>
 
             <div class="mx-auto mt-6 grid max-w-md gap-3.5 sm:mt-10 sm:gap-5 lg:max-w-none lg:grid-cols-3 lg:gap-6">
@@ -581,7 +606,7 @@
 
                 <div class="card transition-shadow duration-300 hover:shadow-md" data-reveal data-reveal-delay="180">
                     <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 font-mono text-sm font-bold text-sky-400">03</span>
-                    <h3 class="mt-4 text-base font-semibold text-slate-900">Pasang &amp; Aktivasi di Android / Windows</h3>
+                    <h3 class="mt-4 text-base font-semibold text-slate-900">Pasang &amp; Aktivasi</h3>
                     <p class="mt-2 text-sm leading-relaxed text-slate-600">
                         Pasang aplikasi ArcMove di HP Android (.apk) atau PC Windows (.exe), lalu tempel License Key yang sama untuk langsung mulai menganalisis.
                     </p>
@@ -631,6 +656,10 @@
     [
         'q' => 'Bagaimana cara memasang aplikasi dan mengunduh pembaruan versi terbaru?',
         'a' => 'Untuk Android, buka file .apk dan izinkan "Install Unknown Apps" bila diminta. Untuk Windows, jalankan file .exe (jika muncul pop-up Windows protected your PC / SmartScreen, klik More info lalu Run anyway). Anda dapat membuka halaman Cek Pesanan kapan saja untuk mengunduh versi terbaru.',
+    ],
+    [
+        'q' => 'Bagaimana agar akun saya tetap aman / tidak mudah terkena banned?',
+        'a' => 'Kunci utamanya adalah membaca dan mematuhi Panduan & Aturan Penggunaan (PDF) yang Anda terima di halaman pesanan setelah pembelian selesai. Panduan tersebut berisi aturan penggunaan agar akun bisa tetap aman.',
     ],
 ];
             @endphp

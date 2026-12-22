@@ -1,14 +1,15 @@
 @extends('layouts.public')
 
-@section('title', 'Cek Pesanan — ArcMove')
+@section('title', 'Cek Pesanan & Unduh Aplikasi — ArcMove')
+@section('meta_description', 'Cek status pesanan ArcMove Anda, lihat kembali License Key, serta unduh aplikasi Android (.apk), Windows (.exe), dan Panduan Penggunaan PDF terbaru.')
 
 @section('content')
     <div class="hero-enter mx-auto max-w-xl px-4 py-8 sm:px-6 sm:py-12">
         <div class="card">
             <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Akses Pesanan Kapan Saja</span>
-            <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">Cek Pesanan &amp; Unduh APK</h1>
+            <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900">Cek Pesanan &amp; Unduh Aplikasi</h1>
             <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                Masukkan Nomor Pesanan dan Email yang Anda gunakan saat checkout untuk melihat kembali License Key atau mengunduh pembaruan file APK terbaru.
+                Masukkan Nomor Pesanan atau License Key beserta Email saat checkout untuk melihat kembali lisensi dan mengunduh pembaruan aplikasi Android (.apk), Windows (.exe), serta Panduan Penggunaan PDF terbaru.
             </p>
 
             <form method="POST" action="{{ route('order.lookup.search') }}" class="mt-6 space-y-5">
