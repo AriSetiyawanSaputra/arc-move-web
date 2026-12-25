@@ -4,13 +4,36 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Storefront\LookupOrderRequest;
 use App\Models\Order;
+use App\Services\MidtransWebhookService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class OrderLookupController extends Controller
 {
-    public function show(): View
+    public function __construct(
+        private readonly MidtransWebhookService $webhookService,
+    ) {}
+
+    public function show(Request $request): View|RedirectResponse
     {
+        $rawOrderId = $request->query('order_id');
+        $orderId = is_string($rawOrderId) ? strtoupper(trim($rawOrderId)) : '';
+
+        if ($orderId !== '') {
+            $order = Order::query()
+                ->whereRaw('UPPER(TRIM(order_code)) = ?', [$orderId])
+                ->first();
+
+            if ($order !== null) {
+                if ($order->isPending()) {
+                    $this->webhookService->syncOrderStatus($order, throttleSeconds: 0);
+                }
+
+                return redirect()->route('order.show', ['accessToken' => $order->access_token]);
+            }
+        }
+
         return view('storefront.lookup');
     }
 

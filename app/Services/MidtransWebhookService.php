@@ -33,6 +33,18 @@ class MidtransWebhookService
         $signatureKey = (string) ($payload['signature_key'] ?? '');
 
         if (! $this->midtransService->verifySignature($orderId, $statusCode, $grossAmount, $signatureKey)) {
+            if ($orderId !== '' && Order::query()->where('order_code', $orderId)->exists()) {
+                $statusPayload = $this->midtransService->getTransactionStatus($orderId);
+
+                if ($statusPayload !== null && (string) ($statusPayload['order_id'] ?? '') === $orderId) {
+                    Log::warning('Midtrans webhook signature mismatch; verified via Core Status API.', [
+                        'order_code' => $orderId,
+                    ]);
+
+                    return $this->processVerifiedPayload($statusPayload, 'webhook_status_api');
+                }
+            }
+
             Log::warning('Midtrans webhook rejected: invalid signature.', [
                 'order_code' => $orderId,
                 'status_code' => $statusCode,

@@ -49,7 +49,7 @@ class OrderController extends Controller
             ->firstOrFail();
 
         if ($order->isPending()) {
-            $throttleSeconds = $request->boolean('sync') ? 0 : 5;
+            $throttleSeconds = $request->boolean('sync') ? 0 : 4;
             $order = $this->webhookService->syncOrderStatus($order, throttleSeconds: $throttleSeconds);
         }
 

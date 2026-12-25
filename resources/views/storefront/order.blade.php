@@ -36,7 +36,7 @@
                 checking: false,
                 checkFeedback: '',
                 init() {
-                    this.pollInterval = setInterval(() => this.checkStatus(false), 3000);
+                    this.pollInterval = setInterval(() => this.checkStatus(false), 5000);
                 },
                 async checkStatus(manual = false) {
                     if (manual) {
@@ -126,7 +126,7 @@
                         <div class="flex-1">
                             <h2 class="text-base font-semibold text-slate-900">Menunggu Konfirmasi Pembayaran</h2>
                             <p class="mt-1 text-sm text-slate-600">
-                                Halaman ini memantau status pembayaran secara otomatis setiap 3 detik. Begitu pembayaran Anda terkonfirmasi lunas, License Key, tombol unduh APK, dan panduan penggunaan PDF akan langsung muncul di sini.
+                                Halaman ini memantau status pembayaran secara otomatis setiap 5 detik. Begitu pembayaran Anda terkonfirmasi lunas, License Key, tombol unduh aplikasi, dan panduan penggunaan PDF akan langsung muncul di sini.
                             </p>
 
                             <div class="mt-4 flex flex-wrap items-center gap-3">
